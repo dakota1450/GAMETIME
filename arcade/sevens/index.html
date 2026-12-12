@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House of Sevens</title>
+<link rel="icon" href="art/house-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="sevens-235f4de3a6aa.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="preload" href="art/riverboat.webp" as="image">
+<meta name="theme-color" content="#081919">
+<meta name="description" content="Push your luck across six gambling halls. Earn six signatures and face the dealer in the Last Wager.">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>.arcade-return {
+  display:inline-flex;align-items:center;justify-content:center;gap:.38em;
+  border:1px solid #f1ca84aa;border-radius:2em;line-height:1;
+  text-decoration:none;color:#ffe7b3;background:#0b2222e8;white-space:nowrap;
+}
+.arcade-return:hover,.arcade-return:focus-visible {background:#7e291c;color:white;outline:2px solid #ffde8b}
+.arcade-return svg {fill:currentColor;flex:none}
+#title .arcade-return {height:49px;font:23px var(--engr);padding:0 16px}
+#title .arcade-return svg {width:20px;height:20px;stroke:none}
+.portrait #root #title .title-audio {gap:10px;left:38px}
+.portrait #root #titlePress {left:424px}
+.portrait #title .arcade-return {height:92px;width:92px;padding:0}
+.portrait #title .arcade-return span {display:none}
+.portrait #title .arcade-return svg {width:32px;height:32px}
+.harbour .coverTools .arcade-return {
+  font:650 clamp(14px,1.5vw,22px)/1 var(--label);text-transform:uppercase;
+  min-height:39px;padding:0 .72em;background:#12252b
+}
+.harbour .coverTools .arcade-return svg {width:1.06em;height:1.06em}
+@media(max-aspect-ratio:9/10), (max-height:500px) {
+  .harbour .coverTools .arcade-return {min-width:34px;min-height:34px;padding:0}
+  .harbour .arcade-return span {display:none}
+}
+@media(max-width:380px) {
+  .harbour .coverTools {gap:4px}
+  .harbour .coverTools .academyDoor {font-size:14px}
+}
+
+@media(orientation:landscape) and (max-height:620px) {
+  #title .arcade-return {height:80px;min-width:80px;font-size:27px}
+  #title .arcade-return svg {width:27px;height:27px}
+}
+</style></head>
+<body>
+<!-- suit shapes, drawn once -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- tattoo-flash suits: heavy black outline, flat ink, a white glint -->
+    <symbol id="su-coin" viewBox="-6 -6 112 112">
+      <circle cx="50" cy="50" r="44" fill="#eaa823" stroke="#141210" stroke-width="8"/>
+      <circle cx="50" cy="50" r="31" fill="none" stroke="#141210" stroke-width="4"/>
+      <path d="M15.6 33.9A38 38 0 0 1 33.9 15.6" fill="none" stroke="#fff6d6" stroke-width="5" stroke-linecap="round"/>
+      <path d="M78 70A36 36 0 0 1 70 78" fill="none" stroke="#141210" stroke-width="5" stroke-linecap="round"/>
+      <rect x="40" y="40" width="20" height="20" fill="#f3ead4" stroke="#141210" stroke-width="5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="su-key" viewBox="-6 -6 112 112">
+      <g fill="#141210" stroke="#141210" stroke-width="9" stroke-linejoin="round">
+        <circle cx="47" cy="24" r="22"/><rect x="40" y="40" width="15" height="56"/><rect x="31" y="46" width="33" height="9"/><rect x="55" y="66" width="21" height="11"/><rect x="55" y="83" width="15" height="11"/>
+      </g>
+      <g fill="#2f8a3e">
+        <circle cx="47" cy="24" r="22"/><rect x="40" y="40" width="15" height="56"/><rect x="31" y="46" width="33" height="9"/><rect x="55" y="66" width="21" height="11"/><rect x="55" y="83" width="15" height="11"/>
+      </g>
+      <path d="M30 18A18 18 0 0 1 39 8" fill="none" stroke="#e6f6d2" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M44.5 60V89" stroke="#e6f6d2" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="47" cy="24" r="8.5" fill="#f3ead4" stroke="#141210" stroke-width="4.5"/>
+    </symbol>
+    <symbol id="su-flame" viewBox="-6 -6 112 112">
+      <path d="M50 4C58 22 84 36 84 62C84 82 69 96 50 96C31 96 16 82 16 62C16 46 28 36 33 22C37 32 40 38 45 42C45 28 46 16 50 4Z" fill="#d2342a" stroke="#141210" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M50 52C44 63 37 68 37 78C37 86 43 90 50 90C57 90 63 86 63 78C63 68 56 63 50 52Z" fill="#f2b632" stroke="#141210" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M25 62C25 52 29 45 34 38" fill="none" stroke="#ffd9c8" stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="su-eye" viewBox="-6 -6 112 112">
+      <path d="M27 31L20 17M50 24V9M73 31L80 17" stroke="#141210" stroke-width="6" stroke-linecap="round"/>
+      <path d="M3 52C24 15 76 15 97 52C76 89 24 89 3 52Z" fill="#fbf4e2" stroke="#141210" stroke-width="8" stroke-linejoin="round"/>
+      <circle cx="50" cy="52" r="20" fill="#2f6fa8" stroke="#141210" stroke-width="4"/>
+      <circle cx="50" cy="52" r="8.5" fill="#141210"/>
+      <circle cx="43.5" cy="45.5" r="4.2" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="root" data-screen="title">
+  <div id="cam">
+    <!-- the desk and the House's note, drawn live (board.js) -->
+    <canvas id="board"></canvas>
+
+    <!-- ============ the desk shelf: what you carry from table to table ============ -->
+    <div id="shelf">
+      <div id="rack"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+      <div id="rackLabel"></div>
+      <ol id="circuit" aria-label="The circuit"></ol>
+      <div id="circuitCap"></div>
+      <nav class="tools">
+        <button id="btnDeck" title="See every card in your deck (D)"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="6" width="20" height="28" rx="3"/><rect x="13" y="9" width="20" height="28" rx="3"/></svg><span>Deck</span></button>
+        <button id="btnRules" title="How to play"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 9h11c2 0 3 1 3 3v22c0-2-1-3-3-3H8z M32 9H25c-2 0-3 1-3 3"/><path d="M22 34c0-2 1-3 3-3h7V9"/></svg><span>Rules</span></button>
+        <button id="btnSound" title="All sound"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 16h6l8-7v22l-8-7H7z"/><path d="M26 14c3 3 3 9 0 12M30 10c5 5 5 15 0 20"/></svg><span>Sound</span></button>
+        <button id="btnMusic" title="Lounge music"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 29V9l17-3v20"/><circle cx="11" cy="29" r="4.5"/><circle cx="28" cy="26" r="4.5"/></svg><span>Music</span></button>
+      </nav>
+    </div>
+
+    <!-- ============ the note: this table, this hand ============ -->
+    <div id="table" class="note">
+      <!-- top left: where you are -->
+      <section class="venue">
+        <div class="salon-title"><h2 id="vName">The Copper Room</h2><small></small></div>
+        <div class="medal left"><i class="engr corner"></i></div>
+        <div class="v-line"><span id="vStakes">Low stakes</span></div>
+        <div class="v-boss" id="vBoss"></div>
+      </section>
+
+      <!-- top centre: the House is watching -->
+      <section id="gauge" class="eye">
+        <div class="eyeball">
+          <svg viewBox="0 0 632 640" aria-hidden="true">
+            <defs><clipPath id="almond"><path d="M136 303Q315 158 494 303Q315 448 136 303Z"/></clipPath></defs>
+            <g clip-path="url(#almond)">
+              <rect x="120" y="200" width="390" height="200" fill="#fbf4e2"/>
+              <g id="iris"><circle class="ir" cx="315" cy="303" r="66" fill="#2f6fa8" stroke="#141210" stroke-width="8"/><circle class="ir2" cx="315" cy="303" r="44" fill="none" stroke="#24578a" stroke-width="6"/>
+                <circle id="pupil" cx="315" cy="303" r="27" fill="#141210"/><circle cx="296" cy="282" r="11" fill="#fff"/></g>
+              <g id="lidT"><path d="M120 120H510V262Q315 168 120 262Z" fill="#f2c25a" stroke="#141210" stroke-width="10"/></g>
+              <g id="lidB"><path d="M120 486H510V344Q315 438 120 344Z" fill="#f2c25a" stroke="#141210" stroke-width="10"/></g>
+            </g>
+          </svg>
+          <img data-art="board/eye-base.webp" decoding="async" alt="">
+          <i class="rays"></i>
+        </div>
+        <div id="heat" class="cold"><span class="cap">Heat</span><div id="heatPips"></div></div>
+        <div class="g-read"><div id="diamonds" aria-hidden="true"></div><span class="cap">Toward a Charlie</span><b id="charlieN">0<small> of 7</small></b><span id="gSub"></span></div>
+      </section>
+
+      <!-- The ticket turns into the cashier’s register during settlement. -->
+      <section class="handbox" id="handbox">
+        <div class="banked"><span class="cap">Banked</span><b id="take">0</b></div>
+        <em class="plus">+</em>
+        <div class="seal chips" id="chipsBox"><i class="engr ring"></i><span class="cap">Chips</span><b id="chips">0</b></div>
+        <span class="times">×</span>
+        <div class="seal odds" id="oddsBox"><i class="engr ring"></i><span class="cap">Odds</span><b id="odds">1</b></div>
+        <em class="equals count-only">=</em>
+        <div class="payout" id="payoutBox" role="button" aria-keyshortcuts="I" aria-disabled="true"><span class="cap" id="payoutCap">Stand now for</span><b id="payout">0</b></div>
+        <em class="equals forecast">=</em>
+        <div class="forecast" id="projection">
+          <span class="cap">If you stand</span>
+          <div><b id="predicted">0</b><small> / <b id="target">0</b></small></div>
+        </div>
+      </section>
+
+      <!-- centre: the field -->
+      <div id="field"><i class="rose"></i><i class="rose other"></i></div>
+      <div id="shopField"></div>
+      <div id="playArea">
+        <div id="rowAnchor"></div>
+        <button id="btnPocket" aria-keyshortcuts="B" hidden><b></b><small></small></button>
+        <button id="btnCall" aria-keyshortcuts="C" hidden></button>
+        <div id="hint"></div>
+        <div class="legend"><span>A pair busts the hand</span><span id="legendR">Seven different values make a Charlie</span></div>
+      </div>
+
+      <!-- right: the shoe, and the tray the dealt cards are swept into -->
+      <section class="shoebox">
+        <div id="shoe">
+          <div class="shoe-cards"></div>
+          <div class="shoe-body"><div class="shoe-plate">Shoe</div></div>
+          <div class="shoe-peek" id="shoePeek"></div>
+        </div>
+        <b id="remainingCards"></b>
+        <button id="btnPeek" class="chipbtn" hidden>Peek</button>
+        <div id="tray"><div class="tray-well"></div><div class="tray-cards"></div><span>Discards</span></div>
+      </section>
+
+      <!-- bottom: hands left, the two moves, your purse -->
+      <section class="foot">
+        <div class="hands"><span class="cap">Hands</span><div class="hand-pips" id="handPips" aria-hidden="true"></div></div>
+        <div id="actions">
+          <button id="btnStand" class="act stand"><i class="fl-row" aria-hidden="true"><svg viewBox="-6 -6 112 112"><use href="#su-flame"/></svg><svg viewBox="-6 -6 112 112"><use href="#su-flame"/></svg><svg viewBox="-6 -6 112 112"><use href="#su-flame"/></svg><svg viewBox="-6 -6 112 112"><use href="#su-flame"/></svg><svg viewBox="-6 -6 112 112"><use href="#su-flame"/></svg></i><span>Stand</span><small>Bank it (Enter)</small></button>
+          <button id="btnCollect" class="act" aria-keyshortcuts="Enter" aria-label="Collect now and finish the count" hidden><span>Collect</span><small>Finish count<span> · Enter</span></small></button>
+          <button id="btnRide" class="ridechip"><i class="rc-edge" aria-hidden="true"></i><b>Let it<br>ride</b><small id="rideN">×2</small></button>
+          <button id="btnHit" class="act hit"><span>Hit</span><small>Hold to squeeze (Space)</small></button>
+        </div>
+        <div class="betslip" id="betSlip" hidden></div>
+        <div id="sleeve" class="empty"><span class="cap">Up your sleeve</span><div class="slots"><div class="slot"></div><div class="slot"></div></div></div>
+        <div class="cash"><span class="cap">Purse</span><b id="cash">$0</b></div>
+      </section>
+
+      <div class="nserial l" aria-hidden="true"></div><div class="nserial r" aria-hidden="true"></div>
+      <div id="signatureGoal"></div>
+      <div id="deckPrint"></div>
+      <div class="microprint" aria-hidden="true">This note is good at every table of the House and is payable to the bearer on demand</div>
+      <div class="stampmark" id="stampMark"></div>
+
+      <div id="tableReader" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- the lounge: the note turned over, between tables -->
+      <section id="shop">
+        <button id="shopCase">Gambler’s case</button>
+        <header class="shop-head">
+          <div class="medal left"><i class="engr corner"></i><b>$</b></div>
+          <div class="ribbon"><img data-art="board/banner.webp" decoding="async" alt=""><h2>The Lounge</h2></div>
+          <div class="sh-line">Between tables</div>
+          <p class="sh-flav">Charms last the whole run. Services change your deck for good. Click one of your own charms to sell it.</p>
+        </header>
+        <section class="shop-next" id="shopNext">
+          <div class="medal right"><i class="engr corner"></i><b id="nextTarget">0</b></div>
+          <div class="sn-cap">Next table</div>
+          <div class="sn-name" id="nextName"></div>
+          <div class="sn-line" id="nextLine"></div>
+          <div class="sn-boss" id="nextBoss"></div>
+        </section>
+        <div class="shelves">
+          <div class="shelf"><h3 id="charmsCap">Charms</h3><div class="items" id="shelfCharms"></div></div>
+          <div class="shelf"><h3>Services</h3><div class="items" id="shelfSvc"></div></div>
+        </div>
+        <div class="backroom">
+          <div class="mech">
+            <div class="mech-k">Behind the curtain</div>
+            <h3>The Mechanic</h3>
+            <p>Tricks ride up your sleeve, two at a time, and come out at the table when you click them.</p>
+            <p>Each one you pull adds heat. With any heat on, the House may catch the next, and the hotter it is the likelier. Caught, and your hand is void.</p>
+            <p class="mech-heat" id="mechHeat"></p>
+          </div>
+          <div class="shelf"><h3>Tonight's tricks</h3><div class="items" id="shelfTricks"></div></div>
+        </div>
+        <section id="bandit" aria-label="The one-armed bandit">
+          <div class="bd-crown"><i class="bd-bulbs" aria-hidden="true"></i><b>Bandit</b></div>
+          <div class="bd-body">
+            <div class="bd-window"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><i class="bd-line" aria-hidden="true"></i></div>
+            <ul class="bd-pay" id="bdPay"></ul>
+            <button class="bd-pull" id="btnPull"><span>Pull</span><small id="bdCost">$2 a pull</small></button>
+          </div>
+          <div class="bd-lever" id="bdLever" aria-hidden="true"><i class="rod"></i><b class="knob"></b><i class="hub"></i></div>
+        </section>
+        <button class="backdoor" id="btnBackRoom">The back room <span>›</span></button>
+        <footer class="shop-foot">
+          <div class="interest"><span class="cap">Interest after the next table</span><b id="interest">+$0</b><small id="interestSub"></small></div>
+          <div class="shop-acts">
+            <button class="act restock" id="btnReroll"><span>Restock</span><small id="rerollCost">$2</small></button>
+            <button class="act next" id="btnNext"><span>Next table</span><small>Take a seat</small></button>
+          </div>
+          <button class="chipbtn deckchip" id="btnShopDeck">See your deck</button>
+        </footer>
+      </section>
+    </div>
+
+    <!-- ============ title ============ -->
+    <section id="title" aria-label="House of Sevens">
+      <div class="river-scene" aria-hidden="true"><div class="waterlight"></div><div class="motes"></div></div>
+      <div class="river-frame" aria-hidden="true"></div>
+      <div class="playbill">
+        <h1 aria-label="House of Sevens">
+          <svg viewBox="0 0 680 240" role="img" aria-label="House of Sevens">
+            <defs>
+              <path id="arch" d="M90 120Q340 48 590 120"/>
+              <linearGradient id="gold-ink" x2="0" y2="1"><stop stop-color="#fff2b6"/><stop offset=".48" stop-color="#f7cf7c"/><stop offset=".51" stop-color="#eeb858"/><stop offset="1" stop-color="#d48a35"/></linearGradient>
+              <g id="type"><text><textPath href="#arch" startOffset="50%" text-anchor="middle" font-size="77" textLength="472" lengthAdjust="spacingAndGlyphs">HOUSE <tspan font-size="42" dy="-8">of</tspan></textPath></text>
+                <text text-anchor="middle" x="340" y="206" font-size="134" textLength="628" lengthAdjust="spacingAndGlyphs">SEVENS</text></g>
+              <g id="whorl" fill="none" stroke="#edc475" stroke-width="2">
+                <path d="M306 22Q264 18 202 33T78 65Q37 70 47 45Q55 29 71 40T62 55M289 19Q263 9 222 12Q164 21 119 41Q104 48 90 37Q84 30 92 26Q99 24 99 32"/>
+                <path d="M103 71Q81 110 40 112Q91 78 47 74Q85 69 73 86Z M207 22q-31 11-76 14q36-16 76-14" fill="#f3c672"/>
+              </g>
+            </defs>
+            <use href="#whorl"/><use href="#whorl" transform="translate(680) scale(-1 1)"/>
+            <path d="M340 0l6 16 19 5-19 5-6 17-6-17-19-5 19-5z" fill="#ffcb66"/>
+            <use href="#type" fill="#702719" stroke="#130e0b" stroke-width="13" y="9"/>
+            <use href="#type" fill="#6e2315" stroke="#ae4923" stroke-width="3" y="7"/>
+            <use href="#type" fill="url(#gold-ink)" stroke="#241306" stroke-width="8" paint-order="stroke fill"/>
+          </svg>
+        </h1>
+        <div id="fanAnchor"></div>
+        <p id="riverHook">Six signatures to clear your name.</p>
+        <button id="btnBegin"><i></i>Deal me in<i></i></button>
+        <div class="river-links">
+          <button id="titleCase"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h26v18H3zM11 9V5h10v4M3 16h26M8 9v18M24 9v18M15 15h2v4h-2z"/></svg>Gambler’s case<span id="titleScrip"></span></button>
+          <button id="btnTitleRules"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8Q8 3 2 6v20q6-3 14 2 8-5 14-2V6q-6-3-14 2v20M6 12l6 1m-6 4 6 1m8-5 6-1m-6 6 6-1"/></svg>House rules</button>
+        </div>
+        <div class="best" id="best"></div>
+      </div>
+      <div class="title-audio"><a class="arcade-return" aria-label="Back to Midnight Arcade" href="../">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>
+<span>Arcade</span></a>
+        <button id="titleSound" aria-label="All sound"></button>
+        <button id="titleMusic" aria-label="Music"></button>
+      </div>
+      <button id="journey" aria-label="Read the Black Ledger">
+        <small id="chapterNo"></small><b id="chapterName"></b><span id="chapterGoal"></span>
+      </button>
+    </section>
+
+    <div id="stage"><div id="spot"></div></div>
+    <canvas id="fx"></canvas>
+    <div id="pops"></div>
+    <div id="toast" role="status"></div>
+    <div id="palmAsk" inert class="palm-ask"><b>A pair!</b><span id="palmRisk"></span><div><button id="palmYes" class="chipbtn">Palm it <small>heat +2</small></button><button id="palmNo" class="chipbtn ghost">Take the bust</button></div></div>
+    <button id="sellBtn" class="chipbtn sell" hidden></button>
+  </div>
+  <div id="flash"></div>
+  <div id="punchDial" class="punch-dial" hidden>
+    <label for="punchRange">Punch <b id="punchVal">1.0×</b></label>
+    <input id="punchRange" type="range" min="0.5" max="2" step="0.1" value="1">
+    <div class="pd-btns"><button class="btn" id="punchTest">Test slam</button><button class="btn" id="punchRisky">Risky slam</button></div>
+    <small>How hard every card lands. Press ` to close.</small>
+  </div>
+
+  <div id="modal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="modalPanel"><div class="panel" id="modalPanel"></div></div>
+  <div id="deckModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="deckTitle"><div class="panel wide">
+    <h2 id="deckTitle">Your deck</h2>
+    <p class="deck-sub" id="deckSub"></p>
+    <div id="deckGrid" class="deck-grid"></div>
+    <div class="panel-btns" id="deckBtns"></div>
+  </div></div>
+  <div id="tip"></div>
+</div>
+
+<div id="tension"></div>
+<div id="vignette"></div>
+<div id="grain"></div>
+
+<script src="sevens-53d3be41a6ec.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

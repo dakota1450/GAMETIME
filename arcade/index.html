@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b1f">
+<title>Midnight Arcade</title>
+<link rel="icon" href="moon.svg" type="image/svg+xml">
+<style>@font-face{font-family:Show;src:url(ultra-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Hand;src:url(barlow-condensed.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Cut;src:url(passion.woff2);font-display:swap}
+:root{color-scheme:dark;--ink:#111d1e;--gold:#f2c278;--pale:#ffeac1;--gutter:clamp(16px,4vw,54px)}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{
+  background:radial-gradient(ellipse at 50% 27%,#193736 5%,transparent 73%),
+    repeating-linear-gradient(100deg,#fff1ca04 0 1px,transparent 1px 5px),#091718;
+  color:var(--pale);font:500 18px/1.25 Hand,system-ui,sans-serif;
+  min-height:100vh;min-height:100svh;display:grid;place-items:center;
+  padding:max(22px,env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left))
+}
+body::before{content:'';position:fixed;inset:10px;border:1px solid #ae8c5363;outline:1px solid #ae8c533b;outline-offset:-5px;pointer-events:none;z-index:2}
+main{width:min(100%,1160px);min-width:0;text-align:center}
+.crest,.crest i,header p,footer,nav,.stock,.admit,.genre{display:flex;align-items:center;justify-content:center}
+.crest img{height:clamp(35px,6.2vh,61px);width:auto}
+.crest{gap:12px}
+.crest i{width:min(16vw,210px);gap:8px;background:linear-gradient(90deg,transparent,#c09254) center/100% 1px no-repeat;justify-content:end}
+.crest i:last-child{transform:scaleX(-1)}
+.crest i::after,.genre::before,.genre::after,footer i{
+  content:'';display:block;width:7px;height:7px;transform:rotate(45deg);background:currentColor
+}
+h1{font:400 clamp(38px,min(6vw,9.5vh),82px)/1.08 Show,Georgia,serif;color:#ffe6af;letter-spacing:-.04em;text-shadow:0 2px #492519,0 5px #ae5136,0 9px 17px #0009}
+header p,.genre,.admit,footer{text-transform:uppercase}
+header p{margin:clamp(11px,2vh,22px) 0 clamp(20px,4vh,40px);color:var(--gold);font-size:17px;font-weight:600;letter-spacing:.26em}
+nav{gap:clamp(18px,2.5vw,38px);align-items:stretch}
+.game{
+  position:relative;display:flex;max-width:395px;flex:1 1 0;flex-direction:column;min-width:0;padding:6px;
+  background:var(--paper);color:var(--ink);text-decoration:none;isolation:isolate;
+  box-shadow:0 2px var(--ink),0 5px var(--paper),0 7px #291612,0 16px 26px #0007;
+  border-radius:9px;transition:transform .22s ease-out;touch-action:manipulation;
+}
+.game::before{
+  content:'';position:absolute;inset:5px;z-index:1;border:1.5px solid var(--ink);
+  border-radius:5px;pointer-events:none;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--ink)
+}
+.game:focus-visible{outline:3px solid #ffdfa1;outline-offset:7px}
+.sevens{--paper:#f6e4b5;--color:#8f261d}
+.riverwise{--paper:#f2d3aa;--color:#a72f20}
+.picture{width:100%;height:clamp(195px,min(23vw,34vh),315px);overflow:hidden;background:var(--ink)}
+.picture img{height:100%;width:100%;display:block;object-fit:cover;transition:transform .6s cubic-bezier(.15,.8,.36,1)}
+.sevens img{object-position:50% 53%}
+.riverwise img{object-position:50% 24%}
+.stock{position:relative;flex:1;flex-direction:column;border-top:2px solid var(--ink);padding:0 5% clamp(13px,2.3vh,24px)}
+.genre{margin-top:-14px;height:26px;color:var(--paper);background:var(--ink);padding:0 19px;gap:.67em;letter-spacing:.13em;font-size:14px;font-weight:650;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%,7px 50%)}
+.genre::before,.genre::after{width:4px;height:4px}
+h2{height:clamp(40px,min(4.8vw,7.2vh),62px);display:flex;align-items:center;justify-content:center;margin:6px 0 4px;white-space:nowrap;line-height:1}
+.sevens h2{font:400 clamp(18px,2.05vw,27px)/1 Show,Georgia,serif;letter-spacing:-.05em}
+.riverwise h2{font:400 clamp(33px,4.25vw,54px)/1 Cut,Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase}
+.stock p{font-size:clamp(16px,1.45vw,19px);max-width:27ch;line-height:1.19;text-wrap:balance;margin:0 auto auto;padding-bottom:clamp(12px,2.3vh,22px)}
+.admit{width:82%;height:44px;gap:12px;background:var(--color);color:#fff0d1;letter-spacing:.17em;font-weight:700;font-size:20px;outline:1px solid #ffebbb8c;outline-offset:-4px;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+.admit span{border:6px solid transparent;border-right:0;border-left:9px solid currentColor}
+footer{font-size:14px;font-weight:550;letter-spacing:.13em;gap:17px;color:#d7c6a6;margin-top:clamp(25px,4.7vh,46px)}
+footer i{color:var(--gold);width:5px;height:5px}
+@media (hover:hover){
+  .game:hover{transform:translateY(-7px)}
+  .game:hover img,.game:focus-visible img{transform:scale(1.05)}
+  .game:hover .admit,.game:focus-visible .admit{background:var(--ink)}
+}
+.game:active{transform:translateY(2px)}
+@media(min-width:741px) and (min-height:651px) and (max-height:820px){
+  .picture{height:30vh}header p{margin:12px 0 19px}footer{margin-top:27px}
+  .stock p{padding-bottom:14px}.stock{padding-bottom:16px}
+}
+@media(min-width:741px) and (max-height:650px){
+  .crest img{height:28px}h1{font-size:clamp(34px,7vh,48px)}
+  .picture{height:clamp(130px,29vh,184px)}header p{margin:10px 0 17px;font-size:14px}
+  .stock p{font-size:16px}footer{margin-top:22px}
+}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+  body{--gutter:clamp(16px,4.8vw,45px)}
+  body::before{inset:6px;outline-offset:-4px}
+  main{width:min(540px,100%)}
+  .crest img{height:clamp(28px,5vh,47px)}
+  h1{font-size:clamp(25px,8.55vw,53px);text-shadow:0 1px #492519,0 3px #ae5136}
+  header p{font-size:14px;margin:12px 0 clamp(16px,2.5vh,28px)}
+  nav{flex-direction:column;gap:clamp(14px,2.2vh,24px)}
+  .game{max-width:none;flex:auto;display:grid;grid-template-columns:38% 1fr;min-height:clamp(150px,22.5svh,210px)}
+  .picture{position:relative;min-width:0;height:auto}
+  .picture img{position:absolute;inset:0}
+  .stock{border:none;border-left:1px solid var(--ink);padding:12px clamp(8px,2.6vw,18px)}
+  .genre{margin:0;background:none;clip-path:none;color:var(--color);padding:0;font-size:12px;letter-spacing:.105em;height:auto}
+  h2{height:auto;margin:5px 0}
+  .sevens h2{font-size:clamp(15px,4.15vw,24px)}
+  .riverwise h2{font-size:clamp(25px,7.9vw,39px)}
+  .stock p{line-height:1.09;padding-bottom:9px;font-size:clamp(14px,3.9vw,17px)}
+  .admit{font-size:16px;height:34px;gap:7px;width:85%}
+  footer{margin:24px 0 0;gap:9px;letter-spacing:.07em;font-size:12px}
+}
+@media(max-width:740px) and (max-height:715px){
+  .crest{display:none}.stock p{display:none}.game{min-height:clamp(120px,22svh,154px)}
+  h2{min-height:32px}.stock{padding-block:9px}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:501px){
+  body{padding:14px 20px}body::before{inset:5px}main{width:100%}
+  .crest,.stock p,footer,header p{display:none}
+  h1{font-size:clamp(23px,8.8vh,41px);margin:0 0 5vh}
+  nav{flex-direction:row;gap:2.2vw}
+  .game{display:flex;min-height:0;flex:1}
+  .picture{height:40vh;position:relative}
+  .picture img{position:absolute;inset:0}
+  .stock{border:0;border-top:1px solid var(--ink);padding:0 7px 9px}
+  h2{height:9vh;min-height:0;margin:4px 0}
+  .sevens h2{font-size:2.15vw}.riverwise h2{font-size:4vw}
+  .genre{font-size:clamp(9px,1.65vw,13px);height:20px;margin-top:-11px;padding-inline:13px;clip-path:none;background:var(--ink);color:var(--paper)}
+  .admit{height:32px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.game,.picture img{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="crest" aria-hidden="true"><i></i><img alt="" src="moon.svg" width="70" height="52"><i></i></div>
+    <h1>Midnight Arcade</h1>
+    <p>Choose a game</p>
+  </header>
+  <nav aria-label="The games">
+    <a class="game sevens" href="sevens/" data-game="sevens" aria-label="Play House of Sevens">
+      <div class="picture"><img alt="" src="eye.webp"></div>
+      <div class="stock">
+        <div class="genre">Push your luck</div>
+        <h2>House of Sevens</h2>
+        <p>Stack charms and draw seven different numbers. A repeat costs the hand.</p>
+        <span class="admit">Play<span aria-hidden="true"></span></span>
+      </div>
+    </a>
+    <a class="game riverwise" href="riverwise/" data-game="riverwise" aria-label="Play Riverwise">
+      <div class="picture"><img alt="" src="kai.webp"></div>
+      <div class="stock">
+        <div class="genre">Texas Hold’em</div>
+        <h2>Riverwise</h2>
+        <p>Read five rivals at the table or practice at the academy.</p>
+        <span class="admit">Play<span aria-hidden="true"></span></span>
+      </div>
+    </a>
+  </nav>
+  <footer><span>Single player</span><i aria-hidden="true"></i><span>Saves stay on this device</span></footer>
+</main>
+<script>
+  // Use real links for browser history, long press, and opening in a new tab.
+  const games = Array.from(document.querySelectorAll('.game'));
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || document.querySelector('iframe')) return;
+    const dir = ['ArrowLeft','ArrowUp'].includes(e.key) ? -1 : ['ArrowRight','ArrowDown'].includes(e.key) ? 1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    const i = games.indexOf(document.activeElement);
+    games[i === -1 ? (dir > 0 ? 0 : games.length - 1) : (i + dir + games.length) % games.length].focus();
+  });
+</script>
+</body>
+</html>

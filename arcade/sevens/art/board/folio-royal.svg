@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 392">
+ <defs>
+  <radialGradient id="wine"><stop stop-color="#fc9656"/><stop offset=".52" stop-color="#b82e21"/><stop offset="1" stop-color="#4d0919"/></radialGradient>
+  <linearGradient id="gold" x2=".9" y2=".35"><stop stop-color="#b55b1a"/><stop offset=".32" stop-color="#fff1a8"/><stop offset=".66" stop-color="#efaa36"/><stop offset=".93" stop-color="#ffe19d"/></linearGradient>
+  <g id="side" stroke="#301322" stroke-width="3" stroke-linejoin="round" fill="url(#gold)">
+   <path d="M140 308Q96 289 90 229Q9 228 11 325L103 372Z" fill="#da4631"/>
+   <path d="M140 312L78 235L47 248L59 276L83 280L81 293L121 319M47 248L37 268L47 264L33 289L54 275L56 289L68 277"/>
+   <path d="M108 109Q54 126 67 174Q25 191 49 209Q27 209 36 183Q2 224 54 229Q49 260 85 260Q79 276 133 290L141 123Z"/>
+   <path fill="#85351d" d="M75 185Q45 212 68 219Q47 244 89 245L112 264L90 190ZM62 219Q42 199 73 183Q55 206 62 219"/>
+   <path d="M140 108L76 109L67 81L101 99L85 51L125 83L140 37" fill="#cf2821"/>
+   <path d="M141 119L71 125L45 75L92 100L83 48L119 90L140 35"/>
+   <circle cx="82" cy="47" r="7"/><circle cx="45" cy="75" r="7"/>
+   <path d="M141 100Q100 100 68 114L75 139Q95 128 141 128M140 109L77 121L88 126L97 117L112 123L120 112"/>
+   <path d="M95 127Q92 155 78 170L89 223L111 247L142 263V123" fill="#ffcf80" stroke="none"/>
+   <path d="M140 123L98 126L78 170L87 223L111 247L140 263" fill="none"/>
+   <path d="M139 165Q115 139 89 165L126 165L132 175L127 202L140 207" fill="#743025"/>
+   <path d="M99 174Q115 164 127 175Q114 186 99 174" fill="#fffbd0"/>
+   <circle cx="114" cy="174" r="5" fill="#173137"/>
+   <path d="M93 178L99 196L119 186L104 213L99 201L90 195" stroke="none" fill="#da6131"/>
+   <path d="M83 187Q65 245 115 263Q114 281 140 302L141 224L104 218Z"/>
+   <path d="M141 205C115 187 109 233 89 202Q87 232 118 227L140 218" fill="#ffdc86"/>
+   <path d="M107 214L126 205M95 225Q97 238 124 250M110 231L132 245M123 251L134 273M98 143L122 137" fill="none" stroke-width="2"/>
+   <path d="M62 25H112L140 14M24 111V260M28 127L40 143L28 157M18 291V368H84" fill="none" stroke="#efba64"/>
+  </g>
+  <path id="wave" d="M-8 0Q8-15 25 0T58 0T91 0T124 0T157 0T190 0T223 0T256 0T289 0V60H-8" stroke="#ffde94" stroke-width="3" fill="#173035"/>
+ </defs>
+ <path fill="url(#wine)" d="M0 0H280V392H0Z"/>
+ <g stroke="#f0b455" fill="none"><circle cx="140" cy="181" r="113" stroke-width="8" stroke-dasharray="1 4"/><circle cx="140" cy="181" r="108" stroke-width="3"/></g>
+ <use href="#side"/><use href="#side" transform="translate(280 0) scale(-1 1)"/>
+ <path d="M140 19L155 40L140 61L125 40ZM140 91L156 115L140 138L124 115Z" fill="#0c6555" stroke="#ffdd76" stroke-width="5"/>
+ <path d="M140 100L132 115L140 125ZM140 27L133 40L140 49Z" fill="#b3ffbe"/>
+ <path d="M123 227Q140 218 157 227L140 232Z" fill="#541725"/>
+ <use href="#wave" y="302"/><use href="#wave" x="-8" y="320"/><use href="#wave" y="342"/>
+ <rect x="11" y="11" width="258" height="370" rx="11" fill="none" stroke="url(#gold)" stroke-width="3"/>
+</svg>

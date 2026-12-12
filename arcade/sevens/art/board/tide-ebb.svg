@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" stroke="#21191a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#fff1c3">
+<g id="seven">
+    <rect x="33" y="24" width="76" height="107" rx="7" transform="rotate(-15 71 78)" fill="#1b4d48"/>
+    <g transform="rotate(-15 71 73) translate(-2 -5)">
+      <rect x="33" y="24" width="76" height="107" rx="7"/>
+      <rect x="39" y="30" width="64" height="95" rx="4" stroke="#852523" fill="none" stroke-width="1.7"/>
+      <path d="M45 38h17L51 59h-6L56 43H45Z" fill="#a4291b" stroke-width="1.8"/>
+      <path d="M43 70l7-8 7 8-7 8Z" fill="#bc361f" stroke-width="2"/>
+    </g>
+  </g>
+  <g transform="rotate(14 93 82)">
+    <rect x="57" y="32" width="76" height="107" rx="7" fill="#215058"/>
+    <rect x="57" y="28" width="76" height="107" rx="7"/>
+    <rect x="63" y="34" width="64" height="95" rx="4" stroke="#133c3b" fill="none" stroke-width="1.6"/>
+    <path d="M69 42h17L75 63h-6l11-16H69Z" fill="#123b3d" stroke-width="1.8"/>
+    <path d="M79 80a21 21 0 1 0 32-17a17 17 0 0 1-32 17Z" fill="#f1ab40" stroke-width="3"/>
+    <path d="M93 60l3 8 7 3-7 2-3 7-2-7-7-2 7-3Z" fill="#be3a20" stroke-width="2"/>
+    <path d="M102 115h17m-12 5h12m-8-10h8" stroke-width="1.7"/>
+  </g>
+</svg>

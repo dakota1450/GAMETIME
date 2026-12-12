@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 136">
+  <defs>
+    <linearGradient id="rim" x1=".3" y1="0" x2=".6" y2="1">
+      <stop stop-color="#ffbe82"/><stop offset=".2" stop-color="#d04023"/><stop offset=".6" stop-color="#851316"/><stop offset="1" stop-color="#40070c"/>
+    </linearGradient>
+    <radialGradient id="wax" cx=".38" cy=".66" r=".68">
+      <stop stop-color="#e1351e"/><stop offset=".62" stop-color="#a51819"/><stop offset=".8" stop-color="#680911"/><stop offset=".92" stop-color="#cf3123"/><stop offset="1" stop-color="#651119"/>
+    </radialGradient>
+    <path id="seven" d="M-22-18H22Q3-1 6 22H-10Q-10 8 11-10H-15L-19-3H-22Z"/>
+  </defs>
+  <path fill="url(#rim)" stroke="#4a0811" stroke-width="2" d="M14 33Q19 19 38 14T65 6Q70 3 85 11T113 18Q125 19 127 36T136 61Q139 71 132 84T122 109Q119 121 101 122T71 132Q64 135 45 125T18 114Q12 113 11 100T5 79Q0 74 5 56Z"/>
+  <g transform="translate(69 66) rotate(-12)">
+    <circle r="58" fill="url(#wax)" stroke="url(#rim)" stroke-width="5"/>
+    <circle r="43" stroke="#ff7f48" stroke-width="2" fill="none"/>
+    <circle r="39" stroke="#580f0a" stroke-width="3" stroke-dasharray="1 5" fill="none"/>
+    <circle cy="2" r="39" stroke="#ff9761" stroke-width="2" stroke-dasharray="1 5" fill="none"/>
+    <use href="#seven" y="3" fill="#ff9b5f"/><use href="#seven" fill="#710a10"/>
+    <path d="M-54-16Q-44-47-16-52M-40-9Q-33-33-12-37M31 34Q47 21 46 4" fill="none" stroke="#ffbf85" stroke-width="2"/>
+  </g>
+</svg>
