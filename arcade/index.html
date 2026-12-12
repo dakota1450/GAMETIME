@@ -10,6 +10,7 @@
 @font-face{font-family:Hand;src:url(barlow-condensed.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:Cut;src:url(passion.woff2);font-display:swap}
 @font-face{font-family:Pirata;src:url(pirata-one.woff2);font-display:swap}
+@font-face{font-family:Bangers;src:url(bangers.woff2);font-display:swap}
 :root{color-scheme:dark;--ink:#111d1e;--gold:#f2c278;--pale:#ffeac1;--gutter:clamp(16px,4vw,54px)}
 *{box-sizing:border-box}
 body,h1,h2,p{margin:0}
@@ -21,7 +22,7 @@ body{
   padding:max(22px,env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left))
 }
 body::before{content:'';position:fixed;inset:10px;border:1px solid #ae8c5363;outline:1px solid #ae8c533b;outline-offset:-5px;pointer-events:none;z-index:2}
-main{width:min(100%,1160px);min-width:0;text-align:center}
+main{width:min(100%,1380px);min-width:0;text-align:center}
 .crest,.crest i,header p,footer,nav,.stock,.admit,.genre{display:flex;align-items:center;justify-content:center}
 .crest img{height:clamp(35px,6.2vh,61px);width:auto}
 .crest{gap:12px}
@@ -33,7 +34,7 @@ main{width:min(100%,1160px);min-width:0;text-align:center}
 h1{font:400 clamp(38px,min(6vw,9.5vh),82px)/1.08 Show,Georgia,serif;color:#ffe6af;letter-spacing:-.04em;text-shadow:0 2px #492519,0 5px #ae5136,0 9px 17px #0009}
 header p,.genre,.admit,footer{text-transform:uppercase}
 header p{margin:clamp(11px,2vh,22px) 0 clamp(20px,4vh,40px);color:var(--gold);font-size:17px;font-weight:600;letter-spacing:.26em}
-nav{gap:clamp(18px,2.5vw,38px);align-items:stretch}
+nav{gap:clamp(16px,1.8vw,28px);align-items:stretch}
 .game{
   position:relative;display:flex;max-width:395px;flex:1 1 0;flex-direction:column;min-width:0;padding:6px;
   background:var(--paper);color:var(--ink);text-decoration:none;isolation:isolate;
@@ -53,14 +54,17 @@ nav{gap:clamp(18px,2.5vw,38px);align-items:stretch}
 .riverwise img{object-position:50% 24%}
 .tide{--paper:#d5e6d4;--color:#104846}
 .tide img{object-position:50% 54%}
+.velvet{--paper:#ffda55;--color:#160f27}
+.velvet img{object-position:50% 38%}
 .stock{position:relative;flex:1;flex-direction:column;border-top:2px solid var(--ink);padding:0 5% clamp(13px,2.3vh,24px)}
 .genre{margin-top:-14px;height:26px;color:var(--paper);background:var(--ink);padding:0 19px;gap:.67em;letter-spacing:.13em;font-size:14px;font-weight:650;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%,7px 50%)}
 .genre::before,.genre::after{width:4px;height:4px}
 h2{height:clamp(40px,min(4.8vw,7.2vh),62px);display:flex;align-items:center;justify-content:center;margin:6px 0 4px;white-space:nowrap;line-height:1}
-.sevens h2{font:400 clamp(18px,2.05vw,27px)/1 Show,Georgia,serif;letter-spacing:-.05em}
-.riverwise h2{font:400 clamp(33px,4.25vw,54px)/1 Cut,Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase}
-.tide h2{font:400 clamp(38px,4.2vw,56px)/1 Pirata,Georgia,serif;letter-spacing:.015em}
-.stock p{font-size:clamp(16px,1.45vw,19px);max-width:27ch;line-height:1.19;text-wrap:balance;margin:0 auto auto;padding-bottom:clamp(12px,2.3vh,22px)}
+.sevens h2{font:400 clamp(16px,1.65vw,25px)/1 Show,Georgia,serif;letter-spacing:-.05em}
+.riverwise h2{font:400 clamp(33px,3.5vw,52px)/1 Cut,Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase}
+.tide h2{font:400 clamp(38px,3.6vw,54px)/1 Pirata,Georgia,serif;letter-spacing:.015em}
+.velvet h2{font:400 clamp(35px,3.7vw,54px)/1 Bangers,Georgia,serif}
+.stock p{font-size:clamp(16px,1.35vw,19px);max-width:27ch;line-height:1.19;text-wrap:balance;margin:0 auto auto;padding-bottom:clamp(12px,2.3vh,22px)}
 .admit{width:82%;height:44px;gap:12px;background:var(--color);color:#fff0d1;letter-spacing:.17em;font-weight:700;font-size:20px;outline:1px solid #ffebbb8c;outline-offset:-4px;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
 .admit span{border:6px solid transparent;border-right:0;border-left:9px solid currentColor}
 footer{font-size:14px;font-weight:550;letter-spacing:.13em;gap:17px;color:#d7c6a6;margin-top:clamp(25px,4.7vh,46px)}
@@ -80,44 +84,71 @@ footer i{color:var(--gold);width:5px;height:5px}
   .picture{height:clamp(130px,29vh,184px)}header p{margin:10px 0 17px;font-size:14px}
   .stock p{font-size:16px}footer{margin-top:22px}
 }
-@media(max-width:740px),(max-aspect-ratio:4/5){
+@media(max-width:925px),(max-aspect-ratio:4/5){
   body{--gutter:clamp(16px,4.8vw,45px)}
   body::before{inset:6px;outline-offset:-4px}
   main{width:min(540px,100%)}
-  .crest img{height:clamp(28px,5vh,47px)}
+  .crest img{height:clamp(24px,4vh,47px)}
   h1{font-size:clamp(25px,8.55vw,53px);text-shadow:0 1px #492519,0 3px #ae5136}
-  header p{font-size:14px;margin:12px 0 clamp(16px,2.5vh,28px)}
-  nav{flex-direction:column;gap:clamp(14px,2.2vh,24px)}
-  .game{max-width:none;flex:auto;display:grid;grid-template-columns:38% 1fr;min-height:clamp(150px,22.5svh,210px)}
+  header p{font-size:14px;margin:9px 0 clamp(14px,2vh,28px)}
+  nav{flex-direction:column;gap:clamp(12px,1.8vh,24px)}
+  .game{max-width:none;flex:auto;display:grid;grid-template-columns:38% 1fr;min-height:clamp(138px,17.5svh,210px)}
   .picture{position:relative;min-width:0;height:auto}
   .picture img{position:absolute;inset:0}
-  .stock{border:none;border-left:1px solid var(--ink);padding:12px clamp(8px,2.6vw,18px)}
+  .stock{border:none;border-left:1px solid var(--ink);padding:9px clamp(8px,2.6vw,18px)}
   .genre{margin:0;background:none;clip-path:none;color:var(--color);padding:0;font-size:12px;letter-spacing:.105em;height:auto}
-  h2{height:auto;margin:5px 0}
+  h2{height:auto;margin:3px 0}
   .sevens h2{font-size:clamp(15px,4.15vw,24px)}
   .riverwise h2{font-size:clamp(25px,7.9vw,39px)}
   .tide h2{font-size:clamp(27px,8vw,42px)}
-  .stock p{line-height:1.09;padding-bottom:9px;font-size:clamp(14px,3.9vw,17px)}
+  .velvet h2{font-size:clamp(26px,7.5vw,40px)}
+  .stock p{line-height:1.09;padding-bottom:7px;font-size:clamp(14px,3.75vw,17px)}
   .admit{font-size:16px;height:34px;gap:7px;width:85%}
   footer{margin:24px 0 0;gap:9px;letter-spacing:.07em;font-size:12px}
 }
-@media(max-width:740px) and (max-height:715px){
-  .crest{display:none}.stock p{display:none}.game{min-height:clamp(120px,22svh,154px)}
-  h2{min-height:32px}.stock{padding-block:9px}
+@media(max-width:925px) and (max-height:880px){
+  .crest{display:none}
+  body{padding-block:18px}
+  footer{margin-top:19px}
+}
+@media(max-width:925px) and (max-height:795px){
+  .stock p{display:none}.game{min-height:clamp(103px,17svh,134px)}
+  h2{min-height:30px}
+}
+@media(max-width:925px) and (max-height:620px){
+  body{padding-block:14px}
+  h2{min-height:21px;margin:2px 0}
+  .stock{padding-block:8px}
+  footer{display:none}
+}
+@media(min-width:630px) and (max-width:925px) and (max-height:900px){
+  main{width:100%}
+  nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .game{min-height:clamp(106px,31svh,206px)}
+  .sevens h2{font-size:2.15vw}.riverwise h2{font-size:4vw}.tide h2{font-size:4.3vw}
+  .velvet h2{font-size:4.4vw}
+  .stock{padding:9px}
+  .stock p{display:block;font-size:16px;margin-block:auto}
 }
 @media(orientation:landscape) and (max-height:500px) and (min-width:501px){
   body{padding:14px 20px}body::before{inset:5px}main{width:100%}
   .crest,.stock p,footer,header p{display:none}
   h1{font-size:clamp(23px,8.8vh,41px);margin:0 0 5vh}
-  nav{flex-direction:row;gap:2.2vw}
+  nav{display:flex;flex-direction:row;gap:1.7vw}
   .game{display:flex;min-height:0;flex:1}
   .picture{height:40vh;position:relative}
   .picture img{position:absolute;inset:0}
-  .stock{border:0;border-top:1px solid var(--ink);padding:0 7px 9px}
+  .stock{border:0;border-top:1px solid var(--ink);padding:0 5px 9px}
   h2{height:9vh;min-height:0;margin:4px 0}
-  .sevens h2{font-size:2.15vw}.riverwise h2{font-size:4vw}.tide h2{font-size:4.3vw}
-  .genre{font-size:clamp(9px,1.65vw,13px);height:20px;margin-top:-11px;padding-inline:13px;clip-path:none;background:var(--ink);color:var(--paper)}
+  .sevens h2{font-size:1.68vw}.riverwise h2{font-size:3.5vw}.tide h2{font-size:3.9vw}
+  .velvet h2{font-size:3.75vw}
+  .genre{font-size:clamp(9px,1.3vw,13px);height:20px;margin-top:-11px;padding-inline:9px;clip-path:none;background:var(--ink);color:var(--paper)}
   .admit{height:32px;font-size:15px}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:501px) and (max-width:660px){
+  .genre{padding-inline:5px;letter-spacing:.05em}
+  .genre::before,.genre::after{display:none}
+  .velvet h2{font-size:3.55vw}
 }
 @media(prefers-reduced-motion:reduce){.game,.picture img{transition:none}}
 </style>
@@ -157,6 +188,15 @@ footer i{color:var(--gold);width:5px;height:5px}
         <span class="admit">Play<span aria-hidden="true"></span></span>
       </div>
     </a>
+    <a class="game velvet" href="velvetjack/" data-game="velvetjack" aria-label="Play Velvet Jack">
+      <div class="picture"><img alt="" src="renard.webp"></div>
+      <div class="stock">
+        <div class="genre">Blackjack</div>
+        <h2>Velvet Jack</h2>
+        <p>Rewrite your next hit. Collect comic covers and beat seven dealers.</p>
+        <span class="admit">Play<span aria-hidden="true"></span></span>
+      </div>
+    </a>
   </nav>
   <footer><span>Single player</span><i aria-hidden="true"></i><span>Saves stay on this device</span></footer>
 </main>
@@ -169,7 +209,9 @@ footer i{color:var(--gold);width:5px;height:5px}
     if (!dir) return;
     e.preventDefault();
     const i = games.indexOf(document.activeElement);
-    games[i === -1 ? (dir > 0 ? 0 : games.length - 1) : (i + dir + games.length) % games.length].focus();
+    const vertical = e.key === 'ArrowUp' || e.key === 'ArrowDown';
+    const step = vertical && getComputedStyle(games[0].parentElement).display === 'grid' ? 2 : 1;
+    games[i === -1 ? (dir > 0 ? 0 : games.length - 1) : (i + dir * step + games.length) % games.length].focus();
   });
 </script>
 </body>
