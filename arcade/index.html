@@ -9,6 +9,7 @@
 <style>@font-face{font-family:Show;src:url(ultra-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:Hand;src:url(barlow-condensed.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:Cut;src:url(passion.woff2);font-display:swap}
+@font-face{font-family:Pirata;src:url(pirata-one.woff2);font-display:swap}
 :root{color-scheme:dark;--ink:#111d1e;--gold:#f2c278;--pale:#ffeac1;--gutter:clamp(16px,4vw,54px)}
 *{box-sizing:border-box}
 body,h1,h2,p{margin:0}
@@ -50,12 +51,15 @@ nav{gap:clamp(18px,2.5vw,38px);align-items:stretch}
 .picture img{height:100%;width:100%;display:block;object-fit:cover;transition:transform .6s cubic-bezier(.15,.8,.36,1)}
 .sevens img{object-position:50% 53%}
 .riverwise img{object-position:50% 24%}
+.tide{--paper:#d5e6d4;--color:#104846}
+.tide img{object-position:50% 54%}
 .stock{position:relative;flex:1;flex-direction:column;border-top:2px solid var(--ink);padding:0 5% clamp(13px,2.3vh,24px)}
 .genre{margin-top:-14px;height:26px;color:var(--paper);background:var(--ink);padding:0 19px;gap:.67em;letter-spacing:.13em;font-size:14px;font-weight:650;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%,7px 50%)}
 .genre::before,.genre::after{width:4px;height:4px}
 h2{height:clamp(40px,min(4.8vw,7.2vh),62px);display:flex;align-items:center;justify-content:center;margin:6px 0 4px;white-space:nowrap;line-height:1}
 .sevens h2{font:400 clamp(18px,2.05vw,27px)/1 Show,Georgia,serif;letter-spacing:-.05em}
 .riverwise h2{font:400 clamp(33px,4.25vw,54px)/1 Cut,Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase}
+.tide h2{font:400 clamp(38px,4.2vw,56px)/1 Pirata,Georgia,serif;letter-spacing:.015em}
 .stock p{font-size:clamp(16px,1.45vw,19px);max-width:27ch;line-height:1.19;text-wrap:balance;margin:0 auto auto;padding-bottom:clamp(12px,2.3vh,22px)}
 .admit{width:82%;height:44px;gap:12px;background:var(--color);color:#fff0d1;letter-spacing:.17em;font-weight:700;font-size:20px;outline:1px solid #ffebbb8c;outline-offset:-4px;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
 .admit span{border:6px solid transparent;border-right:0;border-left:9px solid currentColor}
@@ -92,6 +96,7 @@ footer i{color:var(--gold);width:5px;height:5px}
   h2{height:auto;margin:5px 0}
   .sevens h2{font-size:clamp(15px,4.15vw,24px)}
   .riverwise h2{font-size:clamp(25px,7.9vw,39px)}
+  .tide h2{font-size:clamp(27px,8vw,42px)}
   .stock p{line-height:1.09;padding-bottom:9px;font-size:clamp(14px,3.9vw,17px)}
   .admit{font-size:16px;height:34px;gap:7px;width:85%}
   footer{margin:24px 0 0;gap:9px;letter-spacing:.07em;font-size:12px}
@@ -110,7 +115,7 @@ footer i{color:var(--gold);width:5px;height:5px}
   .picture img{position:absolute;inset:0}
   .stock{border:0;border-top:1px solid var(--ink);padding:0 7px 9px}
   h2{height:9vh;min-height:0;margin:4px 0}
-  .sevens h2{font-size:2.15vw}.riverwise h2{font-size:4vw}
+  .sevens h2{font-size:2.15vw}.riverwise h2{font-size:4vw}.tide h2{font-size:4.3vw}
   .genre{font-size:clamp(9px,1.65vw,13px);height:20px;margin-top:-11px;padding-inline:13px;clip-path:none;background:var(--ink);color:var(--paper)}
   .admit{height:32px;font-size:15px}
 }
@@ -140,6 +145,15 @@ footer i{color:var(--gold);width:5px;height:5px}
         <div class="genre">Texas Hold’em</div>
         <h2>Riverwise</h2>
         <p>Read five rivals at the table or practice at the academy.</p>
+        <span class="admit">Play<span aria-hidden="true"></span></span>
+      </div>
+    </a>
+    <a class="game tide" href="blacktide/" data-game="blacktide" aria-label="Play Blacktide">
+      <div class="picture"><img alt="" src="siren.webp"></div>
+      <div class="stock">
+        <div class="genre">Trick taking</div>
+        <h2>Blacktide</h2>
+        <p>Bid against three pirate captains. Win exactly the tricks you called.</p>
         <span class="admit">Play<span aria-hidden="true"></span></span>
       </div>
     </a>

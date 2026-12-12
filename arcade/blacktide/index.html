@@ -1,0 +1,4549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#061517" />
+    <title>Blacktide · Dreadwake</title>
+    <style>:root{--asset-5:url(assets/stain.webp);--asset-6:url(assets/low.webp);--asset-7:url(assets/mid.webp);--asset-8:url(assets/court.webp);--asset-9:url(assets/seals.webp);--asset-10:url(assets/table.webp);--asset-11:url(assets/reef.webp);--asset-12:url(assets/throne.webp);--asset-13:url(assets/captains.webp);--asset-14:url(assets/back.webp);--asset-15:url(assets/ribbon.webp);--asset-16:url(assets/ledger.webp);--asset-17:url(assets/strip.webp);--asset-18:url(assets/brass.webp);--asset-19:url(assets/powers.webp);--asset-20:url(assets/portrait.webp)}
+@font-face {
+  font-family: Label;
+  src: url(assets/label.woff2);
+}
+@font-face {
+  font-family: Pirata;
+  src: url(assets/pirata-one.woff2);
+}
+@font-face {
+  font-family: Fell;
+  src: url(assets/im-fell-english-sc.woff2);
+}
+@font-face {
+  font-family: Alegreya;
+  src: url(assets/alegreya.woff2);
+}
+@font-face {
+  font-family: Numbers;
+  src: url(assets/eb-garamond.woff2);
+}
+.back,
+.card {
+  position: relative;
+  display: block;
+  aspect-ratio: 0.69;
+  width: 100%;
+  border-radius: 6%;
+  box-shadow:
+    0 1.5px 0 #9a6944,
+    0 3px 0 #241a15,
+    0 8px 16px #0009,
+    0 0 2px #000;
+}
+.blood {
+  --ink: #a21517;
+  --tint: #ff8e73;
+}
+.tide {
+  --ink: #0e437e;
+  --tint: #7fc6ff;
+}
+.coin {
+  --ink: #8b4806;
+  --tint: #ffce62;
+}
+.bone {
+  --ink: #084c43;
+  --tint: #82ffcb;
+}
+.card {
+  color: var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  background: radial-gradient(ellipse, #fff5d8 38%, #edd6ae 81%, #c39463 100%);
+  box-shadow:
+    inset 0 0 2px 1px #402413bd,
+    inset 0 0 13px #974d153d,
+    0 1px 0 #edd3a5,
+    0 3px 0 #7d6245,
+    0 8px 14px #0009,
+    0 0 3px #000;
+}
+.card:before,
+.card:after {
+  content: '';
+  position: absolute;
+  inset: 3%;
+  border: 1.1cqw solid var(--ink);
+  border-radius: 5%;
+  opacity: 0.64;
+}
+.card:after {
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--asset-5) center/cover;
+  opacity: 0.17;
+  mix-blend-mode: color-burn;
+}
+.card .plate,
+.card .seal,
+.seal {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  width: 84%;
+  left: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  background-size: 400% 400%;
+  mix-blend-mode: multiply;
+  filter: contrast(1.15);
+  clip-path: inset(0.8%);
+}
+.low {
+  background-image: var(--asset-6);
+}
+.mid {
+  background-image: var(--asset-7);
+}
+.court {
+  background-image: var(--asset-8);
+}
+.card .seal,
+.seal {
+  background-image: var(--asset-9);
+  background-size: 400% 200%;
+}
+.card .seal {
+  width: 89%;
+  left: 5.5%;
+}
+.index {
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  font: 26cqw/0.83 Numbers;
+  text-align: center;
+  width: 23%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  letter-spacing: -1.4cqw;
+  text-shadow:
+    0 0 2cqw #ffecc3,
+    1cqw 1cqw 0 #ffedce;
+}
+.index .icon {
+  font-size: 14.8cqw;
+  filter: drop-shadow(0 0 1.5cqw #fff1ce) drop-shadow(0 0 1cqw #fff1ce);
+}
+.index:nth-last-child(2) {
+  top: auto;
+  left: auto;
+  bottom: 5%;
+  right: 4%;
+  transform: rotate(180deg);
+}
+.filigree {
+  position: absolute;
+  left: 33%;
+  top: 9%;
+  width: 48%;
+  opacity: 0.85;
+}
+.filigree:last-child {
+  left: 19%;
+  top: auto;
+  bottom: 9%;
+  transform: rotate(180deg);
+}
+.card .plate,
+.card .seal {
+  clip-path: polygon(0 15%, 24% 15%, 24% 0.8%, 99% 0.8%, 99% 85%, 76% 85%, 76% 99%, 1% 99%);
+}
+:root {
+  font-size: min(0.069444vw, 0.111111dvh);
+  color-scheme: dark;
+  --cream: #fff0cc;
+  --gold: #f4cb80;
+  --sea: #90efdc;
+  --dark: #051414;
+  --cw: 143rem;
+  --tw: 118rem;
+  --spacing: 131rem;
+  --handwidth: 775rem;
+  --posY: 83.7%;
+  --lift: -22rem;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #020a0b;
+  color: var(--cream);
+  font:
+    21rem/1.22 Alegreya,
+    serif;
+  text-align: center;
+  overflow: hidden;
+  user-select: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: default;
+}
+button:enabled:hover {
+  color: #fff6d7;
+}
+[hidden],
+:empty:is(#center, #message, #tip) {
+  display: none !important;
+}
+.icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font-weight: 400;
+}
+small,
+.small {
+  font:
+    15rem/1.15 Label,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.115em;
+  color: var(--gold);
+}
+em {
+  font-style: normal;
+  color: var(--sea);
+}
+b,
+strong {
+  font-weight: normal;
+  color: var(--gold);
+}
+#board {
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  overflow: hidden;
+  --cloth: var(--asset-10);
+  background: #071315 var(--cloth) center/cover;
+  text-shadow: 0 2px 4px #000;
+}
+#board[data-stage='2'] {
+  --cloth: var(--asset-11);
+}
+#board[data-stage='3'] {
+  --cloth: var(--asset-12);
+}
+#board:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #0006 0, transparent 21%, transparent 74%, #0004),
+    radial-gradient(ellipse at center, #27cab10d, transparent 73%);
+  pointer-events: none;
+}
+#fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+.position {
+  position: absolute;
+  translate: -50% -50%;
+  left: 50%;
+  top: 50%;
+}
+header {
+  position: absolute;
+  inset: 24rem 28rem auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  z-index: 6;
+  pointer-events: none;
+}
+header button {
+  pointer-events: auto;
+}
+#brand {
+  padding: 0 26rem 12rem;
+  filter: drop-shadow(0 3px 10px #000) drop-shadow(0 0 3px #000);
+  line-height: 1;
+}
+#brand span {
+  display: block;
+  color: #ffdf99;
+  background: linear-gradient(#fff8d8 8%, #ffda8c 52%, #c68437 93%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font: 54rem/1 Pirata;
+}
+#brand small {
+  color: #ffedc7;
+  font-size: 15rem;
+  letter-spacing: 0.18em;
+}
+nav {
+  display: flex;
+  gap: 10rem;
+}
+.medallion,
+.notch,
+.suitchoice {
+  border-radius: 50%;
+  background: linear-gradient(#19302e, #040d0f);
+  border: 1px solid #d6a654;
+  box-shadow:
+    inset 0 0 0 2px #090f10,
+    inset 0 0 0 3px #90714288,
+    0 5px 10px #000b;
+  color: var(--gold);
+  display: inline-grid;
+  place-items: center;
+}
+.medallion {
+  width: 48rem;
+  height: 48rem;
+  font: 22rem/1 Alegreya;
+}
+.medallion:hover,
+.notch:enabled:hover,
+.suitchoice:hover {
+  box-shadow:
+    0 0 20rem #fbc85b60,
+    inset 0 0 11rem #be913750;
+  border-color: #fff4c5;
+}
+.medallion.on {
+  color: var(--sea);
+  border-color: var(--sea);
+}
+/* Captains */
+.rival {
+  width: 240rem;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  filter: drop-shadow(0 4px 6px #0009);
+}
+.r1,
+.r3 {
+  left: 15%;
+  top: 41.2%;
+}
+.r3 {
+  left: 85%;
+}
+.r2 {
+  top: 11.2%;
+}
+.portrait {
+  width: 131rem;
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 50%;
+  position: relative;
+  background: var(--asset-13) var(--pos) center/300% 100%;
+  box-shadow:
+    0 0 0 2rem #271607,
+    0 0 0 4rem #d3984c,
+    0 0 0 7rem #452913,
+    0 0 0 8rem #bd8642,
+    0 7rem 19rem #000,
+    inset 0 0 9rem #000;
+  transition: box-shadow 0.3s;
+}
+.r2 .portrait {
+  width: 101rem;
+}
+.acting .portrait,
+.rival:hover .portrait {
+  box-shadow:
+    0 0 0 3rem #eaffc5,
+    0 0 0 6rem #359781,
+    0 0 35rem 8rem #3cddc488,
+    inset 0 0 9rem #000;
+}
+.fan {
+  position: absolute;
+  top: 21%;
+  left: 50%;
+  z-index: -1;
+  width: 0;
+  height: 0;
+}
+.fan .back {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 89rem;
+  transform: translate(-50%, -50%) translate(calc(var(--f) * 149rem), calc(var(--f) * var(--f) * 32rem))
+    rotate(calc(var(--f) * 21deg));
+  box-shadow:
+    0 0 0 1rem #a37c41,
+    0 3px 9px #000;
+}
+.r1 .fan,
+.r3 .fan {
+  top: 12%;
+}
+.r1 .fan .back,
+.r3 .fan .back {
+  width: 79rem;
+  transform: translate(-50%, -50%) translate(calc(var(--f) * 92rem), calc(var(--f) * var(--f) * 32rem))
+    rotate(calc(var(--f) * 32deg));
+}
+.back {
+  background: var(--asset-14) center/100% 100%;
+}
+.sash {
+  position: relative;
+  display: block;
+  width: 217rem;
+  height: 51rem;
+  margin-top: -17rem;
+  color: #ffe6a6;
+  font: 28rem/50rem Fell;
+  text-shadow: 0 2px 2px #170703;
+  background: var(--asset-15) center/100% 100%;
+}
+.r2 .sash {
+  width: 181rem;
+  height: 44rem;
+  line-height: 44rem;
+  font-size: 25rem;
+}
+.tally {
+  margin-top: -1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rem;
+  font: 21rem/1.1 Alegreya;
+  text-shadow:
+    0 2px 3px #000,
+    0 0 6px #000;
+}
+.tally .points {
+  color: #f3d092;
+  font-size: 0.87em;
+}
+.tally .points:before {
+  content: '✦';
+  margin-right: 7rem;
+  font-size: 0.7em;
+}
+.pennant {
+  display: inline-block;
+  color: #ffdc86;
+  margin-right: 5rem;
+}
+#me,
+#trump {
+  top: 83%;
+  width: 213rem;
+  z-index: 4;
+  min-height: 171rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 7px #000a);
+}
+#me {
+  left: 14%;
+  background: var(--asset-16) center/100% 100%;
+  gap: 4rem;
+}
+#me:hover,
+#trump:hover {
+  filter: brightness(1.18) drop-shadow(0 0 8px #ffd67944);
+}
+#me .count {
+  white-space: nowrap;
+  font: 43rem/1 Pirata;
+}
+#me small {
+  font-size: 16rem;
+}
+#me .log {
+  font: 20rem Alegreya;
+  color: #edd6ad;
+}
+#me .log .icon {
+  margin-right: 5rem;
+  color: var(--gold);
+}
+#me .pips {
+  display: flex;
+  justify-content: center;
+  gap: 7rem;
+  margin: 5rem 0 7rem;
+}
+.pips i {
+  width: 11rem;
+  height: 11rem;
+  background: #090d09;
+  box-shadow: 0 0 0 1px #b58d54;
+  transform: rotate(45deg);
+}
+.pips i.hit {
+  background: var(--sea);
+  box-shadow: 0 0 9px #69e5b4;
+}
+.pips i.miss,
+.over {
+  color: #ffa484;
+}
+.pips i.miss {
+  background: #c33;
+}
+#trump {
+  left: 86%;
+  color: var(--tint);
+  text-shadow: 0 2px 3px #000;
+}
+.coinface {
+  width: 114rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 64rem;
+  position: relative;
+  background: radial-gradient(circle, var(--ink), #0c0a07 74%);
+  border: 4rem double #ffdf96;
+  box-shadow:
+    0 0 0 4rem #683a11,
+    0 0 0 6rem #e7b868,
+    0 9rem 18rem #000,
+    inset 0 0 14rem #000;
+}
+.coinface:before {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border: 3rem dotted #e7b86899;
+  border-radius: 100%;
+}
+.trim {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--asset-17) center/100% 100%;
+}
+#trump .trim {
+  width: 212rem;
+  height: 56rem;
+  margin-top: -14rem;
+  z-index: 1;
+  font: 23rem Fell;
+  gap: 7rem;
+}
+#trump small {
+  font-size: 14rem;
+}
+/* Before the first card */
+#center {
+  top: 42.5%;
+  width: 590rem;
+  z-index: 3;
+  filter: drop-shadow(0 10rem 18rem #000b);
+}
+.panel {
+  position: relative;
+  background: var(--asset-16) center/100% 100%;
+  padding: 36rem 45rem;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 11rem;
+  isolation: isolate;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15rem;
+}
+.eyebrow:before,
+.eyebrow:after {
+  content: '';
+  width: 61rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #bb8b4f);
+}
+.eyebrow:after {
+  scale: -1 1;
+}
+h1,
+h2 {
+  font: 54rem/1 Pirata;
+  color: #ffdfa0;
+  text-shadow:
+    0 3px 2px #050607,
+    0 0 14rem #dd7b2333;
+}
+.numbers {
+  display: flex;
+  gap: 10rem;
+  justify-content: center;
+  width: 100%;
+  margin: 4rem 0 0;
+}
+.notch {
+  width: 59rem;
+  aspect-ratio: 1;
+  font: 35rem/1 Numbers;
+  flex-shrink: 1;
+  max-width: 13%;
+}
+.notch[aria-pressed='true'],
+.notch[aria-pressed='true']:hover {
+  color: #211609;
+  background: radial-gradient(circle, #fff1b9, #dea045 65%, #804a0d);
+  border-color: #ffeda8;
+  box-shadow:
+    0 0 18px #feb34663,
+    inset 0 0 0 3rem #a96328,
+    inset 0 0 0 4rem #ffdd85;
+  transform: translateY(-3rem);
+}
+.payout {
+  font-size: 21rem;
+}
+.payout em {
+  margin-right: 6rem;
+}
+.flag {
+  font: 19rem/1.2 Alegreya;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9rem;
+  color: var(--gold);
+}
+.flag:disabled {
+  opacity: 0.67;
+}
+.flag span {
+  color: #d1c3ac;
+  font-size: 0.92em;
+}
+.check {
+  border: 1px solid #bb8c48;
+  background: #0c0b09;
+  width: 20rem;
+  aspect-ratio: 1;
+  border-radius: 4rem;
+  font: 18rem/18rem Label;
+}
+.flag[aria-pressed='true'] .check {
+  color: var(--dark);
+  background: var(--sea);
+}
+.brass {
+  font: 29rem/1 Fell;
+  text-shadow: 0 1px #fce08888;
+  color: #271404;
+  width: 305rem;
+  height: 63rem;
+  background: var(--asset-18) center/100% 100%;
+  filter: drop-shadow(0 5rem 5rem #000);
+  transition:
+    filter 0.18s,
+    transform 0.18s;
+}
+.brass:enabled:hover {
+  filter: brightness(1.2) drop-shadow(0 0 12rem #fdad3745);
+  color: #211207;
+  transform: translateY(-2rem);
+}
+.brass:active {
+  transform: scale(0.96);
+}
+/* Cards and the trick */
+.rare {
+  background: var(--asset-19) var(--x) var(--y) / 300% 200%;
+  box-shadow:
+    0 0 0 1px #ffe9a5,
+    0 2px 0 1px #805020,
+    0 6px 13px #000d;
+  color: #ffedae;
+  text-shadow: 0 2px 3px #000;
+}
+.card.rare:before {
+  border: 1cqw solid #fbd577;
+  z-index: 1;
+  opacity: 0.83;
+  box-shadow: inset 0 0 5cqw #090302;
+  pointer-events: none;
+}
+.card.rare:after {
+  content: none;
+}
+.powername {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: absolute;
+  inset: 40% 0 0;
+  padding-bottom: 11%;
+  background: linear-gradient(transparent, #020908f5 58%);
+  font: 20cqw/1.12 Pirata;
+}
+.powername span {
+  font: 8.6cqw/1.18 Label;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: #fffae7;
+  margin-top: 3cqw;
+}
+.star {
+  position: absolute;
+  left: 4%;
+  top: 4%;
+  font: 17cqw/1.15 Alegreya;
+  background: linear-gradient(#0e0a04, #211000c9);
+  width: 24%;
+  border: 1cqw solid #eec875;
+  border-radius: 50%;
+  color: var(--gold);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+#hand {
+  position: absolute;
+  top: var(--posY);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  isolation: isolate;
+  z-index: 5;
+  pointer-events: none;
+}
+.hold {
+  position: absolute;
+  width: var(--cw);
+  pointer-events: auto;
+  touch-action: none;
+  translate: calc(var(--idx) * min(var(--spacing), (var(--handwidth) - var(--cw)) / var(--gaps)))
+    calc(var(--curve) * 18rem);
+  transition: translate 0.28s ease-out;
+  transform: rotate(calc(var(--offset) * 11deg));
+  transform-origin: 50% 50%;
+}
+.hold .card {
+  pointer-events: none;
+  transition:
+    transform 0.2s cubic-bezier(0.21, 0.85, 0.56, 1.15),
+    filter 0.2s;
+}
+.hold.locked .card {
+  filter: saturate(0.5) brightness(0.61);
+}
+.hold.peek,
+.hold:focus-visible {
+  z-index: 11;
+}
+.hold.peek .card,
+.hold:focus-visible .card {
+  transform: translateY(var(--lift)) rotate(calc(var(--offset) * -11deg)) scale(1.08);
+  filter: drop-shadow(0 0 10rem #ffcf79ab);
+}
+.hold.legal.peek .card {
+  filter: drop-shadow(0 0 13rem #63f7d5ad);
+}
+#tip,
+#message {
+  pointer-events: none;
+  z-index: 8;
+  top: 67.6%;
+  width: 650rem;
+  min-height: 75rem;
+  padding: 8rem 25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font: 23rem/1.19 Alegreya;
+  text-shadow: 0 2px 3px #000;
+}
+#message {
+  background: radial-gradient(ellipse, #030e0ff5, transparent 72%);
+  width: 612rem;
+}
+#message:not(:empty):before,
+#message:not(:empty):after {
+  content: '✧';
+  color: var(--gold);
+  font: 31rem/1 Alegreya;
+  position: absolute;
+  left: 11%;
+  top: 30%;
+}
+#message:not(:empty):after {
+  right: 11%;
+  left: auto;
+}
+#message small,
+#tip small {
+  font-size: 15rem;
+  line-height: 1.3;
+  letter-spacing: 0.085em;
+}
+#tip {
+  background: #061615fa;
+  box-shadow: 0 4px 17px #0009;
+  border: 1px solid #bf9154;
+  border-radius: 7rem;
+  top: 65.5%;
+  width: max-content;
+  max-width: 710rem;
+  min-height: 66rem;
+  font-size: 20rem;
+}
+#board:has(#tip:not(:empty)) #message {
+  visibility: hidden;
+}
+#tip b {
+  font-family: Fell;
+  font-size: 23rem;
+}
+#tip strong {
+  color: var(--sea);
+  margin-left: 10rem;
+}
+.slot {
+  position: absolute;
+  translate: -50% -50%;
+  width: var(--tw);
+  aspect-ratio: 0.69;
+  z-index: 1;
+  transform: rotate(var(--rot));
+}
+.slot.empty {
+  border-radius: 7%;
+  box-shadow:
+    0 0 0 1px #cca35d48,
+    inset 0 0 11px #0005;
+  background: #030c0f33;
+  color: #dcc58b66;
+  font-size: 30rem;
+  display: grid;
+  place-items: center;
+}
+.s1 {
+  left: calc(50% - 166rem);
+  top: 41%;
+  --rot: -8deg;
+}
+.s2 {
+  left: 50%;
+  top: 31.6%;
+  --rot: 3deg;
+}
+.s3 {
+  left: calc(50% + 166rem);
+  top: 41%;
+  --rot: 8deg;
+}
+.s0 {
+  left: 50%;
+  top: 52.4%;
+  --rot: -3deg;
+}
+.slot.full {
+  cursor: help;
+}
+.slot.best .card {
+  box-shadow:
+    0 0 0 2px #ffefa0,
+    0 0 0 4px #926625,
+    0 0 32rem 6rem #ffb633ad,
+    0 5rem 16rem #000;
+}
+.slot.silenced .card {
+  filter: grayscale(0.85) brightness(0.7);
+}
+.tag {
+  position: absolute;
+  left: 50%;
+  bottom: -8rem;
+  translate: -50% 0;
+  background: #10160e;
+  color: var(--gold);
+  font: 14rem/1 Label;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  border: 1px solid #d9ab61;
+  padding: 6rem 10rem;
+  border-radius: 6rem;
+  box-shadow: 0 3px 6px #000;
+}
+.best .tag {
+  color: #261707;
+  background: linear-gradient(#ffefa4, #ce853c);
+}
+.flight {
+  position: fixed;
+  pointer-events: none;
+  z-index: 15;
+  transform-origin: 50% 50%;
+}
+#board[data-mode='result'] #hand {
+  opacity: 0.7;
+}
+.star svg {
+  width: 78%;
+  height: 78%;
+}
+.star[data-power='witch'] {
+  color: #fba7ff;
+}
+.star[data-power='leviathan'] {
+  color: #72f5eb;
+}
+.star[data-power='ghost'] {
+  color: #8dfdc8;
+}
+.star[data-power='undertow'] {
+  color: #89ccff;
+}
+.star[data-power='stormglass'] {
+  color: #ff8c60;
+}
+.result h1 {
+  font-size: 46rem;
+}
+#board[data-mode='result'] #center {
+  top: 44.5%;
+}
+.result {
+  gap: 8rem;
+}
+#board[data-mode='result'] #message {
+  top: 69.5%;
+  font-size: 20rem;
+  min-height: 50rem;
+}
+#board[data-mode='result'] #message small {
+  font-size: 13rem;
+}
+
+.result .payout {
+  margin-bottom: 4rem;
+}
+.standing {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 1fr;
+  align-items: center;
+  width: 100%;
+  gap: 9rem 4rem;
+  font: 23rem/1 Alegreya;
+  margin: 7rem 0;
+}
+.standing .small {
+  font-size: 14rem;
+  letter-spacing: 0.065em;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid #91652d80;
+}
+.standing .mine {
+  color: var(--sea);
+}
+.standing .bestscore {
+  color: #ffe3a0;
+}
+.soft {
+  font: 19rem/1 Label;
+  color: var(--gold);
+  padding: 7rem 10rem;
+}
+.soft:hover {
+  text-decoration: underline;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rem;
+}
+dialog {
+  --unit: clamp(0.79px, min(0.14vw, 0.13dvh), 1.17px);
+  font: calc(19 * var(--unit))/1.28 Alegreya;
+  text-align: left;
+  width: min(95vw, 41em);
+  max-width: none;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  background: radial-gradient(ellipse at 50% 0, #163331, #061515 70%);
+  box-shadow:
+    inset 0 0 25px #000b,
+    0 11px 60px #000;
+  border: 4px double #c49353;
+  color: var(--cream);
+  padding: 1.6em 2em;
+  border-radius: 0.7em;
+  scrollbar-color: #a78044 #041010;
+  user-select: text;
+}
+dialog::backdrop {
+  background: #010508bf;
+  backdrop-filter: blur(4px);
+}
+dialog h2 {
+  text-align: center;
+  font-size: 2.15em;
+  margin: 0 0.5em 0.45em;
+}
+dialog h3 {
+  font: 1.22em Fell;
+  color: var(--gold);
+  margin: 0.7em 0 0.2em;
+}
+dialog p {
+  margin: 0.35em 0;
+}
+dialog .close {
+  position: absolute;
+  right: 0.58em;
+  top: 0.56em;
+  width: 1.85em;
+  aspect-ratio: 1;
+  height: auto;
+  font-size: 1.1em;
+}
+dialog .brass {
+  width: 11em;
+  height: 2.25em;
+  font-size: 1.35em;
+  margin: 0.5em auto 0;
+  display: block;
+}
+dialog .soft {
+  font-size: 1em;
+  padding: 0.55em;
+  text-align: center;
+}
+dialog .actions {
+  margin-top: 0.66em;
+}
+dialog .standing {
+  font-size: 1.1em;
+  gap: 0.54em 0.2em;
+}
+dialog .standing .small {
+  font-size: 0.68em;
+}
+dialog.compact {
+  width: min(95vw, 26em);
+  text-align: center;
+}
+.codex {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+  margin-top: 1.15em;
+}
+.entry {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 4.5em 1fr;
+  gap: 0.65em;
+  font-size: 0.93em;
+}
+.entry h3 {
+  margin: 0 0 0.1em;
+}
+.detail {
+  width: min(20dvh, 9em);
+  margin: 0 auto 1em;
+}
+.detail + .forecast {
+  margin-bottom: 0.7em;
+}
+.forecast {
+  color: var(--sea);
+  font-size: 1.12em;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  margin: 1em 0;
+}
+.setting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5em 0.7em;
+  background: #0004;
+  border: 1px solid #c4935366;
+  border-radius: 0.25em;
+}
+.setting b {
+  color: var(--sea);
+}
+.suits {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 0.35em;
+  margin: 1em auto;
+}
+.suitchoice {
+  color: var(--tint);
+  gap: 0.3em;
+  padding: 0.5em;
+  aspect-ratio: 1;
+  width: 4.7em;
+  font-size: 0.95em;
+  border-radius: 0.6em;
+}
+.suitchoice .icon {
+  font-size: 2em;
+}
+.trickline {
+  border-top: 1px solid #a77a4655;
+  padding: 0.55em 0;
+  font-size: 0.92em;
+}
+.trickline div {
+  color: #d5cfb8;
+  font-size: 0.94em;
+}
+@media (max-aspect-ratio: 11/10) {
+  :root {
+    font-size: min(0.25vw, 0.125dvh);
+    --tw: 79rem;
+    --cw: 99rem;
+    --handwidth: 370rem;
+    --spacing: 77rem;
+    --posY: 86%;
+    --lift: -15rem;
+  }
+  #board {
+    --cloth: var(--asset-20);
+  }
+  header {
+    inset: 9rem 11rem auto;
+  }
+  #brand {
+    padding: 0 4rem 0 7rem;
+  }
+  #brand span {
+    font-size: 33rem;
+  }
+  #brand small {
+    font-size: 10rem;
+    letter-spacing: 0.1em;
+  }
+  .medallion {
+    width: 36rem;
+    height: 36rem;
+    font-size: 18rem;
+  }
+  nav {
+    gap: 6rem;
+    margin-top: 4rem;
+  }
+  .rival {
+    width: 116rem;
+    top: 16.7%;
+  }
+  .r1 {
+    left: 18%;
+  }
+  .r3 {
+    left: 82%;
+  }
+  .rival .portrait {
+    width: 65rem;
+  }
+  .rival .sash {
+    width: 116rem;
+    height: 31rem;
+    line-height: 31rem;
+    font-size: 17rem;
+    margin-top: -9rem;
+  }
+  .tally {
+    font-size: 15rem;
+    gap: 4rem;
+  }
+  .tally .points:before {
+    margin-right: 4rem;
+  }
+  .fan,
+  .r1 .fan,
+  .r3 .fan {
+    top: 17%;
+  }
+  .fan .back,
+  .r1 .fan .back,
+  .r3 .fan .back {
+    width: 37rem;
+    transform: translate(-50%, -50%) translate(calc(var(--f) * 36rem), calc(var(--f) * var(--f) * 14rem))
+      rotate(calc(var(--f) * 27deg));
+  }
+  #center {
+    top: 43%;
+    width: 389rem;
+  }
+  .panel {
+    padding: 23rem 24rem;
+    gap: 8rem;
+  }
+  .eyebrow {
+    font-size: 12rem;
+    gap: 8rem;
+  }
+  .eyebrow:before,
+  .eyebrow:after {
+    width: 32rem;
+  }
+  h1,
+  .result h1 {
+    font-size: 35rem;
+  }
+  .notch {
+    width: 45rem;
+    font-size: 25rem;
+  }
+  .numbers {
+    gap: 4rem;
+    margin: 0;
+  }
+  .payout,
+  .flag {
+    font-size: 16rem;
+  }
+  .brass {
+    width: 218rem;
+    height: 49rem;
+    font-size: 22rem;
+  }
+  #me,
+  #trump {
+    top: 64%;
+    min-height: 62rem;
+    width: 156rem;
+  }
+  #me {
+    left: 26%;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 1rem 8rem;
+    padding: 9rem 11rem;
+  }
+  #me .count {
+    font: 21rem/1 Pirata;
+    grid-column: 1;
+    grid-row: 1/3;
+  }
+  #me .log {
+    font-size: 15rem;
+    line-height: 1.15;
+  }
+  #me small {
+    font-size: 11rem;
+  }
+  #me .pips {
+    display: none;
+  }
+  #trump {
+    left: 74%;
+    flex-direction: row;
+    width: 167rem;
+  }
+  .coinface {
+    width: 49rem;
+    font-size: 27rem;
+    border: 2rem solid #dfa75d;
+    box-shadow:
+      0 0 0 2rem #45260c,
+      0 0 0 3rem #a37c3e;
+    z-index: 1;
+  }
+  #trump .trim {
+    width: 113rem;
+    height: 46rem;
+    font-size: 17rem;
+    flex-direction: column-reverse;
+    gap: 0;
+    margin: 0 0 0 -9rem;
+  }
+  #trump small {
+    font-size: 10rem;
+  }
+  #message,
+  #tip {
+    top: 72%;
+    width: 96%;
+    font-size: 17rem;
+    line-height: 1.18;
+    min-height: 45rem;
+    padding: 5rem 6rem;
+  }
+  #tip {
+    font-size: 15rem;
+  }
+  #tip b {
+    font-size: 16rem;
+  }
+  #message small {
+    font-size: 12rem;
+  }
+  #message:before,
+  #message:after {
+    display: none;
+  }
+  .hold {
+    translate: calc(var(--idx) * min(var(--spacing), (var(--handwidth) - var(--cw)) / var(--gaps)))
+      calc(var(--curve) * 15rem);
+  }
+  .s1 {
+    left: calc(50% - 104rem);
+    top: 42%;
+  }
+  .s2 {
+    top: 33%;
+  }
+  .s3 {
+    left: calc(50% + 104rem);
+    top: 42%;
+  }
+  .s0 {
+    top: 50.3%;
+  }
+  .tag {
+    font-size: 10rem;
+    padding: 4rem 6rem;
+  }
+  .standing {
+    font-size: 17rem;
+    gap: 7rem 2rem;
+  }
+  #board[data-mode='result'] #center {
+    top: 42%;
+  }
+  #board[data-mode='result'] #message {
+    top: 72%;
+    font-size: 15rem;
+  }
+  .result {
+    gap: 5rem;
+  }
+  .result .standing {
+    margin: 1rem 0;
+  }
+  .result .payout {
+    margin: 0;
+  }
+
+  .standing .small {
+    font-size: 11rem;
+  }
+  .soft {
+    font-size: 15rem;
+  }
+}
+@media (max-width: 620px) {
+  dialog {
+    padding: 1.25em 0.84em;
+  }
+  .codex {
+    grid-template-columns: 1fr;
+  }
+  .entry {
+    font-size: 1em;
+  }
+  dialog .close {
+    right: 0.32em;
+    top: 0.38em;
+  }
+  dialog .suitchoice {
+    font-size: 0.91em;
+  }
+}
+@media (min-aspect-ratio: 11/10) and (max-aspect-ratio: 7/5) {
+  :root {
+    --cw: 149rem;
+    --tw: 128rem;
+    --lift: -36rem;
+  }
+  #center {
+    scale: 1.09;
+  }
+}
+body.still *,
+body.still *:before,
+body.still *:after {
+  transition: none !important;
+  animation: none !important;
+}
+.exact {
+  color: var(--sea);
+}
+</style>
+  <style>.arcade-return {
+  display:inline-flex;align-items:center;justify-content:center;gap:.38em;
+  border:1px solid #f1ca84aa;border-radius:2em;line-height:1;
+  text-decoration:none;color:#ffe7b3;background:#0b2222e8;white-space:nowrap;
+}
+.arcade-return:hover,.arcade-return:focus-visible {background:#7e291c;color:white;outline:2px solid #ffde8b}
+.arcade-return svg {fill:currentColor;flex:none}
+#title .arcade-return {height:49px;font:23px var(--engr);padding:0 16px}
+#title .arcade-return svg {width:20px;height:20px;stroke:none}
+.portrait #root #title .title-audio {gap:10px;left:38px}
+.portrait #root #titlePress {left:424px}
+.portrait #title .arcade-return {height:92px;width:92px;padding:0}
+.portrait #title .arcade-return span {display:none}
+.portrait #title .arcade-return svg {width:32px;height:32px}
+.harbour .coverTools .arcade-return {
+  font:650 clamp(14px,1.5vw,22px)/1 var(--label);text-transform:uppercase;
+  min-height:39px;padding:0 .72em;background:#12252b
+}
+.harbour .coverTools .arcade-return svg {width:1.06em;height:1.06em}
+@media(max-aspect-ratio:9/10), (max-height:500px) {
+  .harbour .coverTools .arcade-return {min-width:34px;min-height:34px;padding:0}
+  .harbour .arcade-return span {display:none}
+}
+@media(max-width:380px) {
+  .harbour .coverTools {gap:4px}
+  .harbour .coverTools .academyDoor {font-size:14px}
+}
+
+@media(orientation:landscape) and (max-height:620px) {
+  #title .arcade-return {height:80px;min-width:80px;font-size:27px}
+  #title .arcade-return svg {width:27px;height:27px}
+}
+
+/* Blacktide opens directly to the bid, so the exit sits beside the log. */
+#board header .arcade-return {
+  pointer-events:auto; width:48rem;height:48rem;margin-right:8rem;
+  border-radius:50%;color:var(--gold);box-shadow:inset 0 0 0 3px #0d1719
+}
+#board header .arcade-return svg {width:48%;height:48%}
+#board header .arcade-return span {display:none}
+#board header #brand {margin-right:auto}
+@media(max-aspect-ratio:11/10) {
+  #board header .arcade-return {width:36rem;height:36rem;margin-top:4rem;margin-right:5rem}
+}
+</style></head>
+  <body>
+    <main id="board">
+      <header><a class="arcade-return" aria-label="Back to Midnight Arcade" href="../">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>
+<span>Arcade</span></a>
+        <button id="brand" data-act="scores" aria-label="Open voyage log">
+          <span>Blacktide</span><small id="round"></small>
+        </button>
+        <nav id="controls" aria-label="Game controls"></nav>
+      </header>
+      <section id="rivals" aria-label="Other captains"></section>
+      <button data-act="scores" id="me" class="position" aria-label="Your bid and voyage log"></button>
+      <button data-act="guide" id="trump" class="position" aria-label="Trump and rules"></button>
+      <section id="play" aria-label="Current trick"></section>
+      <section id="center" class="position" aria-label="Round"></section>
+      <div id="message" class="position" aria-live="polite"></div>
+      <section id="hand" aria-label="Your cards"></section>
+      <aside id="tip" class="position"></aside>
+      <canvas id="fx" aria-hidden="true"></canvas>
+    </main>
+    <dialog id="modal" aria-labelledby="heading"></dialog>
+    <script>(() => {
+  // engine.mjs
+  var SUITS = ["blood", "tide", "coin", "bone"];
+  var NAMES = ["You", "Rook", "King", "Siren"];
+  var SIZES = [4, 5, 6, 7];
+  var POWERS = {
+    leviathan: {
+      name: "Leviathan",
+      short: "Beats suits",
+      info: "Beats every suited card. A Sea Witch can steal it. A Bell can silence it."
+    },
+    witch: {
+      name: "Sea Witch",
+      short: "Hunts powers",
+      info: "Wins if any other special is played, even a second Witch. The Bell silences her."
+    },
+    bell: {
+      name: "Black Bell",
+      short: "Silences all",
+      info: "Cancels every special in this trick, even one played later. Suited cards decide it."
+    },
+    undertow: {
+      name: "Undertow",
+      short: "Low wins",
+      info: "Lowest rank wins within the winning suit. Trump and stronger specials still beat it."
+    },
+    stormglass: {
+      name: "Stormglass",
+      short: "Set trump",
+      info: "Choose trump for this trick and the rest of the round. A Bell on this trick cancels the change."
+    },
+    ghost: {
+      name: "Ghost Ship",
+      short: "Take the lead",
+      info: "Steal the next lead, even when you lose this trick. On the final trick there is no next lead."
+    }
+  };
+  var KEYS = Object.keys(POWERS);
+  var DECK = [
+    ...SUITS.flatMap(
+      (suit) => Array.from({ length: 10 }, (_, i) => ({ id: suit + "-" + (i + 5), suit, rank: i + 5 }))
+    ),
+    ...KEYS.flatMap((power) => [1, 2].map((n) => ({ power, id: power + "-" + n })))
+  ];
+  var four = (f) => Array.from({ length: 4 }, (_, i) => f(i));
+  var first = (table2, type) => table2.find((t) => t.card.power === type);
+  var last = (table2, type) => table2.findLast((t) => t.card.power === type);
+  function random(seed) {
+    return () => {
+      let t = seed = seed + 1831565813 | 0;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function mix(cards, rnd) {
+    const pack = cards.slice();
+    for (let i = pack.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [pack[i], pack[j]] = [pack[j], pack[i]];
+    }
+    return pack;
+  }
+  function deal(seed, past = []) {
+    const round = past.length, size = SIZES[round];
+    if (!size) throw Error("Voyage complete");
+    const rnd = random(seed + Math.imul(2654435769, round) >>> 0);
+    const powers = mix(
+      DECK.filter((c) => c.power),
+      rnd
+    );
+    const starters = four(() => powers.pop());
+    const pack = mix([...DECK.filter((c) => c.suit), ...powers], rnd);
+    const hands = four((i) => [starters[i], ...pack.splice(0, size)]);
+    for (const hand2 of hands) {
+      if (hand2.every((c) => c.power)) {
+        const k = pack.findIndex((c) => c.suit);
+        [hand2[1], pack[k]] = [pack[k], hand2[1]];
+      }
+      hand2.sort(
+        (a, b) => a.power ? b.power ? KEYS.indexOf(a.power) - KEYS.indexOf(b.power) : 1 : b.power ? -1 : SUITS.indexOf(a.suit) - SUITS.indexOf(b.suit) || b.rank - a.rank
+      );
+    }
+    const trump = SUITS[Math.floor(rnd() * 4)];
+    return {
+      seed,
+      round,
+      size,
+      past,
+      hands,
+      trump,
+      originalTrump: trump,
+      leader: (1 + round) % 4,
+      totals: four((i) => past.reduce((n, r) => n + r.points[i], 0)),
+      spent: four((i) => past.some((r) => r.flags[i])),
+      bids: null,
+      flags: four(() => false),
+      taken: four(() => 0),
+      table: [],
+      history: [],
+      done: false
+    };
+  }
+  function points(bid2, won, flag2 = false) {
+    const base = bid2 === won ? 10 + 2 * bid2 : -3 * Math.abs(bid2 - won);
+    return base * (flag2 ? 2 : 1);
+  }
+  function finishRound(s2) {
+    if (!s2.done) throw Error("Round still open");
+    return {
+      bids: s2.bids,
+      flags: s2.flags,
+      taken: s2.taken,
+      points: four((i) => points(s2.bids[i], s2.taken[i], s2.flags[i]))
+    };
+  }
+  function nextRound(s2) {
+    return deal(s2.seed, [...s2.past, finishRound(s2)]);
+  }
+  function totals(s2) {
+    const round = s2.done ? finishRound(s2) : null;
+    return four((i) => s2.totals[i] + (round?.points[i] || 0));
+  }
+  function winners(s2) {
+    const all = totals(s2);
+    return [0, 1, 2, 3].filter((i) => all[i] === Math.max(...all));
+  }
+  var turn = (s2) => s2.done || !s2.bids || s2.table.length === 4 ? null : (s2.leader + s2.table.length) % 4;
+  var leadSuit = (table2) => table2.find((t) => t.card.suit)?.card.suit || null;
+  function legalIn(hand2, table2) {
+    const suit = leadSuit(table2);
+    return suit && hand2.some((c) => c.suit === suit) ? hand2.filter((c) => c.suit === suit || c.power) : hand2.slice();
+  }
+  function legal(s2) {
+    const seat = turn(s2);
+    return seat === null ? [] : legalIn(s2.hands[seat], s2.table);
+  }
+  function read(table2, base) {
+    const lead = leadSuit(table2);
+    const quiet2 = !!first(table2, "bell");
+    const low = !quiet2 && !!first(table2, "undertow");
+    const storm = !quiet2 && last(table2, "stormglass");
+    const ghost = !quiet2 && last(table2, "ghost");
+    const trump = storm ? storm.pick : base;
+    const specials = table2.filter((t) => t.card.power).length;
+    const witch = !quiet2 && specials >= 2 && first(table2, "witch");
+    const monster = !quiet2 && first(table2, "leviathan");
+    const suit = table2.some((t) => t.card.suit === trump) ? trump : lead;
+    let winner = witch || monster;
+    let reason = witch ? "Sea Witch caught a special" : monster ? "Leviathan beats all suits" : "";
+    if (!winner && suit) {
+      for (const t of table2) {
+        if (t.card.suit !== suit) continue;
+        if (!winner || (low ? t.card.rank < winner.card.rank : t.card.rank > winner.card.rank)) winner = t;
+      }
+      const label2 = suit[0].toUpperCase() + suit.slice(1);
+      reason = (quiet2 ? "Bell \xB7 " : "") + (low ? "Lowest " : "Highest ") + label2 + (suit === trump && suit !== lead ? " trump" : "");
+    }
+    if (!winner && table2.length === 4) {
+      winner = table2[0];
+      reason = "Only specials \xB7 First card takes it";
+    }
+    return {
+      winner: winner?.seat ?? null,
+      reason,
+      trump,
+      quiet: quiet2,
+      low,
+      lead,
+      storm: storm?.seat ?? null,
+      ghost: ghost?.seat ?? null,
+      next: ghost ? ghost.seat : winner?.seat ?? null
+    };
+  }
+  function play(s2, id, pick = null) {
+    const seat = turn(s2), card = legal(s2).find((c) => c.id === id);
+    if (!card) throw Error("Illegal card");
+    if (card.power === "stormglass" ? !SUITS.includes(pick) : pick !== null) throw Error("Invalid trump choice");
+    const hands = s2.hands.slice();
+    hands[seat] = s2.hands[seat].filter((c) => c.id !== id);
+    return { ...s2, hands, table: [...s2.table, { seat, card, pick }] };
+  }
+  function settle(s2) {
+    if (s2.table.length !== 4) throw Error("Four cards required");
+    const info = read(s2.table, s2.trump);
+    const taken = s2.taken.slice();
+    taken[info.winner]++;
+    const history = [...s2.history, { ...info, before: s2.trump, table: s2.table }];
+    return {
+      ...s2,
+      history,
+      taken,
+      trump: info.trump,
+      leader: info.next,
+      table: [],
+      done: history.length === s2.size
+    };
+  }
+  var powerValue = { witch: 0.66, leviathan: 0.72, undertow: 0.08, bell: 0.06, ghost: 0.05, stormglass: 0.11 };
+  function strength(card, trump) {
+    if (card.power) return powerValue[card.power];
+    const x = (card.rank - 5) / 9;
+    return card.suit === trump ? 0.26 + 0.56 * x * x : 0.025 + 0.43 * x ** 3;
+  }
+  function estimate(hand2, trump, seat = 0) {
+    const sum = hand2.reduce((n, c) => n + strength(c, trump), 0);
+    const cut = Math.min(...hand2.map((c) => strength(c, trump)));
+    const bias = [0.04, 0.15, -0.025, -0.1][seat];
+    return Math.min(hand2.length - 1, Math.max(0, Math.round(sum - cut + bias)));
+  }
+  function bid(s2, number, flag2 = false) {
+    if (s2.bids || !Number.isInteger(number) || number < 0 || number > s2.size || flag2 && s2.spent[0])
+      throw Error("Invalid bid");
+    const bids = four((i) => i ? estimate(s2.hands[i], s2.trump, i) : number);
+    const flags = four((i) => {
+      if (i === 0) return !!flag2;
+      if (s2.spent[i]) return false;
+      const reliable = s2.hands[i].filter((c) => strength(c, s2.trump) > 0.55).length;
+      return s2.round === 3 || s2.round >= [0, 0, 2, 1][i] && (reliable >= bids[i] || bids[i] === 0);
+    });
+    return { ...s2, bids, flags };
+  }
+  function view(s2) {
+    const seat = turn(s2);
+    if (seat === null) throw Error("Awaiting bid or settlement");
+    return {
+      seat,
+      hand: s2.hands[seat],
+      table: s2.table,
+      trump: s2.trump,
+      bids: s2.bids,
+      taken: s2.taken,
+      flags: s2.flags,
+      totals: s2.totals
+    };
+  }
+  function choose(v) {
+    const { hand: hand2, seat, table: table2, trump, bids, taken, flags, totals: totals2 } = v;
+    const remaining = hand2.length - 1, need = bids[seat] - taken[seat];
+    const cards = legalIn(hand2, table2), lastPlay = table2.length === 3;
+    const before = read(table2, trump);
+    let best = null, value = -Infinity;
+    for (const card of cards) {
+      for (const pick of card.power === "stormglass" ? SUITS : [null]) {
+        const info = read([...table2, { seat, card, pick }], trump);
+        const taking = info.winner === seat;
+        let p = taking ? 1 : 0;
+        if (!lastPlay) {
+          if (taking) {
+            const vuln = card.power ? card.power === "witch" ? 0.93 : 0.76 : info.low ? (15 - card.rank) / 10 : (card.rank - 4) / 10;
+            p = 0.38 + 0.54 * vuln + (info.trump === card.suit ? 0.065 : 0);
+          } else if (!info.quiet && card.power === "witch" && info.winner !== seat)
+            p = 0.25 * (3 - table2.length);
+        }
+        const left = hand2.filter((c) => c !== card);
+        const potential = left.map((c) => strength(c, info.trump));
+        const forecast2 = potential.reduce((a, b) => a + b, 0) - Math.min(...potential);
+        const want = need > 0;
+        const urgency = need >= remaining ? 1.6 : 1;
+        let rating = urgency * (want ? p : 1 - p) * 6;
+        if (remaining > 1) {
+          rating -= Math.abs(need - p - forecast2) * 1.75;
+          if (want) rating -= strength(card, before.trump) * 1.1;
+          else rating += strength(card, before.trump) * 1.45;
+          if (info.ghost === seat) rating += want ? 0.35 : 0.12;
+        }
+        const who = info.winner;
+        if (who != null && who !== seat) {
+          const rivalNeed = bids[who] - taken[who];
+          const threat = flags[who] || totals2[who] >= Math.max(...totals2);
+          const spite = [0.36, 0.18, 0.78, 0.56][seat];
+          rating += (rivalNeed <= 0 ? 1 : rivalNeed === 1 ? -1 : 0) * spite * (threat ? 1.3 : 1);
+        }
+        if (remaining === 1 && lastPlay) rating += points(bids[seat], taken[seat] + Number(taking), flags[seat]);
+        if (rating > value) {
+          best = { id: card.id, pick };
+          value = rating;
+        }
+      }
+    }
+    return best;
+  }
+
+  // art.mjs
+  var paths = {
+    blood: '<path d="M16 29C13 25 1 18 1 10A8 8 0 0 1 16 6 8 8 0 0 1 31 10C31 18 19 25 16 29"/>',
+    tide: '<path fill-rule="evenodd" d="M14 11a5.5 5.5 0 1 1 4 0v2h6v3h-6l.5 10c3-1 6-3 7-6l-3-1 8-3-.6 8-2-2C26 27 20 29 16 32c-4-3-10-5-12-10l-2 2-.6-8 8 3-3 1c1 3 4 5 7 6l.5-10H8v-3h6zm2-7.5a2.4 2.4 0 1 0 .01 4.8A2.4 2.4 0 0 0 16 3.5"/>',
+    coin: '<path fill-rule="evenodd" d="M16 1a15 15 0 1 0 .01 30A15 15 0 1 0 16 1m0 3a12 12 0 1 0 .01 24A12 12 0 1 0 16 4m0 1.5a10.5 10.5 0 1 0 .01 21 10.5 10.5 0 1 0-.01-21M16 8l2.6 5.4L24 16l-5.4 2.6L16 24l-2.6-5.4L8 16l5.4-2.6z"/>',
+    bone: '<path fill-rule="evenodd" d="M16 1C8 1 2 6 2 14q0 4 3 6l-.5 4 5 1.5 1 5h3v-4h1.5v4h2v-4h1.5v4h3l1-5 5-1.5-.5-4q3-2 3-6C30 6 24 1 16 1M6 13q4 .1 8 3c0 5-10 7-8-3m20 0q-4 .1-8 3c0 5 10 7 8-3m-10 6-2.5 5 2.5-1 2.5 1z"/>',
+    help: '<path d="M2 5C8 4 12 5 16 8Q22 4 30 5V26Q22 25 16 28Q10 25 2 26ZM16 8V28M6 11L12 12M6 16L12 17M20 12L26 11M20 17L26 16"/>',
+    audio: '<path fill="currentColor" d="M3 12h5l8-7v22l-8-7H3Z"/><path d="M21 10q6 6 0 12m4-16q10 10 0 20"/>',
+    mute: '<path fill="currentColor" d="M3 12h5l8-7v22l-8-7H3Z"/><path d="M21 12l8 8m-8 0 8-8"/>',
+    settings: '<path d="M13 2h6l1 4 3 1.5 4-1 3 5-3 3v3l3 3-3 5-4-1-3 1.5-1 4h-6l-1-4-3-1.5-4 1-3-5 3-3v-3l-3-3 3-5 4 1L12 6Z"/><circle cx="16" cy="16" r="5"/>',
+    close: '<path d="M7 7l18 18M7 25 25 7"/>',
+    cards: '<g transform="rotate(-15 16 16)"><rect x="4" y="4" width="15" height="21" rx="2"/></g><g transform="rotate(13 16 16)"><rect fill="#121919" x="12" y="6" width="15" height="21" rx="2"/><path fill="currentColor" d="m19.5 13 2.5 3.5-2.5 3.5-2.5-3.5z"/></g>',
+    wager: '<path d="m16 2 13 7v14l-13 7L3 23V9Zm0 28V16L3 9m13 7 13-7"/><g fill="currentColor" stroke="none"><circle cx="16" cy="9" r="2"/><ellipse cx="8" cy="16" rx="1.5" ry="2"/><ellipse cx="12" cy="22" rx="1.5" ry="2"/><ellipse cx="20" cy="23" rx="1.5" ry="2"/><ellipse cx="22.5" cy="19" rx="1.5" ry="2"/><ellipse cx="25" cy="15" rx="1.5" ry="2"/></g>'
+  };
+  var saber = '<path d="M74 68Q27 46 4 5q5 38 63 70l4-2ZM65 61l12 1 2 13-14 9-7-4 8-2 9-7-1-6ZM78 76l13 9 2 6-5 3-4-6-11-8Z"/>';
+  function icon(key) {
+    if (key === "duel")
+      return `<svg viewBox="0 0 100 100" fill="currentColor" stroke="#160f0e" stroke-width="2">${saber}<g transform="translate(100 0)scale(-1 1)">${saber}</g></svg>`;
+    return `<svg class="icon" aria-hidden="true" viewBox="0 0 32 32" ${SUITS.includes(key) ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"'}>${paths[key]}</svg>`;
+  }
+  var cap = (word) => word[0].toUpperCase() + word.slice(1);
+  var rank = (n) => ({ 11: "J", 12: "Q", 13: "K", 14: "A" })[n] || n;
+  var cardName = (c) => `${{ 11: "Jack", 12: "Queen", 13: "King", 14: "Ace" }[c.rank] || c.rank} of ${cap(c.suit)}`;
+  var seal = (i, row = 1) => `<i class="seal" style="background-position:${i * 100 / 3}% ${row * 100}%"></i>`;
+  function face(c) {
+    const x = c.rank - 2, row = SUITS.indexOf(c.suit);
+    const corner = `<span class="index">${rank(c.rank)}${icon(c.suit)}</span>`;
+    const plate = x === 12 ? seal(row, 0) : `<i class="plate ${["low", "mid", "court"][Math.floor(x / 4)]}" style="background-position:${x % 4 * 100 / 3}% ${row * 100 / 3}%"></i>`;
+    const bar = `<svg class="filigree" viewBox="0 0 100 20" fill="currentColor"><path d="M0 10 34 8 40 10 34 12ZM42 10 50 2 58 10 50 18ZM60 10 66 8 100 10 66 12Z"/><path fill="none" stroke="currentColor" d="M18 5h20l12 15 12-15h20M18 15h20L50 0l12 15h20"/></svg>`;
+    return `<span class="card ${c.suit}" role="img" aria-label="${cardName(c)}" data-card="${c.id}">${bar}${corner}${plate}${corner}${bar}</span>`;
+  }
+  var marks = {
+    leviathan: '<path d="M5 18Q4 6 13 4L11 1Q25 3 27 16L31 11Q31 25 19 29Q8 32 4 25Q2 19 8 16Q14 13 17 21Q10 16 9 22Q10 27 17 24Q23 21 20 14L10 13L9 17Z"/><circle cx="15" cy="8" r="1.9" fill="#19130e"/>',
+    witch: '<path fill-rule="evenodd" d="M0 16Q16-4 32 16Q16 36 0 16M5 16Q16 30 27 16Q16 2 5 16M16 10Q24 16 16 22Q8 16 16 10M12 5L16 0L20 5M12 27L16 32L20 27"/>',
+    bell: '<path d="M3 23Q7 19 7 13Q7 6 13 5Q13 0 16 0Q19 0 19 5Q25 6 25 13Q25 19 29 23V25H3ZM11 27H21Q16 36 11 27"/>',
+    undertow: '<path d="M2 13Q15-4 28 14Q30 25 16 26Q7 25 9 16Q12 11 20 15Q13 14 14 19Q15 23 21 19Q25 12 15 11Q9 10 4 20ZM3 23Q15 35 30 20Q20 39 3 23"/>',
+    stormglass: '<path d="M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12ZM5 5L12 9L9 12ZM27 5L20 9L23 12ZM5 27L12 23L9 20ZM27 27L20 23L23 20Z"/>',
+    ghost: '<path d="M15 1H17V22H2Q12 13 15 1M19 3Q30 12 28 21H19ZM1 24L31 23L25 30H7Z"/>'
+  };
+  function glyph(power) {
+    return `<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">${marks[power]}</svg>`;
+  }
+
+  // vfx.mjs
+  var TAU = 2 * Math.PI;
+  var rand = (min, max) => min + Math.random() * (max - min);
+  var sign = () => Math.random() < 0.5 ? -1 : 1;
+  var ease = (u) => 1 - (1 - u) ** 3;
+  var colors = {
+    gold: ["#ffbb45", "#fff2b0"],
+    blood: ["#ed1627", "#ff7360"],
+    tide: ["#198dff", "#90f8ff"],
+    coin: ["#ffaa16", "#fff1ab"],
+    bone: ["#5affbd", "#c5ffed"],
+    violet: ["#ad46ff", "#f6ccff"],
+    spray: ["#18ceb7", "#abfff2"]
+  };
+  var suits = ["blood", "tide", "coin", "bone"];
+  function makeGlow(color) {
+    const sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 128;
+    const ctx = sprite.getContext("2d");
+    const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gradient.addColorStop(0, "#fffce6");
+    gradient.addColorStop(0.08, color + "ee");
+    gradient.addColorStop(0.26, color + "80");
+    gradient.addColorStop(0.6, color + "22");
+    gradient.addColorStop(1, color + "00");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 128, 128);
+    return sprite;
+  }
+  function makeRigging() {
+    const silhouette = document.createElement("canvas");
+    silhouette.width = 176;
+    silhouette.height = 640;
+    const ink = silhouette.getContext("2d");
+    ink.lineCap = "round";
+    ink.lineWidth = 12;
+    ink.stroke(new Path2D("M22 -12 Q71 123 83 259 M84 348 Q112 478 125 652"));
+    ink.lineWidth = 7;
+    ink.stroke(new Path2D("M98 652 Q110 487 68 320 C45 249 109 241 106 299 Q98 461 150 652"));
+    ink.beginPath();
+    ink.ellipse(85, 300, 25, 41, -0.08, 0, TAU);
+    ink.fill();
+    ink.lineWidth = 10;
+    ink.stroke(new Path2D("M68 258 L95 255 M75 344 L100 341"));
+    const shadow = document.createElement("canvas");
+    shadow.width = silhouette.width;
+    shadow.height = silhouette.height;
+    const soft = shadow.getContext("2d");
+    soft.filter = "blur(6px)";
+    soft.drawImage(silhouette, 0, 0);
+    return shadow;
+  }
+  function createFX(canvas) {
+    const ctx = canvas.getContext("2d");
+    const glow = Object.fromEntries(Object.entries(colors).map(([key, [color]]) => [key, makeGlow(color)]));
+    const rigging = makeRigging();
+    const fissures = [
+      "M0 0L26 -26 21 -48 55 -69 52 -90 84 -128 M55 -69L76 -72 90 -92",
+      "M0 0L30 -50 57 -63 53 -109 73 -124 104 -183 M53 -109L21 -144 23 -157",
+      "M0 0L56 -43 56 -74 93 -104 74 -121 90 -182 M56 -74L22 -113 20 -156",
+      "M0 0L16 -47 47 -71 36 -89 49 -114 44 -162 M47 -71L95 -92 106 -123"
+    ].map((d) => new Path2D(d));
+    const crown = new Path2D("M-32 -5L-42 -30 -20 -17 0 -47 20 -17 42 -30 32 -5Z M-31 1H31");
+    let tension2 = 0, target = 0;
+    const motes = [], particles = [], events = [], trails = [];
+    let width, height, scale, enabled = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0, last2 = 0, destroyed = false, stage = 1;
+    function resize() {
+      width = innerWidth;
+      height = innerHeight;
+      scale = Math.max(0.58, Math.min(1.35, width / 1240, height / 760));
+      const ratio = Math.min(devicePixelRatio, 1.6, Math.sqrt(28e5 / (width * height)));
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.round(Math.max(32, Math.min(116, width * height / 12500)));
+      motes.length = 0;
+      for (let i = 0; i < count; i++) {
+        const ember = i % 9 === 0;
+        const ash = !ember && i % 4 === 0;
+        const margin = rand(0.025, ember ? 0.115 : 0.25);
+        const x = ash || ember ? sign() > 0 ? margin : 1 - margin : Math.random();
+        motes.push({
+          ember,
+          ash,
+          x,
+          y: Math.random(),
+          phase: rand(0, TAU),
+          rate: rand(0.44, 1.2),
+          size: ash ? rand(1.6, 3.4) : rand(0.62, 1.56),
+          rise: ember ? rand(32, 58) : ash ? rand(11, 23) : rand(2, 8)
+        });
+      }
+    }
+    function light(suit, x, y, rx, ry = rx) {
+      ctx.drawImage(glow[suit], x - rx, y - ry, rx * 2, ry * 2);
+    }
+    function star(x, y, size) {
+      ctx.fillStyle = "#fffbe2";
+      ctx.beginPath();
+      ctx.moveTo(x, y - size);
+      for (let i = 1; i < 8; i++) {
+        const r = i % 2 ? size * 0.17 : size;
+        ctx.lineTo(x + r * Math.sin(i * TAU / 8), y - r * Math.cos(i * TAU / 8));
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+    function lightning(x, y, power) {
+      const bolt = new Path2D();
+      function fork(ax, ay, bx, by, n, spread) {
+        if (!n) return bolt.lineTo(bx, by);
+        const mx = (ax + bx) / 2 + rand(-0.35, 0.35) * spread;
+        const my = (ay + by) / 2 + rand(-1, 1) * spread;
+        fork(ax, ay, mx, my, n - 1, spread * 0.55);
+        if (n === 4 || n === 5) {
+          fork(mx, my, mx + Math.sign(bx - ax) * spread * 3, my + sign() * spread * 3, 3, spread * 0.72);
+          bolt.moveTo(mx, my);
+        }
+        fork(mx, my, bx, by, n - 1, spread * 0.55);
+      }
+      const reach = 192 * power * scale;
+      for (const side of [-1, 1]) {
+        bolt.moveTo(x, y);
+        fork(x, y, x + side * reach, y + rand(-0.32, 0.32) * reach, 5, reach * 0.18);
+      }
+      return bolt;
+    }
+    function strike(bolt, alpha) {
+      ctx.save();
+      ctx.lineJoin = "round";
+      for (const [weight, power, color] of [[18, 0.07, "#339dff"], [6, 0.24, "#67caff"], [1.8, 1, "#dcffff"]]) {
+        ctx.lineWidth = weight * scale;
+        ctx.globalAlpha = power * alpha;
+        ctx.strokeStyle = color;
+        ctx.stroke(bolt);
+      }
+      ctx.restore();
+    }
+    function rail(t, side) {
+      const swell = Math.sin(t * 1.24 + side);
+      const edge = Math.min(width * 0.085, height * 0.18);
+      const hue = stage === 1 ? "gold" : stage === 2 ? "tide" : "blood";
+      ctx.save();
+      ctx.translate(side < 0 ? width : 0, 0);
+      ctx.scale(side, 1);
+      ctx.globalAlpha = tension2 * (0.25 + 0.08 * swell);
+      light(hue, -edge * 0.16, height * (0.55 + swell * 0.19), edge * 1.25, height * 0.66);
+      if (stage === 1) {
+        for (let i = 0; i < 42; i++) {
+          const u = (i * 0.618 + t * 0.44) % 1;
+          const pitch = 0.34 + 0.5 * Math.sin(i * 127.34 + side);
+          const x = edge * u * (0.15 + 0.7 * tension2 + pitch * 0.22);
+          const y = height * ((i % 2 ? 0.4 : 0.78) + swell * 0.08 - u * (1 - u) * (0.33 + pitch));
+          const r = (0.85 + pitch) * scale;
+          ctx.globalAlpha = tension2 * Math.sin(u * Math.PI) * (0.42 + 0.27 * swell);
+          if (i % 6 === 0) light(hue, x, y, r * 6);
+          ctx.fillStyle = i % 3 ? "#ffdc9b" : "#c4fff2";
+          ctx.beginPath();
+          ctx.ellipse(x, y, r * 0.75, r * 1.3, 0.68 - 1.36 * u, 0, TAU);
+          ctx.fill();
+        }
+      } else if (stage === 2) {
+        for (let i = 0; i < 6; i++) {
+          const phase = t * (0.68 + i * 0.08) + side + i * 2.11;
+          const wave = (v2) => edge * (0.08 + 0.28 * tension2 + 0.25 * Math.sin(v2 * 14 + phase) + 0.13 * Math.cos(v2 * 31 - phase));
+          ctx.beginPath();
+          for (let j = 0; j <= 50; j++) ctx.lineTo(wave(j / 50), height * j / 50);
+          ctx.globalAlpha = 0.16 * tension2;
+          ctx.strokeStyle = i % 2 ? "#77fff1" : "#55bdfe";
+          ctx.lineWidth = scale * (1.3 + 0.6 * Math.cos(phase));
+          ctx.stroke();
+          const v = (phase * 0.13 + i + 1) % 1;
+          ctx.globalAlpha = tension2 * (0.36 + 0.28 * Math.sin(phase * 2));
+          light(i % 2 ? "bone" : "tide", wave(v), height * v, 34 * scale, 60 * scale);
+          star(wave(v), height * v, 5 * scale);
+        }
+      } else {
+        ctx.scale(edge / 198, height / 900);
+        ctx.lineJoin = "round";
+        for (let i = 0; i < 4; i++) {
+          ctx.save();
+          ctx.translate(-6, 226 + 215 * i + 44 * side);
+          ctx.scale(0.55 + 0.63 * tension2, 1);
+          ctx.globalAlpha = tension2 * (0.3 + 0.12 * Math.sin(t * 2 + i));
+          ctx.strokeStyle = "#ff360c44";
+          ctx.lineWidth = 12;
+          ctx.stroke(fissures[i]);
+          ctx.strokeStyle = "#fa390d";
+          ctx.lineWidth = 3;
+          ctx.stroke(fissures[i]);
+          ctx.strokeStyle = "#ffcf62";
+          ctx.lineWidth = 1.7;
+          ctx.setLineDash([21, 121]);
+          ctx.lineDashOffset = -t * 36 + i * 31;
+          ctx.stroke(fissures[i]);
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+    function tabletop(t) {
+      const pass = t / 13.2;
+      const u = pass % 1;
+      if (stage === 1 && u < 0.68) {
+        const swing = Math.sin(Math.PI * u / 0.68);
+        const side = Math.floor(pass) % 2 === 0 ? 1 : -1;
+        const w = Math.min(width * 0.42, height * 0.56);
+        ctx.save();
+        ctx.globalAlpha = 0.16 * swing;
+        ctx.translate(width * (0.5 - side * (0.57 - 0.31 * swing)), height * (0.45 + 0.07 * Math.sin(t)));
+        ctx.scale(side, 1);
+        ctx.rotate(-0.32 + 0.14 * Math.sin(t * 0.8) + 0.29 * swing);
+        ctx.drawImage(rigging, -w / 2, -height, w, height * 2);
+        ctx.restore();
+      }
+      if (tension2 > 0.01) {
+        rail(t, -1);
+        rail(t, 1);
+      }
+      const draft = Math.sin(0.69 * t) * 16 + Math.sin(0.28 * t + 1.5) * 24;
+      for (const p of motes) {
+        const a = p.phase + p.rate * t;
+        const travel = (p.y * (height + 80) + t * p.rise * scale) % (height + 80);
+        const eddy = Math.cos(a * 2.3) * 5 + Math.sin(a * 0.75) * 16;
+        const x = width * p.x + scale * (eddy + draft * p.rate);
+        const y = height + 40 - travel + scale * (Math.sin(a * 1.65) * 6 + Math.cos(a * 0.62) * 12);
+        const r = p.size * (0.5 + scale * 0.5);
+        const shimmer = 0.5 + 0.5 * Math.sin(a * 1.7 + Math.cos(a * 2.6));
+        if (stage === 2 && (p.ember || p.ash)) {
+          const radius = r * (p.ember ? 3.6 : 1.3);
+          ctx.globalAlpha = 0.11 + 0.32 * shimmer;
+          light("tide", x, y, radius * 2.7);
+          ctx.lineWidth = Math.max(0.65, radius * 0.12);
+          ctx.strokeStyle = "#89e8ff";
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, TAU);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(x, y, radius * 0.72, 3.6, 4.65);
+          ctx.strokeStyle = "#edfeff";
+          ctx.stroke();
+        } else if (p.ember || stage === 3 && p.ash) {
+          ctx.globalAlpha = 0.82 * shimmer ** 2;
+          light(stage === 3 ? "blood" : "gold", x, y, r * 8);
+          ctx.fillStyle = stage === 3 ? "#ff8441" : "#ffc56b";
+          ctx.beginPath();
+          ctx.ellipse(x, y, r * 0.66, r * 1.65, Math.sin(a * 2.1), 0, TAU);
+          ctx.fill();
+        } else if (p.ash) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(a + Math.sin(a * 1.4));
+          ctx.scale(r, r * Math.cos(a * 2.25));
+          ctx.globalAlpha = 0.18 + 0.32 * shimmer;
+          ctx.fillStyle = "#edc592";
+          ctx.beginPath();
+          ctx.moveTo(-1, -0.4);
+          ctx.lineTo(0.45, -0.23);
+          ctx.lineTo(1, 0.57);
+          ctx.lineTo(-0.27, 0.24);
+          ctx.fill();
+          ctx.restore();
+        } else {
+          const edge = Math.abs(p.x - 0.5) * 2;
+          ctx.globalAlpha = (0.12 + 0.36 * edge) * (0.25 + 0.75 * shimmer);
+          light(stage === 2 ? "tide" : "gold", x, y, r * 4);
+          ctx.fillStyle = stage === 2 ? "#d2ffff" : "#ffe6bb";
+          ctx.beginPath();
+          ctx.arc(x, y, r * 0.72, 0, TAU);
+          ctx.fill();
+        }
+      }
+    }
+    function doubloon(x, y, r, angle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.scale(1, 0.19 + 0.81 * Math.abs(Math.cos(angle * 2)));
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#c27a0f";
+      arc(r, 0, TAU, r * 0.23, "#ffde72");
+      ctx.fill();
+      arc(r * 0.74, 0, TAU, r * 0.1, "#fff3a6");
+      star(0, 0, r * 0.65);
+      ctx.restore();
+    }
+    function spray(x, y, suit, count, range, lifetime, kind, power = 1) {
+      const prismatic = suit === "wild";
+      const born = performance.now();
+      for (let i = 0; i < count; i++) {
+        const hue = prismatic ? suits[i % 4] : suit;
+        const a = (i + Math.random()) * TAU / count;
+        const length = rand(0.3, 1.15) * range * power * scale;
+        const shape = kind === "hit" && i % 5 === 0 ? hue : i % 5 === 1 ? "star" : "spark";
+        particles.push({
+          x,
+          y,
+          suit: hue,
+          shape,
+          born,
+          life: rand(0.58, 1.18) * lifetime,
+          dx: length * Math.cos(a),
+          dy: length * Math.sin(a) * (kind === "hit" ? 1.25 : 1),
+          gravity: (shape === "bone" ? -135 : rand(12, 112)) * scale * lifetime / 700,
+          spin: sign() * rand(2, 9),
+          size: rand(0.85, 2.5) * scale * power
+        });
+      }
+      if (particles.length > 360) particles.splice(0, particles.length - 360);
+    }
+    function drawParticle(p, u) {
+      const d = 1 - Math.exp(-4 * u);
+      const x = p.x + p.dx * d, y = p.y + p.dy * d + p.gravity * u * u;
+      const r = p.size * (1 - 0.5 * u);
+      const [tone2, bright] = colors[p.suit];
+      ctx.globalAlpha = 1 - u * u;
+      light(p.suit, x, y, r * (p.shape === "spark" ? 6 : 9));
+      if (p.shape === "coin" || p.shape === "gold") {
+        doubloon(x, y, r * 4.5, u * p.spin);
+      } else if (p.shape === "star") {
+        star(x, y, r * (3.2 + 1.8 * Math.sin(p.spin * 3 * u)));
+      } else if (p.shape === "tide") {
+        ctx.beginPath();
+        ctx.strokeStyle = bright;
+        ctx.lineWidth = r * 0.8;
+        ctx.arc(x, y, r * 2.8, 0, TAU);
+        ctx.stroke();
+        ctx.fillStyle = "#ebffff";
+        ctx.fillRect(x - r * 1.8, y - r * 1.8, r, r);
+      } else {
+        const tail = 1 - Math.exp(-4 * Math.max(0, u - 0.065));
+        const tx = p.x + p.dx * tail, ty = p.y + p.dy * tail + p.gravity * (u - 0.065) ** 2;
+        ctx.beginPath();
+        ctx.strokeStyle = p.shape === "blood" ? tone2 : bright;
+        ctx.lineWidth = r * (p.shape === "blood" ? 3 : 1.3);
+        ctx.moveTo(tx, ty);
+        if (p.shape === "bone") ctx.quadraticCurveTo(tx + Math.sin(u * 14) * 20, y, x, y);
+        else ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.fillStyle = "#fffde7";
+        ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+    }
+    function arc(radius, start2, end, width2, color) {
+      ctx.lineWidth = width2;
+      ctx.strokeStyle = color;
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, start2, end);
+      ctx.stroke();
+    }
+    function compass(radius, bright, rotation) {
+      ctx.save();
+      ctx.rotate(rotation);
+      arc(radius, 0, TAU, 1.6, bright);
+      arc(radius - 9, 0, TAU, 0.8, "#fff0b0");
+      for (let i = 0; i < 32; i++) {
+        ctx.rotate(TAU / 32);
+        ctx.beginPath();
+        if (i % 4 === 0) {
+          const reach = i % 8 === 0 ? 28 : 16;
+          ctx.moveTo(radius - reach, 0);
+          ctx.lineTo(radius - 8, -6);
+          ctx.lineTo(radius + reach, 0);
+          ctx.lineTo(radius - 8, 6);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(radius - reach, 0);
+          ctx.lineTo(radius - 8, -6);
+          ctx.lineTo(radius + reach, 0);
+          ctx.fillStyle = bright;
+          ctx.fill();
+        } else {
+          ctx.moveTo(radius - 9, 0);
+          ctx.lineTo(radius - (i % 2 ? 5 : 0), 0);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+    function spellMark(spell, radius, u) {
+      ctx.save();
+      if (spell === "redraw") {
+        for (const i of [-1, 1]) {
+          ctx.save();
+          ctx.rotate(i * ease(u) * 0.5);
+          ctx.translate(0, -radius * 0.47);
+          ctx.strokeStyle = "#fff2bc";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(-17, -26, 34, 52);
+          star(0, 0, 10);
+          ctx.restore();
+        }
+      } else {
+        const wild = spell === "wild";
+        ctx.rotate((wild ? 1 : -1) * ease(u) * Math.PI);
+        for (let i = 0; i < (wild ? 4 : 2); i++) {
+          const length = wild ? TAU / 4 : Math.PI;
+          const color = wild ? colors[suits[i]][1] : "#fff3c1";
+          ctx.rotate(length);
+          arc(radius, 0, length - 0.42, 4, color);
+          if (wild) {
+            light(suits[i], radius, 0, 52);
+            star(radius, 0, 17);
+          } else {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(radius - 12, 5);
+            ctx.lineTo(radius + 12, 5);
+            ctx.lineTo(radius, -17);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
+    }
+    function drawClaim(e, u) {
+      const bend = e.x < e.to.x ? -1 : 1;
+      const sample = (v) => {
+        const a = Math.sin(Math.PI * v);
+        return {
+          x: e.x + (e.to.x - e.x) * v + bend * a * 94 * scale,
+          y: e.y + (e.to.y - e.y) * v - a * 51 * scale
+        };
+      };
+      const k = 1 - (1 - u) ** 1.65;
+      ctx.save();
+      for (let i = 13; i >= 0; i--) {
+        const v = Math.max(0, k - i * 0.021);
+        const p = sample(v);
+        const r = (1 - i / 14) * scale;
+        ctx.globalAlpha = Math.min(1, u * 9, (1 - u) * 6) * (1 - i / 15);
+        light(e.suit, p.x, p.y, r * 24);
+        if (!i) {
+          if (e.suit === "tide") star(p.x, p.y, 13 * r);
+          else doubloon(p.x, p.y, 10 * r, u * 11);
+        } else {
+          ctx.beginPath();
+          ctx.strokeStyle = colors[e.suit][1];
+          ctx.lineWidth = r * 1.8;
+          ctx.arc(p.x + Math.sin(89 * v) * i, p.y, r * 5, 0, TAU);
+          ctx.stroke();
+        }
+      }
+      if (u > 0.72) {
+        const v = (u - 0.72) / 0.28;
+        ctx.globalAlpha = 0.65 * Math.sin(v * Math.PI);
+        ctx.translate(e.to.x, e.to.y);
+        arc(scale * (65 + v * 60), 0, TAU, 2 * scale, colors[e.suit][1]);
+      }
+      ctx.restore();
+    }
+    function drawLegend(e, u) {
+      const { n, w, h } = e;
+      const rare = n === 5;
+      const hue = ["gold", "gold", "tide", "coin", "blood", "gold"][n];
+      const size = h / 170;
+      const fade2 = Math.min(1, u * 8, (1 - u) * 4);
+      const curve = (x) => h * 0.12 * x * x;
+      ctx.save();
+      ctx.translate(e.x, e.y);
+      for (const side of [-1, 1]) {
+        for (const level of [-1, 1]) {
+          const progress = ease(Math.min(1, u * 2.4));
+          const dy = level * h * 0.62;
+          for (let i = 0; i < (rare || n === 2 ? 2 : 1); i++) {
+            const y = (v) => dy + curve(v) + (i ? size * 9 * Math.sin(9 * v - 6 * u) : 0);
+            ctx.beginPath();
+            for (let k = 0; k <= 24; k++) {
+              const v = k * progress / 24;
+              ctx.lineTo(v * w * 0.51 * side, y(v));
+            }
+            ctx.globalAlpha = fade2 * (i ? 0.48 : 0.83);
+            ctx.strokeStyle = i ? "#acfff4" : colors[hue][1];
+            ctx.lineWidth = size * (i ? 1.4 : 2.1);
+            ctx.stroke();
+            const x = progress * w * 0.51 * side;
+            light(hue, x, y(progress), 32 * size);
+            star(x, y(progress), (i ? 6 : 13) * size);
+          }
+        }
+      }
+      const count = n === 4 ? 4 : 5;
+      for (let i = 0; i < count; i++) {
+        const v = (i - (count - 1) / 2) * 2 / count;
+        const start2 = n === 1 ? i * 0.1 : n === 2 ? Math.abs(v) * 0.37 : n === 3 ? i < 3 ? 0.04 : 0.28 : n === 4 ? 0.1 : 0.34 - Math.abs(v) * 0.32;
+        const p = (u - start2) / (1 - start2);
+        if (p <= 0) continue;
+        const x = w * 0.5 * v;
+        const y = curve(v) - h * 0.62;
+        const pulse2 = Math.sin(Math.PI * Math.sqrt(p));
+        const r = (9 + n * 2.6) * size * pulse2;
+        const color = rare && i % 2 ? "bone" : hue;
+        ctx.globalAlpha = fade2;
+        light(color, x, y, 4 * r, 2 * r);
+        star(x, y, r);
+        for (let j = 0; j < 5 + n * 2; j++) {
+          const angle = Math.PI * (j + 0.5) / (5 + n * 2);
+          const distance = (n === 4 ? 0.25 : 0.22 + 0.06 * n) * h * ease(p) * (0.72 + 0.26 * Math.cos(j * 42 + i));
+          const dx = Math.cos(angle) * distance;
+          const dy = -Math.sin(angle) * distance;
+          const lift = h * 0.14 * p ** 2;
+          ctx.globalAlpha = fade2 * (1 - p * p);
+          ctx.lineWidth = size * 1.6;
+          ctx.strokeStyle = j % 2 ? "#fff4b0" : colors[color][0];
+          ctx.beginPath();
+          ctx.moveTo(x + dx * (0.7 + p * 0.3), y + dy * (0.7 + p * 0.3) + lift);
+          ctx.lineTo(x + dx, y + dy + lift);
+          ctx.stroke();
+          light(color, x + dx, y + dy + lift, 6 * size);
+        }
+      }
+      if (rare && u > 0.3) {
+        const k = ease(Math.min(1, (u - 0.3) * 3.6));
+        ctx.translate(0, -h * 0.65);
+        ctx.scale(size * k, size * k);
+        ctx.globalAlpha = fade2 * k;
+        light("coin", 0, -25, 146, 70);
+        ctx.fillStyle = "#ffa92d";
+        ctx.strokeStyle = "#fff6b8";
+        ctx.lineWidth = 2.5;
+        ctx.fill(crown);
+        ctx.stroke(crown);
+        for (const x of [-42, 0, 42]) star(x, x ? -30 : -47, x ? 10 : 18);
+        light("gold", 0, -44, 205 * (1 - k) + 40, 9);
+      }
+      ctx.restore();
+    }
+    const serpentHead = new Path2D("M-8 -7L-30 -23 -5 -14 -13 -22 9 -13 16 -6 30 -5 28 3 14 2 24 10 7 10 -8 7Z");
+    const crescent = new Path2D("M-10 -22A24 24 0 1 0 20 13A23 23 0 0 1 -10 -22");
+    const jewel = new Path2D("M0 -9L3 -2 7 0 3 2 0 9 -3 2 -7 0 -3 -2Z");
+    const brassBell = new Path2D("M-25 13Q-17 7 -16 -6C-15 -30 15 -30 16 -6Q17 7 25 13Z M-22 17H22 M-16 6H16");
+    const ship = new Path2D("M-45 0L-31 1 -29 6 26 6 49 -1 34 14 25 17 -30 17Z M-43 -3L-40 -12H-24V1 M24 6L55 -11 M-16 3V-48L-34 -44 -16 -41 M13 4V-36");
+    const sail = new Path2D("M-13 -15Q2 -11 14 -15Q22 0 10 13Q-1 9 -16 14Q-6 3 -13 -15");
+    function serpent(u) {
+      const sweep = 4.8 * (1 - (1 - u) ** 1.65);
+      const length = Math.min(4.45, u * 12, 13 * (1 - u));
+      const spine = (v) => {
+        const a2 = 1.12 + sweep - v * length;
+        const ripple = Math.sin(7 * a2 - 15 * u) * 7;
+        return [(112 + ripple) * Math.cos(a2), (140 + ripple) * Math.sin(a2), a2];
+      };
+      const [hx, hy, a] = spine(0);
+      const body = new Path2D();
+      body.moveTo(hx, hy);
+      for (let j = 1; j <= 52; j++) {
+        const v = j / 52;
+        const [x, y, angle] = spine(v);
+        const r = 12 * (1 - v ** 1.5);
+        if (j % 2 === 0) {
+          body.lineTo(x + r * 2 * Math.cos(angle - 0.07), y + r * 2 * Math.sin(angle - 0.07));
+          light("spray", x, y, r * 3.4);
+        }
+        body.lineTo(x + r * Math.cos(angle), y + r * Math.sin(angle));
+      }
+      for (let j = 51; j >= 0; j--) {
+        const v = j / 52;
+        const [x, y, angle] = spine(v);
+        const r = 12 * (1 - v ** 1.5);
+        body.lineTo(x - r * Math.cos(angle), y - r * Math.sin(angle));
+      }
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#085865";
+      ctx.strokeStyle = "#74fff4";
+      ctx.lineWidth = 1.65;
+      ctx.fill(body);
+      ctx.stroke(body);
+      for (let j = 1; j < 20; j++) {
+        const [x, y, angle] = spine(j / 20);
+        ctx.beginPath();
+        ctx.arc(x, y, (1 - j / 20) * 9, angle - 0.8, angle + 0.9);
+        ctx.stroke();
+      }
+      ctx.translate(hx, hy);
+      ctx.rotate(Math.atan2(140 * Math.cos(a), -112 * Math.sin(a)));
+      ctx.fill(serpentHead);
+      ctx.stroke(serpentHead);
+      light("gold", 8, -6, 14);
+      star(8, -6, 5);
+    }
+    function witch(u) {
+      const rise = ease(Math.min(1, u * 1.6));
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.scale(side, 1);
+        for (let j = 0; j < 2; j++) {
+          ctx.beginPath();
+          for (let i = 0; i <= 34; i++) {
+            const v = rise * i / 34;
+            const x = 94 + 22 * Math.sin(10 * v - 5 * u + j * Math.PI) - 77 * v ** 6;
+            const y = 102 - 228 * v;
+            ctx.lineTo(x, y);
+            if (i % 3 === 1) light("violet", x, y, 23);
+            if (i % 8 === 0 && !j) {
+              ctx.save();
+              ctx.translate(x, y);
+              ctx.rotate(u * 2);
+              ctx.fillStyle = "#efc6ff";
+              ctx.fill(jewel);
+              ctx.restore();
+            }
+          }
+          ctx.lineWidth = j ? 1.3 : 2;
+          ctx.strokeStyle = j ? "#e6b0ff" : "#b469ff";
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      ctx.translate(0, -127);
+      ctx.scale(rise, rise);
+      light("violet", 0, 0, 110, 63);
+      ctx.rotate((rise - 1) * Math.PI);
+      ctx.fillStyle = "#efcaff";
+      ctx.fill(crescent);
+      star(9, -6, 10);
+      arc(31, 0, TAU, 1, "#f1c3ff");
+    }
+    function toll2(u) {
+      const alpha = ctx.globalAlpha;
+      for (let i = 0; i < 3; i++) {
+        const p = (u - i * 0.17) / 0.66;
+        if (p <= 0 || p >= 1) continue;
+        const r = 106 + 85 * ease(p);
+        ctx.globalAlpha = alpha * (1 - p) ** 1.5;
+        arc(r, 0, TAU, 5 - 3 * p, "#ffb72d");
+        arc(r + 6, 0, TAU, 1.5, "#fff7d6");
+        for (let j = 0; j < 8; j++) {
+          ctx.rotate(TAU / 8);
+          light("gold", r, 0, 40, 14);
+          star(r, 0, 10);
+        }
+      }
+      ctx.globalAlpha = alpha;
+      ctx.translate(0, -122);
+      light("gold", 0, 0, 113, 50);
+      ctx.rotate(Math.sin(u * 19) * (1 - u) * 0.74);
+      ctx.translate(0, -26);
+      arc(5, 0, TAU, 3, "#ffe49d");
+      ctx.translate(0, 26);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#a9611c";
+      ctx.fill(brassBell);
+      ctx.strokeStyle = "#fff097";
+      ctx.lineWidth = 3;
+      ctx.stroke(brassBell);
+      ctx.translate(-9 * Math.sin(u * 19), 18);
+      arc(4, 0, TAU, 4, "#ffec81");
+    }
+    function undertow(u) {
+      const spin = -5 * ease(u) - 2.8 * u;
+      ctx.rotate(spin);
+      for (let i = 0; i < 3; i++) {
+        ctx.rotate(TAU / 3);
+        for (let j = 0; j < 3; j++) {
+          ctx.beginPath();
+          const radius = 116 + 9 * j;
+          for (let k = 0; k <= 25; k++) {
+            const v = k / 25;
+            const angle = 1.8 * v + j * 0.07;
+            const r = radius + v * v * 63;
+            const x = Math.cos(angle) * r, y = Math.sin(angle) * r;
+            ctx.lineTo(x, y);
+            if (k % 3 === 0) light("tide", x, y, 28 * (1.13 - v));
+          }
+          ctx.strokeStyle = ["#9cfaff", "#2b99fd", "#498dff"][j];
+          ctx.lineWidth = [3, 5, 1.6][j];
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#acffff";
+        ctx.beginPath();
+        ctx.moveTo(104, 8);
+        ctx.lineTo(121, -21);
+        ctx.lineTo(143, 17);
+        ctx.lineTo(122, 7);
+        ctx.fill();
+        light("tide", 121, -16, 59);
+        for (let j = 0; j < 16; j++) {
+          const p = (u + j * 0.618) % 1;
+          const a = 1.85 - p * p * 2.6;
+          const r = 173 - 61 * p + Math.sin(124 * j) * 10;
+          ctx.beginPath();
+          ctx.arc(r * Math.cos(a), r * Math.sin(a), 2.6 * Math.sin(Math.PI * p), 0, TAU);
+          ctx.fill();
+        }
+      }
+    }
+    function stormglass(u) {
+      const turn2 = (ease(Math.min(1, u * 1.6)) - 1) * TAU;
+      const r = 131 + 20 * (1 - u) ** 3;
+      compass(r, "#ffdf8a", turn2);
+      ctx.rotate(-turn2 * 0.5);
+      for (const suit of suits) {
+        ctx.rotate(TAU / 4);
+        light(suit, r, 0, 76);
+        ctx.save();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = colors[suit][0];
+        ctx.strokeStyle = "#ffe697";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(r - 18, 0);
+        ctx.lineTo(r, -12);
+        ctx.lineTo(r + 24, 0);
+        ctx.lineTo(r, 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+        star(r, 0, 9 + 5 * Math.cos(u * 9));
+      }
+    }
+    function ghost(u) {
+      const x = 276 * (u - 0.5), y = -120 + 8 * Math.sin(u * 9);
+      const alpha = ctx.globalAlpha;
+      for (let i = 0; i < 24; i++) {
+        const d = i / 24;
+        ctx.globalAlpha = alpha * (1 - d) * 0.53;
+        const height2 = y + 12 + Math.sin(24 * d + 12 * u) * (4 + d * 9);
+        light("bone", x - 34 - d * 120, height2, 38, 10 + d * 24);
+        light("bone", (i % 2 ? 1 : -1) * (87 + 15 * Math.sin(i + u * 4)), 125 - 210 * d - u * 64, 26, 47);
+      }
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, y);
+      ctx.rotate(0.09 * Math.sin(u * 13));
+      light("bone", 0, -8, 112, 52);
+      ctx.fillStyle = "#5cd9ad9e";
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = "#c9fff1";
+      ctx.fill(ship);
+      ctx.stroke(ship);
+      for (const offset of [-16, 13]) {
+        ctx.save();
+        ctx.translate(offset, offset < 0 ? -16 : -12);
+        ctx.scale(0.88, offset < 0 ? 1 : 0.77);
+        ctx.fill(sail);
+        ctx.stroke(sail);
+        ctx.restore();
+      }
+      star(41, -3, 10);
+    }
+    const powers = { leviathan: serpent, witch, bell: toll2, undertow, stormglass, ghost };
+    function drawPower(e, u) {
+      ctx.save();
+      ctx.translate(e.x, e.y);
+      const size = Math.min(1.17, scale);
+      ctx.scale(size, size);
+      ctx.lineJoin = "round";
+      ctx.globalAlpha = Math.min(1, u * 8, (1 - u) * 3.6);
+      powers[e.key](u);
+      ctx.restore();
+    }
+    function drawEvent(e, u) {
+      if (e.key) return drawPower(e, u);
+      if (e.n) return drawLegend(e, u);
+      if (e.to) return drawClaim(e, u);
+      const k = ease(u);
+      if (e.bolt && u < 0.6) strike(e.bolt, (1 - u / 0.6) ** 2);
+      const radius = 26 + k * (e.spell ? 122 : 199);
+      const bright = colors[e.suit][1];
+      ctx.save();
+      ctx.translate(e.x, e.y);
+      ctx.scale(scale * e.power, scale * e.power);
+      ctx.globalAlpha = (1 - u) ** 2;
+      light(e.suit, 0, 0, radius * 1.65);
+      ctx.globalAlpha = (1 - u ** 2) * 0.8;
+      compass(radius, bright, (k - 1) * 0.55);
+      if (e.spell) spellMark(e.spell, radius * 0.7, u);
+      else {
+        ctx.globalAlpha = (1 - u) ** 2;
+        arc(radius * 1.21, 0, TAU, 11 * (1 - u), bright);
+        for (let i = 0; i < 8; i++) {
+          ctx.rotate(TAU / 8);
+          arc(radius * 0.79, u, u + 0.46, 4, "#fff6cb");
+        }
+      }
+      const flash = Math.max(0, 1 - u * (e.spell ? 2.8 : 2));
+      if (flash > 0) {
+        ctx.globalAlpha = flash;
+        light("gold", 0, 0, 105, 305);
+        light("gold", 0, 0, 380, 21);
+        light("gold", 0, 0, 19, 415);
+        ctx.scale(0.72, 1.4);
+        star(0, 0, 130 * flash);
+        ctx.rotate(0.8);
+        star(0, 0, 66 * flash);
+      }
+      ctx.restore();
+    }
+    function follow(t) {
+      const box = t.element.getBoundingClientRect();
+      const x = box.left + box.width / 2, y = box.top + box.height / 2;
+      if (t.x !== void 0) {
+        const steps = Math.min(9, Math.ceil(Math.hypot(x - t.x, y - t.y) / (14 * scale)));
+        for (let i = 0; i < steps; i++) {
+          const px = t.x + (x - t.x) * i / steps, py = t.y + (y - t.y) * i / steps;
+          spray(px + rand(-9, 9), py + rand(-13, 13), i % 3 ? t.suit : "gold", 1, 42, 330, "trail");
+        }
+      }
+      t.x = x;
+      t.y = y;
+    }
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      const active = particles.length || events.length || trails.length;
+      if (now - last2 < (active ? 1e3 / 90 : 32)) return;
+      tension2 += (target - tension2) * (1 - Math.exp(-(now - last2) / 460));
+      last2 = now;
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = "source-over";
+      tabletop(now / 1e3);
+      if (!active) return;
+      ctx.globalCompositeOperation = "lighter";
+      ctx.lineCap = "round";
+      for (let i = trails.length - 1; i >= 0; i--) {
+        const t = trails[i];
+        if (now > t.end || !t.element.isConnected) trails.splice(i, 1);
+        else follow(t);
+      }
+      for (const list of [events, particles]) {
+        for (let i = list.length - 1; i >= 0; i--) {
+          const item = list[i];
+          if (item.born > now) continue;
+          const u = Math.max(0, (now - item.born) / item.life);
+          if (u >= 1) list.splice(i, 1);
+          else if (list === events) drawEvent(item, u);
+          else drawParticle(item, u);
+        }
+      }
+    }
+    function running() {
+      return enabled && !document.hidden && !destroyed;
+    }
+    function sync2() {
+      if (running()) {
+        if (!raf) raf = requestAnimationFrame(frame);
+      } else {
+        cancelAnimationFrame(raf);
+        raf = last2 = 0;
+        trails.length = particles.length = events.length = 0;
+        ctx.clearRect(0, 0, width, height);
+      }
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", sync2);
+    sync2();
+    return {
+      setStage(n) {
+        stage = n;
+      },
+      power(x, y, key, durationMs = 720) {
+        if (!running() || !Object.hasOwn(powers, key) || !(durationMs > 0)) return;
+        events.push({ x, y, key, born: performance.now(), life: durationMs });
+      },
+      setTension(trick2, rivalTokens, final2) {
+        const haul = 1 - Math.exp(-rivalTokens / (stage === 1 ? 3 : 3.8));
+        target = Math.min(1, 0.12 + (trick2 - 1) * 0.043 + 0.51 * haul + (final2 ? 0.16 : 0));
+      },
+      legend(x, y, n, duration) {
+        if (!running() || !(duration > 0) || n < 1 || n > 5) return;
+        const fan = document.getElementById("showdown")?.getBoundingClientRect();
+        const w = fan?.width || Math.min(width * (width < height ? 0.85 : 0.4), height * 0.64);
+        const h = fan?.height || w * (n === 4 ? 0.38 : 0.3);
+        events.push({ x, y, n, w, h, born: performance.now(), life: duration });
+      },
+      claim(from, to, ms) {
+        if (!running()) return;
+        events.push({ ...from, to, suit: stage === 2 ? "tide" : "coin", born: performance.now(), life: ms });
+      },
+      impact(x, y, suit, power = 1) {
+        if (!running()) return;
+        events.push({ x, y, suit, power, born: performance.now(), life: 440, bolt: power > 1 && lightning(x, y, power) });
+        spray(x, y, suit, power < 1 ? 22 : 62, 302, 610, "hit", power);
+        spray(x, y, "gold", power < 1 ? 11 : 36, 390, 480, "burst", power);
+      },
+      burst(x, y, suit, count = 14) {
+        if (running()) spray(x, y, suit, count, 104, 450, "burst");
+      },
+      cast(x, y, spell) {
+        if (!running()) return;
+        const suit = spell === "reverse" ? "bone" : spell === "redraw" ? "tide" : "gold";
+        events.push({ x, y, suit, spell, power: 1, born: performance.now(), life: 625 });
+        spray(x, y, spell === "wild" ? "wild" : suit, 52, 195, 670, "hit");
+      },
+      trail(element, suit, ms = 400) {
+        if (!running()) return;
+        const t = { element, suit, end: performance.now() + ms };
+        follow(t);
+        trails.push(t);
+      },
+      celebrate() {
+        if (!running()) return;
+        const born = performance.now();
+        for (const side of [-1, 1]) {
+          for (let i = 0; i < 80; i++) {
+            const hue = i % 3 ? "gold" : suits[i % 4];
+            particles.push({
+              x: side > 0 ? 0 : width,
+              y: height * 0.86,
+              suit: hue,
+              shape: i % 4 === 0 ? "star" : hue,
+              born: born + rand(0, 230),
+              dx: side * rand(0.04, 0.68) * width,
+              dy: -rand(0.54, 1.48) * height,
+              gravity: height * 1.5,
+              life: rand(1150, 2180),
+              size: rand(1.3, 3.8) * scale,
+              spin: sign() * rand(6, 18)
+            });
+          }
+        }
+        if (particles.length > 360) particles.splice(0, particles.length - 360);
+      },
+      setMotion(value) {
+        enabled = Boolean(value);
+        sync2();
+      },
+      destroy() {
+        destroyed = true;
+        window.removeEventListener("resize", resize);
+        document.removeEventListener("visibilitychange", sync2);
+        sync2();
+      }
+    };
+  }
+
+  // sound.mjs
+  var context;
+  var master;
+  var score;
+  var table;
+  var noise;
+  var strings;
+  var drum;
+  var reed;
+  var musicOn = true;
+  var sfxOn = true;
+  var opponent = 0;
+  var finalTrick = false;
+  var ensemble;
+  var suspense;
+  var away = false;
+  var sleepTimer;
+  var clock;
+  var nextBeat;
+  var pulse = 0;
+  var lastHover = -1;
+  var random2 = (lo, hi) => lo + (hi - lo) * Math.random();
+  var hz = (note) => 440 * 2 ** ((note - 69) / 12);
+  var quiet = 1e-5;
+  function gain(destination, level) {
+    const node = context.createGain();
+    node.gain.value = level;
+    node.connect(destination);
+    return node;
+  }
+  function pan(destination, position) {
+    if (!position || !context.createStereoPanner) return destination;
+    const node = context.createStereoPanner();
+    node.pan.value = position;
+    node.connect(destination);
+    return node;
+  }
+  function room() {
+    const rate = context.sampleRate;
+    const impulse = context.createBuffer(2, Math.floor(rate * 2.3), rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = impulse.getChannelData(ch);
+      let low = 0;
+      for (let i = Math.floor(rate * 0.021); i < data.length; i++) {
+        low += (random2(-1, 1) - low) * 0.36;
+        data[i] = low * Math.exp(-3.4 * i / rate);
+      }
+      for (const t of [0.019, 0.033, 0.061, 0.095]) data[Math.floor(rate * (t + random2(0, 7e-3)))] += 3;
+    }
+    return impulse;
+  }
+  function bus(enabled, impulse, send, level = 1) {
+    const output = gain(master, +enabled);
+    const dry = gain(output, level);
+    const wet = gain(dry, 1);
+    const reflections = context.createConvolver();
+    reflections.buffer = impulse;
+    wet.connect(reflections);
+    reflections.connect(gain(output, send * level));
+    return { output, dry, wet };
+  }
+  function init() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    context = new Audio({ latencyHint: "interactive" });
+    const compressor = context.createDynamicsCompressor();
+    compressor.threshold.value = -9;
+    compressor.knee.value = 5;
+    compressor.ratio.value = 5;
+    compressor.attack.value = 3e-3;
+    compressor.release.value = 0.18;
+    compressor.connect(context.destination);
+    master = gain(compressor, 0);
+    const impulse = room();
+    score = bus(musicOn, impulse, 0.48, 0.68);
+    ensemble = gain(score.wet, finalTrick ? 0.12 : 1);
+    suspense = gain(score.wet, +finalTrick);
+    table = bus(sfxOn, impulse, 0.32);
+    noise = context.createBuffer(1, 2 * context.sampleRate, context.sampleRate);
+    const samples = noise.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = random2(-1, 1);
+    const wave = (partials) => context.createPeriodicWave(new Float32Array(partials.length), new Float32Array(partials));
+    strings = wave([0, 1, 0.32, 0.22, 0.14, 0.06, 0.08, 0.03, 0.04]);
+    reed = wave([0, 1, 0.54, 0.47, 0.17, 0.21, 0.11, 0.036, 0.043, 0.03]);
+    drum = wave([0, 1, 0.29, 0.37, 0.1, 0.18, 0.06, 0.12, 0.04, 0.08, 0.02, 0.05]);
+    window.addEventListener("blur", () => {
+      away = true;
+      sync();
+    });
+    window.addEventListener("focus", () => {
+      away = false;
+      sync();
+    });
+    document.addEventListener("visibilitychange", sync);
+  }
+  function fade(node, level, ramp = 0.014) {
+    const t = context.currentTime;
+    node.gain.cancelScheduledValues(t);
+    node.gain.setTargetAtTime(level, t, ramp);
+  }
+  function sync() {
+    if (!context) return;
+    clearTimeout(sleepTimer);
+    const active = !away && !document.hidden && (musicOn || sfxOn);
+    if (active) {
+      if (context.state !== "running") context.resume().catch(() => {
+      });
+      fade(master, 0.88);
+    } else {
+      fade(master, 0);
+      sleepTimer = setTimeout(() => context.suspend().catch(() => {
+      }), 95);
+    }
+    if (active && musicOn && !clock) {
+      if (!nextBeat || nextBeat < context.currentTime) nextBeat = context.currentTime + 0.06;
+      compose();
+      clock = setInterval(compose, 100);
+    } else if ((!active || !musicOn) && clock) {
+      clearInterval(clock);
+      clock = void 0;
+    }
+  }
+  function envelope(out, start2, attack, duration, peak) {
+    const node = gain(out, 0);
+    const volume = node.gain;
+    volume.setValueAtTime(0, start2);
+    volume.linearRampToValueAtTime(peak, start2 + attack);
+    volume.exponentialRampToValueAtTime(quiet, start2 + duration);
+    return node;
+  }
+  function tone(out, t, frequency, peak, duration, attack = 3e-3, end = frequency, shape = "sine") {
+    const source = context.createOscillator();
+    if (typeof shape === "string") source.type = shape;
+    else source.setPeriodicWave(shape);
+    source.frequency.setValueAtTime(frequency, t);
+    if (frequency !== end) source.frequency.exponentialRampToValueAtTime(end, t + duration * 0.58);
+    source.connect(envelope(out, t, attack, duration, peak));
+    source.start(t);
+    source.stop(t + duration);
+  }
+  function air(out, t, center2, end, width, peak, duration, attack = 3e-3) {
+    const source = context.createBufferSource();
+    source.buffer = noise;
+    source.loop = true;
+    const filter = context.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.value = width;
+    filter.frequency.setValueAtTime(center2, t);
+    filter.frequency.exponentialRampToValueAtTime(end, t + duration * 0.65);
+    source.connect(filter).connect(envelope(out, t, attack, duration, peak));
+    source.start(t, random2(0, 1.9));
+    source.stop(t + duration);
+  }
+  function pluck(out, t, note, volume, length, position) {
+    const voice2 = pan(out, position);
+    const pitch = hz(note) * random2(0.998, 1.002);
+    tone(voice2, t, pitch, volume, length, 9e-3);
+    tone(voice2, t + 3e-3, pitch * 1.003, volume * 0.29, length * 0.81, 0.012);
+    tone(voice2, t, pitch * 2.002, volume * 0.42, length * 0.54);
+    tone(voice2, t, pitch * 3.009, volume * 0.21, length * 0.34);
+    tone(voice2, t, pitch * 4.023, volume * 0.12, length * 0.22);
+    air(voice2, t, 2200, 770, 1, volume * 0.48, 0.083);
+  }
+  function bell(t, note, volume, length, position) {
+    const voice2 = pan(table.wet, position);
+    const f = hz(note);
+    tone(voice2, t, f, volume, length, 5e-3);
+    tone(voice2, t + 7e-3, f * 1.005, volume * 0.35, length * 0.89, 8e-3);
+    tone(voice2, t, f * 2.013, volume * 0.35, length * 0.61);
+    tone(voice2, t, f * 2.71, volume * 0.13, length * 0.32);
+    tone(voice2, t, f * 4.16, volume * 0.09, length * 0.19);
+  }
+  function glints(t, notes, spacing, volume = 0.06, duration = 1.4) {
+    notes.forEach((note, i) => bell(t + i * spacing, note, volume * 0.88 ** i, duration, 0.37 * Math.sin(i * 4)));
+  }
+  function toll(out, t, note, volume) {
+    const f = hz(note);
+    for (const [ratio, amount2, decay] of [[0.501, 0.56, 4.8], [1, 1, 4], [1.19, 0.4, 2.8], [1.506, 0.3, 2.3], [2.01, 0.57, 1.6], [2.67, 0.21, 0.86], [4.09, 0.18, 0.41]]) {
+      tone(out, t, f * ratio, volume * amount2, decay);
+    }
+    air(out, t, 3300, 950, 1.7, volume * 1.6, 0.11);
+  }
+  function concertina(t, note, length, volume, side) {
+    const out = pan(ensemble, side);
+    const f = hz(note);
+    const attack = Math.min(0.104, length * 0.25);
+    const voice2 = gain(out, 0);
+    voice2.gain.setValueAtTime(0, t);
+    voice2.gain.linearRampToValueAtTime(volume, t + attack);
+    voice2.gain.linearRampToValueAtTime(volume * 0.69, t + length * 0.78);
+    voice2.gain.exponentialRampToValueAtTime(quiet, t + length + 0.14);
+    for (const detune of [-4, 5]) {
+      const source = context.createOscillator();
+      source.setPeriodicWave(reed);
+      source.frequency.value = f;
+      source.detune.setValueAtTime(detune - 19, t);
+      source.detune.linearRampToValueAtTime(detune, t + attack);
+      source.detune.linearRampToValueAtTime(detune - 6, t + length);
+      source.connect(voice2);
+      source.start(t + (detune > 0 ? 0.018 : 0));
+      source.stop(t + length + 0.15);
+    }
+    air(out, t, 1300, 645, 0.85, volume, length + 0.14, attack);
+  }
+  var phrases = [
+    [38, 53, 57, 62, -1, 65, 64, 62, 60],
+    [33, 52, 55, 61, -1, 57, -1, 0, 57],
+    [38, 53, 57, 62, -1, 65, 67, 69, -1],
+    [36, 52, 55, 67, -1, -1, 64, 60, -1],
+    [34, 50, 53, 65, -1, 69, 67, 65, 64],
+    [31, 50, 58, 62, -1, 58, -1, 0, 62],
+    [33, 49, 55, 64, 65, 64, 62, 61, -1],
+    [38, 53, 57, 62, -1, -1, -1, 0, 57],
+    [38, 53, 57, 69, -1, 69, 70, 69, 65],
+    [36, 52, 55, 67, -1, 64, -1, 0, 60],
+    [34, 50, 53, 65, -1, 67, 69, 70, -1],
+    [33, 49, 55, 69, -1, -1, 67, 64, -1],
+    [31, 50, 58, 67, -1, 65, 64, 62, -1],
+    [38, 53, 57, 65, -1, 62, -1, 57, 62],
+    [33, 49, 55, 64, 65, 64, 62, 61, -1],
+    [38, 53, 57, 62, -1, -1, -1, 0, 0]
+  ];
+  function creak(out, t, volume) {
+    const f = random2(97, 164);
+    let time = t;
+    for (let i = 0; i < 10; i++) {
+      const pitch = f * (1 + 0.26 * Math.sin(i * 0.4)) * random2(0.96, 1.04);
+      const level = volume * Math.sin((i + 1) * Math.PI / 11);
+      tone(out, time, pitch, level, 0.17, 4e-3, pitch * 0.93, drum);
+      air(out, time, pitch * 5, pitch * 3, 3, level * 2.6, 0.125);
+      time += random2(0.025, 0.047) + (i - 4) ** 2 * 2e-3;
+    }
+    tone(out, time, 117, volume * 1.3, 0.34, 4e-3, 67, drum);
+  }
+  function sea(t, bar, span) {
+    const side = bar % 2 ? 0.54 : -0.54;
+    const wash = pan(score.dry, side);
+    const wind = pan(score.wet, -side);
+    const crest = random2(0.32, 0.86) * span;
+    air(wash, t, 124, 376, 0.76, 0.074, span * 3, crest);
+    air(wash, t + crest * 0.54, 1780, 447, 0.63, 0.022, span * 2.4, crest * 0.51);
+    air(wind, t, 405, random2(240, 680), 4, 0.058, span * 3.7, span * 1.31);
+    if (opponent === 0) {
+      if (bar % 3 === 0) creak(wind, t + random2(0.12, 0.71), 0.021);
+      if (!finalTrick && (bar === 0 || bar === 15)) toll(wind, t + 0.041, 62, 0.019);
+    } else if (opponent === 1) {
+      air(wind, t, 95, 274, 0.58, 0.108, span * 3.3, span * 1.1);
+      for (let i = 0; i < 5; i++) {
+        const f = random2(330, 920);
+        tone(wash, t + crest + random2(0, 0.52), f, random2(2e-3, 7e-3), 0.135, 8e-3, f * 1.39);
+      }
+    } else {
+      air(wind, t, 164, 86, 0.67, 0.142, span * 2.8, span * 0.73);
+      for (let i = 0; i < 8; i++) {
+        const spark = t + random2(0, span);
+        air(wash, spark, random2(1800, 4500), 640, 1.06, random2(0.016, 0.049), random2(0.03, 0.11));
+        if (i % 3 === 0) tone(wash, spark, random2(240, 510), 0.013, 0.08, 2e-3, 86, drum);
+      }
+    }
+  }
+  function tension(t, span) {
+    tone(suspense, t, 55, 0.026, span * 2.5, span * 0.48, 54.84, strings);
+    for (const side of [-0.48, 0.48]) {
+      const f = hz(50) + side * 1.3;
+      tone(pan(suspense, side), t, f, 0.012, span * 2.25, span * 0.67, f + 0.67, strings);
+    }
+    tone(suspense, t, 119, 0.032, 0.53, 0.018, 49, drum);
+    tone(suspense, t + 0.19, 96, 0.016, 0.39, 0.018, 45, drum);
+  }
+  function compose() {
+    const now = context.currentTime;
+    if (nextBeat < now) nextBeat = now + 0.02;
+    while (nextBeat < now + 0.32) {
+      const beat = pulse % 6;
+      const bar = Math.floor(pulse / 6) % phrases.length;
+      const cycle = Math.floor(pulse / (6 * phrases.length));
+      const chord = phrases[bar];
+      const step = [0.357, 0.326, 0.292][opponent];
+      const t = nextBeat + random2(1e-3, 0.013);
+      if (!beat) {
+        sea(t, bar, 6 * step);
+        if (finalTrick) tension(t, 6 * step);
+        const f = hz(chord[0]);
+        tone(pan(ensemble, -0.34), t, f * 0.996, 0.044, step * 10, step * 1.7, f * 1.003, strings);
+        pluck(ensemble, t, chord[0], 0.062, 2.74, -0.18);
+        if (opponent === 2) tone(ensemble, t, 118, 0.069, 0.64, 9e-3, 43, drum);
+      }
+      if ((beat === 2 || beat === 4) && bar !== 15) {
+        const volume = beat === 2 ? 0.026 : 0.021;
+        pluck(ensemble, t, chord[1], volume, 1.12, -0.33);
+        pluck(ensemble, t + 0.026, chord[2], volume, 0.99, -0.21);
+        if (opponent) concertina(t, chord[2] - 12, step, 9e-3, -0.24);
+      }
+      if (opponent === 2 && (beat === 4 || beat === 5 && bar % 2)) {
+        air(ensemble, t, 1520, 380, 1.05, 0.063, 0.214);
+        tone(ensemble, t, 192, 0.03, 0.19, 3e-3, 117, drum);
+      }
+      const note = chord[3 + beat];
+      if (note > 0) {
+        let held = 1;
+        while (chord[3 + beat + held] === -1) held++;
+        const sparse = cycle % 2 && bar < 8;
+        if (!sparse) concertina(t, note, step * (held - 0.14), random2(0.019, 0.025), 0.23);
+        if (sparse || !beat || opponent === 1) {
+          pluck(ensemble, t + 0.013, note + (sparse ? 12 : 0), sparse ? 0.033 : 0.022, 2.3, 0.39);
+        }
+      }
+      nextBeat += step;
+      pulse++;
+    }
+  }
+  function paper(t, strength2, length, direction, snap = false) {
+    strength2 *= 1.32;
+    const speed2 = random2(0.88, 1.17);
+    const slide = pan(table.dry, -direction);
+    const edge = pan(table.dry, direction);
+    const end = t + length;
+    air(slide, t, 1250 * speed2, 4200, 0.91, 0.115 * strength2, length * 1.64, length * 0.46);
+    air(edge, t + length * 0.3, 5600, 1550 * speed2, 1.42, 0.087 * strength2, length * 1.32, length * 0.38);
+    for (let i = 0; i < 4; i++) {
+      air(slide, t + random2(0.07, 0.81) * length, 3300, 1800, 1, random2(0.019, 0.046) * strength2, 0.026);
+    }
+    if (snap) {
+      tone(edge, end - 0.033, 680 * speed2, 0.072 * strength2, 0.075, 8e-3, 230, "triangle");
+      air(edge, end - 0.019, 670, 3650, 1.2, 0.25 * strength2, 0.048);
+    }
+    air(edge, end, 2650, 870, 0.85, 0.19 * strength2, 0.085);
+    air(edge, end + 0.011, 4700, 1800, 1.2, 0.097 * strength2, 0.044);
+    tone(edge, end, 195 * speed2, 0.089 * strength2, 0.138, 2e-3, 89, drum);
+  }
+  function clash(t, strength2) {
+    air(table.dry, t, 4300, 570, 0.69, 0.31 * strength2, 0.24);
+    air(table.wet, t, 860, 185, 0.82, 0.37 * strength2, 0.79, 0.018);
+    tone(table.dry, t, 182, 0.21 * strength2, 0.19, 2e-3, 52, drum);
+    tone(table.wet, t + 9e-3, 88, 0.23 * strength2, 0.92, 0.018, 36);
+    for (const pitch of [440, 681, 1180, 1670, 2342]) {
+      tone(table.wet, t + random2(0, 0.01), pitch, 0.037 * strength2, random2(0.29, 0.81), 1e-3, pitch * 0.98);
+    }
+  }
+  function cadence(t, won) {
+    const chord = won ? [38, 45, 50, 53, 57, 62, 65, 69, 74] : [38, 45, 53, 52, 49, 45, 38];
+    const gap = won ? 0.096 : 0.235;
+    const last2 = t + gap * (chord.length - 1);
+    fade(score.output, musicOn ? 0.22 : 0);
+    if (musicOn) score.output.gain.setTargetAtTime(1, last2 + 1.2, 0.68);
+    clash(t, 0.69);
+    toll(table.wet, last2, won ? 62 : 50, 0.054);
+    chord.forEach((note, i) => pluck(table.wet, t + gap * i, note, 0.069, 3.7, random2(-0.46, 0.46)));
+    tone(table.wet, last2, 73.42, 0.083, 3.6, 0.048, 73.42, strings);
+    if (won) glints(last2, [74, 81, 86, 89, 93], 0.123, 0.056, 2.8);
+    else air(table.wet, t, 1300, 170, 1, 0.22, 3.2, 0.66);
+  }
+  function voice(out, t, length, volume, laugh) {
+    const throat = context.createOscillator();
+    throat.setPeriodicWave(reed);
+    const voiceGain = gain(out, 0);
+    const attack = laugh ? 0.025 : 0.18;
+    voiceGain.gain.setValueAtTime(0, t);
+    voiceGain.gain.linearRampToValueAtTime(volume, t + attack);
+    voiceGain.gain.linearRampToValueAtTime(volume * 0.79, t + length * 0.61);
+    voiceGain.gain.exponentialRampToValueAtTime(quiet, t + length);
+    throat.connect(gain(voiceGain, 0.42));
+    const formants = laugh ? [[520, 730], [1820, 1290]] : [[390, 755], [920, 1280]];
+    for (const [closed, open] of formants) {
+      const band = context.createBiquadFilter();
+      band.type = "bandpass";
+      band.Q.value = 3.8;
+      band.frequency.setValueAtTime(closed, t);
+      band.frequency.linearRampToValueAtTime(open, t + length * 0.36);
+      band.frequency.linearRampToValueAtTime(closed, t + length);
+      throat.connect(band).connect(voiceGain);
+    }
+    air(out, t, 1770, 745, 1.16, volume * 0.92, length, attack);
+    throat.start(t);
+    throat.stop(t + length);
+    return throat;
+  }
+  function response(t, stage) {
+    if (stage === 1) {
+      const out = pan(table.wet, -0.23);
+      for (const [delay, pitch] of [[0, 57], [0.15, 53]]) {
+        const start2 = t + delay;
+        const laugh = voice(out, start2, 0.156, 0.126, true);
+        const f = hz(pitch) * random2(0.98, 1.02);
+        laugh.frequency.setValueAtTime(f * 0.84, start2);
+        laugh.frequency.linearRampToValueAtTime(f * 1.08, start2 + 0.036);
+        laugh.frequency.exponentialRampToValueAtTime(f * 0.68, start2 + 0.15);
+      }
+      pluck(table.wet, t + 0.288, 69, 0.044, 0.61, 0.25);
+    } else if (stage === 2) {
+      const singer = voice(pan(table.wet, 0.17), t, 1.65, 0.093, false);
+      singer.frequency.setValueAtTime(hz(61), t);
+      for (const [offset, note] of [[0.13, 62], [0.33, 62], [0.46, 65], [0.71, 65], [0.87, 64], [1.59, 63.8]]) {
+        singer.frequency.exponentialRampToValueAtTime(hz(note), t + offset);
+      }
+      const vibrato = context.createOscillator();
+      vibrato.frequency.value = 5.2;
+      vibrato.connect(gain(singer.detune, 16));
+      vibrato.start(t);
+      vibrato.stop(t + 1.65);
+      tone(pan(table.wet, -0.46), t + 0.3, hz(69), 0.017, 1.63, 0.37, hz(69) * 0.994);
+    } else {
+      toll(table.wet, t, 50, 0.062);
+      tone(table.wet, t + 0.025, 96, 0.12, 0.88, 0.012, 38, drum);
+      tone(table.wet, t + 0.089, hz(38), 0.068, 2.4, 0.146, hz(38), strings);
+      tone(table.wet, t + 0.21, hz(45), 0.049, 2.1, 0.19, hz(45) * 0.995, reed);
+    }
+  }
+  function legend(t, rank2) {
+    if (rank2 === 1 || rank2 === 5) {
+      for (const [i, note] of [62, 64, 65, 67, 69].entries()) {
+        pluck(table.wet, t + i * 0.073, note, 0.061, 1.23, (i - 2) * 0.21);
+      }
+    }
+    if (rank2 === 2 || rank2 === 5) {
+      air(table.wet, t, 610, 3480, 0.86, 0.075, 0.68, 0.19);
+      glints(t + 0.08, [86, 81, 77, 74, 69], 0.061, 0.052, 1.67);
+    }
+    if (rank2 === 3) {
+      glints(t, [65, 69, 74], 0.056, 0.064, 1.34);
+      glints(t + 0.24, [77, 81], 0.066, 0.057, 1.43);
+      pluck(table.wet, t + 0.24, 50, 0.078, 1.63, -0.26);
+    }
+    if (rank2 === 4) {
+      for (let i = 0; i < 4; i++) {
+        const hit = t + i * 0.098;
+        tone(table.dry, hit, 172, 0.093, 0.31, 3e-3, 63, drum);
+        bell(hit, i === 3 ? 74 : 62, 0.055, i === 3 ? 1.61 : 0.51, i % 2 ? 0.3 : -0.3);
+      }
+    }
+    if (rank2 === 5) {
+      toll(table.wet, t + 0.382, 62, 0.062);
+      glints(t + 0.387, [74, 81, 86], 0.044, 0.05, 1.84);
+    }
+  }
+  function peg(t) {
+    const pitch = random2(367, 406);
+    air(table.dry, t, 2810, 670, 1.25, 0.23, 0.058);
+    tone(table.dry, t, pitch, 0.105, 0.086, 1e-3, pitch * 0.49, drum);
+    tone(table.dry, t + 0.018, 167, 0.085, 0.12, 2e-3, 113, "triangle");
+    tone(table.wet, t + 0.018, pitch * 2.16, 0.031, 0.193);
+  }
+  function play2(name, variation = 0) {
+    if (!context || !sfxOn || away || document.hidden) return;
+    const t = context.currentTime + 5e-3;
+    const n = Math.abs(Math.trunc(variation)) || 0;
+    const side = random2(-0.25, 0.25);
+    switch (name) {
+      case "hover":
+        if (t - lastHover < 0.055) return;
+        lastHover = t;
+        air(table.dry, t, 3500, 1500, 0.95, 0.092, 0.069);
+        tone(table.dry, t, random2(650, 820), 0.044, 0.069, 3e-3, 560);
+        break;
+      case "click":
+        air(table.dry, t, 2900, 760, 0.83, 0.227, 0.072);
+        tone(table.dry, t, 375, 0.145, 0.099, 1e-3, 205, "triangle");
+        tone(table.wet, t + 8e-3, 880, 0.053, 0.2);
+        break;
+      case "deal":
+        paper(t, 0.77, random2(0.076, 0.103), side);
+        break;
+      case "draw":
+        paper(t, 0.89, 0.152, -0.31);
+        break;
+      case "flip":
+        paper(t, 0.96, 0.087, side, true);
+        break;
+      case "cast":
+        air(table.wet, t, 240, 1870, 0.78, 0.19, 0.37, 0.121);
+        paper(t, 1.21, 0.155, 0.29, true);
+        tone(table.wet, t + 0.15, 162, 0.132, 0.39, 4e-3, 51, drum);
+        break;
+      case "impact":
+        clash(t, n ? 1 : 0.51);
+        break;
+      case "leviathan": {
+        air(table.wet, t, 430, 1490, 0.74, 0.19, 0.68, 0.096);
+        const roar = voice(table.wet, t, 0.91, 0.144, false);
+        roar.frequency.setValueAtTime(69, t);
+        roar.frequency.exponentialRampToValueAtTime(132, t + 0.184);
+        roar.frequency.exponentialRampToValueAtTime(51, t + 0.74);
+        tone(table.dry, t + 0.09, 86, 0.13, 1.12, 0.103, 35, drum);
+        break;
+      }
+      case "witch": {
+        for (const [i, note] of [65, 68, 71].entries()) {
+          const at = t + 0.101 * i;
+          const cackle = voice(pan(table.wet, 0.3 - 0.3 * i), at, 0.167, 0.082, true);
+          cackle.frequency.setValueAtTime(hz(note - 2), at);
+          cackle.frequency.linearRampToValueAtTime(hz(note + 1), at + 0.028);
+          cackle.frequency.exponentialRampToValueAtTime(hz(note - 4), at + 0.133);
+        }
+        pluck(table.wet, t + 0.33, 74, 0.058, 1.04, -0.32);
+        break;
+      }
+      case "bell":
+        tone(table.dry, t, 1840, 0.042, 0.126, 1e-3, 1730);
+        toll(pan(table.wet, -0.16), t, 69, 0.071);
+        toll(pan(table.wet, 0.16), t + 0.186, 68.94, 0.034);
+        break;
+      case "undertow":
+        air(pan(table.wet, -0.42), t, 3200, 167, 0.81, 0.27, 0.77, 0.21);
+        air(pan(table.wet, 0.42), t + 0.082, 1420, 92, 0.58, 0.31, 0.68, 0.217);
+        tone(table.dry, t, 283, 0.088, 0.72, 0.243, 48);
+        for (let i = 0; i < 5; i++) {
+          const f = random2(290, 675);
+          tone(pan(table.wet, random2(-0.58, 0.58)), t + 0.32 + i * 0.045, f, 0.031, 0.104, 8e-3, f * 1.72);
+        }
+        break;
+      case "stormglass":
+        air(table.dry, t, 4600, 620, 0.74, 0.206, 0.163);
+        for (const [i, note] of [86, 93, 81, 89, 96, 77, 84].entries()) {
+          bell(t + i * 0.031, note + random2(-0.18, 0.18), 0.036, 0.76, i % 2 ? -0.54 : 0.54);
+        }
+        air(table.wet, t + 0.115, 341, 84, 0.66, 0.38, 1.31, 0.126);
+        tone(table.wet, t + 0.129, 103, 0.101, 0.8, 0.044, 51, drum);
+        break;
+      case "ghost":
+        air(table.wet, t, 2430, 874, 1.18, 0.124, 0.93, 0.148);
+        tone(pan(table.wet, -0.48), t, 379, 0.057, 1.49, 0.27, 449);
+        tone(pan(table.wet, 0.48), t + 0.034, 497, 0.052, 1.46, 0.236, 432);
+        tone(table.wet, t + 0.097, 626, 0.026, 1.36, 0.18, 660);
+        break;
+      case "flag":
+        for (let i = 0; i < 2; i++) {
+          const at = t + 0.164 * i;
+          const out = pan(table.dry, i ? 0.24 : -0.24);
+          const f = hz(i ? 57 : 50);
+          air(out, at, 685, 2740, 0.83, 0.168, 0.191, 0.051);
+          tone(out, at + 0.05, 182, 0.128, 0.198, 2e-3, 61, drum);
+          tone(table.wet, at + 0.054, f * 0.976, 0.083, i ? 0.94 : 0.43, 0.026, f, reed);
+        }
+        break;
+      case "response":
+        response(t + 0.144, n || opponent + 1);
+        break;
+      case "legend":
+        legend(t + 0.046, n);
+        break;
+      case "trophy":
+        peg(t);
+        glints(t + 0.038, [[69, 74, 77], [74, 77, 81], [69, 81, 86]][n - 1] || [69, 74, 81], 0.064, 0.054, 1.09);
+        break;
+      case "peg":
+        peg(t);
+        break;
+      case "win":
+        pluck(table.wet, t, 50, 0.121, 1.61, -0.24);
+        glints(t + 0.02, [69, 74, 77, 81], 0.068, 0.077);
+        break;
+      case "lose":
+        tone(table.wet, t, 146.83, 0.124, 1.03, 0.015, 73.42, drum);
+        pluck(table.wet, t + 0.134, 45, 0.092, 1.54, 0.23);
+        break;
+      case "collect":
+        for (let i = 0; i < 3; i++) paper(t + 0.054 * i, 0.51, 0.094, 0.28 - 0.24 * i);
+        glints(t + 0.098, [81, 86], 0.069, 0.038, 0.78);
+        toll(table.wet, t + 0.08, 74, 0.023);
+        break;
+      case "rewind":
+        air(table.wet, t, 240, 3700, 0.92, 0.17, 0.48, 0.27);
+        glints(t, [86, 81, 77, 72, 69, 65, 62], 0.051, 0.055, 1.15);
+        toll(table.wet, t + 0.4, 74, 0.038);
+        break;
+      case "combo": {
+        const scale = [62, 65, 69, 72, 74, 77, 81, 84, 86];
+        const offset = Math.min(5, n);
+        glints(t, scale.slice(offset, offset + 4), 0.052, 0.081, 1.25);
+        break;
+      }
+      case "victory":
+      case "defeat":
+        cadence(t, name === "victory");
+        break;
+      case "wild":
+        air(table.wet, t, 470, 4600, 1.4, 0.118, 0.91, 0.35);
+        glints(t, [62, 69, 74, 76, 81, 86, 93], 0.056, 0.079, 2);
+        break;
+      case "reverse":
+        air(pan(table.wet, -0.44), t, 2800, 380, 1, 0.149, 0.39, 0.12);
+        air(pan(table.wet, 0.44), t + 0.157, 380, 2800, 1, 0.149, 0.45, 0.12);
+        glints(t, [81, 74, 69, 74, 81], 0.072);
+        break;
+      case "redraw":
+        for (let i = 0; i < 5; i++) paper(t + 0.047 * i, 0.59, 0.083, -0.48 + i * 0.24, i === 4);
+        break;
+      case "open":
+      case "close": {
+        const up = name === "open";
+        air(table.dry, t, up ? 530 : 1860, up ? 1860 : 530, 0.7, 0.112, 0.31, 0.068);
+        creak(pan(table.dry, side), t, 0.032);
+        pluck(table.wet, t + 0.049, up ? 69 : 57, 0.065, 0.94, 0);
+        break;
+      }
+      case "error":
+        tone(table.dry, t, 203, 0.074, 0.153, 7e-3, 171, drum);
+        tone(table.dry, t + 0.086, 171, 0.069, 0.186, 7e-3, 151, drum);
+        break;
+    }
+  }
+  var sound = {
+    unlock() {
+      if (typeof window === "undefined") return;
+      if (context?.state === "running" && !away) return;
+      if (!context) {
+        try {
+          init();
+        } catch {
+          context?.close().catch(() => {
+          });
+          context = void 0;
+          return;
+        }
+      }
+      away = false;
+      sync();
+    },
+    setMusic(enabled) {
+      musicOn = !!enabled;
+      if (context) {
+        fade(score.output, +musicOn);
+        sync();
+      }
+    },
+    setSfx(enabled) {
+      sfxOn = !!enabled;
+      if (context) {
+        fade(table.output, +sfxOn);
+        sync();
+      }
+    },
+    setFinal(enabled) {
+      if (finalTrick === !!enabled) return;
+      finalTrick = !!enabled;
+      if (!context) return;
+      fade(ensemble, finalTrick ? 0.12 : 1, 0.24);
+      fade(suspense, +finalTrick, 0.12);
+      if (finalTrick && musicOn && !away && !document.hidden) {
+        const t = context.currentTime + 0.035;
+        pluck(suspense, t, 45, 0.072, 3.4, -0.22);
+        pluck(suspense, t + 0.24, 58, 0.041, 3.6, 0.22);
+      }
+    },
+    stage(index) {
+      opponent = Math.max(0, Math.min(2, Math.trunc(index) || 0));
+    },
+    play: play2
+  };
+
+  // game.mjs
+  var $ = (s2) => document.querySelector(s2);
+  var $$ = (s2) => [...document.querySelectorAll(s2)];
+  var board = $("#board");
+  var modal = $("#modal");
+  var fx = createFX($("#fx"));
+  var storage = "dreadwake.blacktide.v1";
+  var freshSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
+  var load = () => {
+    try {
+      return JSON.parse(localStorage.getItem(storage));
+    } catch {
+      return null;
+    }
+  };
+  var saved = load();
+  var s = saved?.game ?? deal(8763);
+  var amount = saved?.bid ?? estimate(s.hands[0], s.trump);
+  var doubled = saved?.flag ?? false;
+  var busy = false;
+  var hover = null;
+  var drag = null;
+  var chosen = null;
+  var settings = {
+    sound: true,
+    music: true,
+    fast: false,
+    motion: !matchMedia("(prefers-reduced-motion: reduce)").matches,
+    confirm: matchMedia("(pointer:coarse)").matches,
+    ...saved?.settings
+  };
+  var save = () => {
+    try {
+      localStorage.setItem(storage, JSON.stringify({ game: s, bid: amount, flag: doubled, settings }));
+    } catch {
+    }
+  };
+  var speed = () => settings.fast ? 0.52 : 1;
+  var wait = (ms) => new Promise((res) => setTimeout(res, ms * speed()));
+  var tween = (el, frames, ms, options2 = {}) => settings.motion && el.animate(frames, { duration: ms * speed(), easing: "cubic-bezier(.18,.8,.27,1)", ...options2 });
+  var center = (el) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width };
+  };
+  var label = (c) => c.power ? POWERS[c.power].name : cardName(c);
+  var short = (c) => c.power ? label(c) : rank(c.rank) + " " + cap(c.suit);
+  var signs = (v) => v < 0 ? "\u2212" + Math.abs(v) : "+" + v;
+  var final = () => s.size === s.history.length + 1;
+  var lastRound = () => s.round === SIZES.length - 1;
+  var totalText = (i) => totals(s)[i] + " pts";
+  var mine = () => turn(s) === 0 && !busy;
+  var can = (c) => mine() && legal(s).includes(c);
+  var pronoun = (i, v) => i === 0 ? "You " + v : NAMES[i] + " " + v + "s";
+  var cardByID = (id) => s.hands[0].find((c) => c.id === id);
+  var findCard = (id) => cardByID(id) || s.table.find((t) => t.card.id === id)?.card;
+  var flag = (i) => s.flags[i] ? '<span class="pennant" title="Black Flag">\u2691</span>' : "";
+  var goal = (i) => s.taken[i] === s.bids[i] ? "exact" : s.taken[i] > s.bids[i] ? "over" : "";
+  var html = (el, v) => {
+    if (el._view !== v) {
+      el.innerHTML = v;
+      el._view = v;
+    }
+  };
+  var zones = ["Smuggler\u2019s Cove", "Siren\u2019s Reef", "The Abyss", "King\u2019s Reach"];
+  function drawCard(c) {
+    if (!c.power) return face(c);
+    const i = KEYS.indexOf(c.power), def = POWERS[c.power];
+    return `<span class="card rare" style="--x:${i % 3 * 50}%;--y:${Math.floor(i / 3) * 100}%" role="img" aria-label="${def.name}" data-card="${c.id}"><span class="star" data-power="${c.power}">${glyph(c.power)}</span><span class="powername">${def.name}<span>${def.short}</span></span></span>`;
+  }
+  function controls() {
+    const button = (action2, name, picture, on = false) => `<button class="medallion ${on ? "on" : ""}" data-act="${action2}" title="${name}" aria-label="${name}">${picture}</button>`;
+    html(
+      $("#controls"),
+      button("guide", "How to play and special cards", icon("help")) + button(
+        "fast",
+        settings.fast ? "Return to normal speed" : "Play at double speed",
+        settings.fast ? "2\xD7" : "1\xD7",
+        settings.fast
+      ) + button("sound", settings.sound ? "Mute" : "Enable sound", icon(settings.sound ? "audio" : "mute")) + button("options", "Settings", icon("settings"))
+    );
+  }
+  function setOptions() {
+    document.body.classList.toggle("still", !settings.motion);
+    fx.setMotion(settings.motion);
+    sound.setSfx(settings.sound);
+    sound.setMusic(settings.sound && settings.music);
+    controls();
+  }
+  function seats() {
+    html($("#round"), `Round ${s.round + 1} of 4`);
+    const active = s.bids ? turn(s) : s.leader;
+    html(
+      $("#rivals"),
+      [1, 2, 3].map((i) => {
+        const n = s.hands[i].length;
+        const fans = s.hands[i].map((_, j) => `<i class="back" style="--f:${(j - (n - 1) / 2) / Math.max(2, (n - 1) / 2)}"></i>`).join("");
+        return `<button data-act="scores" class="rival r${i} position ${active === i ? "acting" : ""}" style="--pos:${[0, 0, 100, 50][i]}%" aria-label="${NAMES[i]} \xB7 ${s.bids ? s.taken[i] + " won of " + s.bids[i] + " bid" : "waiting to bid"} \xB7 ${totalText(i)}"><span class="fan">${fans}</span><span class="portrait"></span><span class="sash">${NAMES[i]}</span><span class="tally">${s.bids ? `<span class="${goal(i)}">${flag(i)}${s.taken[i]} / ${s.bids[i]}</span>` : "<span>Bid ?</span>"}<span class="points">${totalText(i)}</span></span></button>`;
+      }).join("")
+    );
+    const dots = Array.from(
+      { length: Math.max(s.taken[0], s.bids?.[0] || 0) },
+      (_, j) => `<i class="${j >= s.bids[0] ? "miss" : j < s.taken[0] ? "hit" : ""}"></i>`
+    ).join("");
+    html(
+      $("#me"),
+      `<small>${s.bids ? "Your bid" : "Captain"}</small><span class="count ${s.bids ? goal(0) : ""}">${s.bids ? flag(0) + s.taken[0] + " / " + s.bids[0] : "You"}</span>${dots ? `<span class="pips">${dots}</span>` : ""}<span class="log">${icon("cards")} ${totalText(0)}</span>`
+    );
+    const trump = read(s.table, s.trump).trump, t = $("#trump");
+    t.className = "position " + trump;
+    t.title = cap(trump) + " is trump. It beats every other suit.";
+    html(
+      t,
+      `<span class="coinface">${icon(trump)}</span><span class="trim">${cap(trump)} <small>Trump</small></span>`
+    );
+  }
+  function hand(dealing = false) {
+    const area = $("#hand"), cards = s.hands[0], n = cards.length;
+    for (const btn2 of $$(".hold")) if (!cardByID(btn2.dataset.id)) btn2.remove();
+    cards.forEach((c, j) => {
+      let btn2 = $('.hold[data-id="' + c.id + '"]');
+      if (!btn2) {
+        btn2 = document.createElement("button");
+        btn2.dataset.id = c.id;
+        btn2.innerHTML = drawCard(c);
+        area.append(btn2);
+      }
+      const idx = j - (n - 1) / 2, offset = idx / Math.max(2, (n - 1) / 2);
+      btn2.className = "hold " + (can(c) ? "legal" : mine() ? "locked" : "");
+      btn2.setAttribute(
+        "aria-label",
+        label(c) + (can(c) ? " \xB7 play" : mine() ? " \xB7 must follow suit" : " \xB7 inspect")
+      );
+      btn2.style.cssText = `--idx:${idx};--offset:${offset};--curve:${offset * offset};--gaps:${Math.max(1, n - 1)}`;
+      if (dealing)
+        tween(
+          btn2,
+          [
+            { opacity: 0, transform: "translate(30vw,-65vh) rotate(75deg) scale(.5)" },
+            { opacity: 1, transform: `rotate(${offset * 11}deg)` }
+          ],
+          470,
+          { delay: 55 * j * speed(), fill: "backwards" }
+        );
+    });
+  }
+  function standings() {
+    const total = totals(s), order = [0, 1, 2, 3].sort((a, b) => total[b] - total[a]);
+    const row = (v, cls = "") => v.map((x) => `<span class="${cls}">${x}</span>`).join("");
+    return `<div class="standing">${row(["Captain", "Won / Bid", "Round", "Total"], "small")}${order.map((i) => row([flag(i) + NAMES[i], s.bids ? s.taken[i] + " / " + s.bids[i] : "\u2014", s.done ? signs(finishRound(s).points[i]) : "\u2014", total[i]], i === 0 ? "mine" : winners(s).includes(i) ? "bestscore" : "")).join("")}</div>`;
+  }
+  function result() {
+    const win = winners(s), hit = goal(0) === "exact", score2 = finishRound(s).points[0];
+    const verdict = win.length === 1 ? win[0] === 0 ? "You rule the seas" : NAMES[win[0]] + " wins" : "Shared victory";
+    const title = lastRound() ? verdict : hit ? "Right on the mark" : s.taken[0] > s.bids[0] ? "Over the bid" : "Short of the bid";
+    return `<div class="panel result"><small class="eyebrow">${lastRound() ? "Voyage complete" : "Round " + (s.round + 1) + " complete"}</small><h1>${title}</h1><div class="payout">${win.length > 1 && lastRound() ? win.map((i) => NAMES[i]).join(" & ") + " tie for first" : `Bid ${s.bids[0]} \xB7 Took ${s.taken[0]} \xB7 <em>${signs(score2)} pts</em>`}</div>${standings()}<div class="actions"><button class="soft" data-act="scores">Logbook</button><button class="brass" data-act="next">${lastRound() ? "New voyage" : "Deal round " + (s.round + 2)}</button></div></div>`;
+  }
+  function bidPanel() {
+    return `<div class="panel bid"><small class="eyebrow">${s.size} tricks \xB7 1 spare card</small><h1>Call your tricks</h1>
+ <div class="numbers" aria-label="Choose an exact bid">${Array.from({ length: s.size + 1 }, (_, i) => `<button class="notch" data-bid="${i}" aria-pressed="${i === amount}">${i}</button>`).join("")}</div>
+ <div class="payout"><em>+${points(amount, amount, doubled)} pts if exact</em> \xB7 &nbsp;\u2212${doubled ? 6 : 3} per trick off</div>
+ <button class="flag" data-act="flag" aria-pressed="${doubled}" ${s.spent[0] ? "disabled" : ""}><i class="check">${doubled ? "\u2713" : ""}</i>\u2691 Black Flag \xD72 <span>${s.spent[0] ? "Already flown" : "Once per voyage"}</span></button>
+ <button class="brass" data-act="lock">Bid ${amount} ${amount === 1 ? "trick" : "tricks"}</button></div>`;
+  }
+  function trick() {
+    const info = read(s.table, s.trump);
+    html(
+      $("#play"),
+      !s.bids || s.done ? "" : [0, 1, 2, 3].map((i) => {
+        const t = s.table.find((x) => x.seat === i);
+        if (!t) return `<span class="slot s${i} empty" aria-hidden="true">\u2726</span>`;
+        const best = info.winner === i, silent = t.card.power && info.quiet && t.card.power !== "bell";
+        const tag = best ? s.table.length === 4 ? "Winner" : "Winning" : silent ? "Silenced" : t.pick ? cap(t.pick) + " trump" : t.card.power === "ghost" && info.ghost === i && !final() ? "Next lead" : "";
+        return `<button class="slot s${i} full ${best ? "best" : ""} ${silent ? "silenced" : ""}" data-id="${t.card.id}" aria-label="${NAMES[i]} played ${label(t.card)}">${drawCard(t.card)}${tag ? `<span class="tag">${tag}</span>` : ""}</button>`;
+      }).join("")
+    );
+  }
+  var needs = () => s.bids[0] - s.taken[0];
+  function goalLine() {
+    if (needs() < 0) return "Avoid more tricks";
+    if (!needs()) return "Protect your bid";
+    return "Take " + needs() + " more";
+  }
+  function message(top, bottom) {
+    html($("#message"), top ? `<small>${top}</small><span>${bottom}</span>` : "");
+  }
+  function prompt() {
+    if (s.done) return message("Left behind", label(s.hands[0][0]) + " \xB7 No points");
+    if (!s.bids)
+      return message(
+        "Your hand",
+        settings.confirm ? "Tap a card to inspect it" : "Hover over a card to inspect it"
+      );
+    const info = read(s.table, s.trump), actor = turn(s);
+    const number = final() ? "Last trick" : "Trick " + (s.history.length + 1) + " of " + s.size;
+    if (actor === null) return;
+    const suit = info.lead;
+    const order = !s.table.length ? "Lead any card" : !suit ? "Any card" : s.hands[0].some((c) => c.suit === suit) ? "Follow " + cap(suit) + (s.hands[0].some((c) => c.power) ? " or play a special" : "") : "Any card";
+    const rule = info.quiet ? " \xB7 Silenced" : info.low ? " \xB7 Low wins" : suit && !s.hands[0].some((c) => c.suit === suit) ? " \xB7 " + cap(suit) + " led" : "";
+    if (actor === 0 && busy) return message(number, info.reason || "Your play is next");
+    const goal2 = actor === 0 ? goalLine() : null;
+    if (goal2) message(number + " \xB7 Your play" + rule, `<em>${goal2}</em> \xB7 ${order}`);
+    else
+      message(
+        number + " \xB7 " + NAMES[actor] + " to play",
+        info.reason || (!s.table.length ? NAMES[actor] + " leads" : "No suit led yet")
+      );
+  }
+  function render(dealing = false) {
+    board.dataset.mode = s.done ? "result" : !s.bids ? "bidding" : busy ? "animating" : "playing";
+    const stage = [1, 2, 2, 3][s.round];
+    board.dataset.stage = stage;
+    fx.setStage(stage);
+    fx.setTension(s.history.length + 1, Math.max(...s.taken), final());
+    sound.stage(stage - 1);
+    sound.setFinal(final() && !!s.bids);
+    html($("#center"), s.done ? result() : !s.bids ? bidPanel() : "");
+    seats();
+    trick();
+    hand(dealing);
+    prompt();
+  }
+  function forecast(c, pick) {
+    const info = read(s.table, s.trump);
+    if (!mine())
+      return s.done ? "Spare card" : c.suit ? c.suit === info.trump ? "Trump" : rank(c.rank) + " \xB7 Ace high" : "Special \xB7 Play on any suit";
+    if (!can(c)) return "You must follow " + cap(info.lead) + " or play a special";
+    if (c.power === "stormglass" && !pick)
+      return info.quiet ? "The Bell cancels the change" : "Choose the new trump suit";
+    const now = read(play(s, c.id, pick).table, s.trump);
+    const known = s.table.length === 3;
+    const target = now.winner;
+    let text = target === null ? "No winner yet" : known ? pronoun(target, "take") + " it" : target === 0 ? "Winning for now" : NAMES[target] + " ahead";
+    if (known && final())
+      text += " \xB7 " + signs(points(s.bids[0], s.taken[0] + Number(target === 0), s.flags[0])) + " pts";
+    if (c.power === "ghost" && !now.quiet && !final())
+      text += known ? " \xB7 You lead next" : " \xB7 Claims next lead";
+    if (now.quiet && c.power && c.power !== "bell") text += " \xB7 Silenced";
+    return text;
+  }
+  function describe(c) {
+    if (c.power) return POWERS[c.power].info;
+    const { trump, low } = read(s.table, s.trump);
+    return (c.suit === trump ? "Trump beats every other suit. " : "") + (low ? "Undertow favors the lowest rank." : "Ranks run from 5 to Ace.");
+  }
+  function focusCard(btn2) {
+    if (busy || drag || modal.open || !btn2) return;
+    const c = findCard(btn2.dataset.id);
+    if (!c) return;
+    blurCard();
+    hover = btn2;
+    if (btn2.classList.contains("hold")) btn2.classList.add("peek");
+    sound.play("hover");
+    html(
+      $("#tip"),
+      `<div><b>${label(c)}</b><strong>${cardByID(c.id) ? forecast(c) : NAMES[s.table.find((x) => x.card === c).seat] + " played this"}</strong></div><span>${describe(c)}</span>`
+    );
+  }
+  function blurCard() {
+    hover?.classList.remove("peek");
+    hover = null;
+    html($("#tip"), "");
+  }
+  function effect(key, x, y) {
+    if (key) {
+      sound.play(key);
+      fx.power(x, y, key, 770 * speed());
+    } else sound.play("flip");
+  }
+  function sourceFor(seat, id) {
+    const el = seat ? $(".r" + seat + " .back:last-child") : $('.hold[data-id="' + id + '"] .card');
+    return center(el);
+  }
+  async function place({ id, pick = null }, from) {
+    const seat = turn(s), origin = from || sourceFor(seat, id);
+    s = play(s, id, pick);
+    save();
+    const { card } = s.table.at(-1);
+    const dest = $(".s" + seat);
+    const { x, y, w } = center(dest);
+    const flying = document.createElement("div");
+    flying.className = "flight";
+    flying.style.cssText = `width:${dest.offsetWidth}px;top:${y - dest.offsetHeight / 2}px;left:${x - dest.offsetWidth / 2}px`;
+    flying.innerHTML = drawCard(card);
+    board.append(flying);
+    if (seat) sound.play("draw", seat);
+    if (seat) $(".r" + seat + " .back:last-child").style.visibility = "hidden";
+    else hand();
+    const dx = origin.x - x, dy = origin.y - y, duration = seat ? 355 : 299;
+    const rot = getComputedStyle(dest).getPropertyValue("--rot");
+    const trajectory = [
+      {
+        transform: `translate(${dx}px,${dy}px) rotate(${seat ? seat === 1 ? 30 : -25 : 0}deg) rotateY(${seat ? "90" : "0"}deg) scale(${Math.min(1.4, origin.w / w)})`,
+        offset: 0
+      },
+      { transform: `translate(${dx * 0.19}px,${dy * 0.25 - 28}px) rotate(0) scale(1.21)`, offset: 0.6 },
+      { transform: `translate(0,0) rotate(${rot}) scale(1)`, offset: 1 }
+    ];
+    if (settings.motion) {
+      const move = tween(flying, trajectory, duration, { easing: "cubic-bezier(.25,.68,.55,1)" });
+      fx.trail(flying, card.suit || "gold", duration * speed());
+      await move.finished;
+    }
+    flying.remove();
+    seats();
+    trick();
+    prompt();
+    fx.impact(x, y, card.suit || "gold", card.power ? 1.03 : 0.55);
+    effect(card.power, x, y);
+    if (seat && card.power) sound.play("response", seat);
+    const el = $(".s" + seat + " .card");
+    tween(el, [{ transform: "scale(1.12)" }, { transform: "scale(.97)" }, { transform: "scale(1)" }], 260);
+    if (card.power) {
+      const silenced = read(s.table, s.trump).quiet && card.power !== "bell";
+      const effectText = card.power === "stormglass" ? cap(pick) + " called as trump" : POWERS[card.power].short;
+      message(NAMES[seat] + " \xB7 " + label(card), silenced ? "Silenced by the Black Bell" : effectText);
+    }
+    await wait(card.power ? 630 : 225);
+  }
+  async function collect() {
+    const r = read(s.table, s.trump), winner = r.winner;
+    const el = $(".s" + winner), spot = center(el);
+    const reason = r.ghost !== null && !final() && r.ghost !== winner ? " \xB7 " + pronoun(r.ghost, "lead") + " next" : "";
+    message(pronoun(winner, "take") + " trick " + (s.history.length + 1), r.reason + reason);
+    const pleased = needs() > 0 ? winner === 0 : winner !== 0;
+    sound.play(pleased ? "win" : "lose");
+    fx.impact(spot.x, spot.y, s.table.find((t) => t.seat === winner).card.suit || "gold", 1.1);
+    for (const other of $$(".slot.full")) {
+      const d = center(other);
+      if (el === other) tween(other, [{ scale: "1" }, { scale: "1.15" }, { scale: "1.04" }], 550);
+      else
+        tween(
+          other,
+          [
+            { translate: "-50% -50%" },
+            { translate: `calc(-50% + ${(spot.x - d.x) * 0.16}px) calc(-50% + ${(spot.y - d.y) * 0.16}px)` },
+            { translate: "-50% -50%" }
+          ],
+          420
+        );
+    }
+    await wait(final() ? 1390 : 1030);
+    const to = winner === 0 ? $("#me") : $(".r" + winner + " .portrait"), end = center(to);
+    sound.play("collect");
+    for (const node of $$(".slot.full")) {
+      const p = center(node);
+      tween(
+        node,
+        [
+          { translate: "-50% -50%", scale: 1, opacity: 1 },
+          {
+            translate: `calc(-50% + ${(spot.x - p.x) * 0.9}px) calc(-50% + ${(spot.y - p.y) * 0.9}px)`,
+            scale: 0.8,
+            opacity: 1,
+            offset: 0.5
+          },
+          { translate: `calc(-50% + ${end.x - p.x}px) calc(-50% + ${end.y - p.y}px)`, scale: 0.16, opacity: 0 }
+        ],
+        440,
+        { fill: "forwards", easing: "ease-in-out" }
+      );
+    }
+    await wait(settings.motion ? 450 : 130);
+    s = settle(s);
+    save();
+    render();
+    fx.burst(end.x, end.y, "gold", 21);
+    sound.play("peg");
+    const tally = winner === 0 ? $("#me .count") : $(".r" + winner + " .tally");
+    tween(tally, [{ scale: 1 }, { scale: 1.3, color: "#fff7bb" }, { scale: 1 }], 520);
+    if (s.done) {
+      const success = lastRound() ? winners(s).includes(0) : goal(0) === "exact";
+      sound.play(success ? "victory" : "defeat");
+      if (success) fx.celebrate();
+      tween(
+        $("#center"),
+        [
+          { opacity: 0, scale: ".73" },
+          { opacity: 1, scale: "1" }
+        ],
+        475
+      );
+    } else await wait(360);
+  }
+  async function pauseForDialog() {
+    while (modal.open) await new Promise((resolve) => modal.addEventListener("close", resolve, { once: true }));
+  }
+  async function advance(action2 = null, from = null) {
+    if (busy) return;
+    busy = true;
+    blurCard();
+    render();
+    if (action2) await place(action2, from);
+    while (!s.done && s.bids && turn(s) !== 0) {
+      await pauseForDialog();
+      if (s.table.length === 4) {
+        await collect();
+        continue;
+      }
+      await wait(320);
+      await pauseForDialog();
+      await place(choose(view(s)));
+    }
+    busy = false;
+    render();
+    save();
+    if (mine()) {
+      sound.play("click");
+      tween(
+        $("#message"),
+        [
+          { opacity: 0, transform: "translateY(8px)" },
+          { opacity: 1, transform: "translateY(0)" }
+        ],
+        280
+      );
+    }
+  }
+  function start(next) {
+    s = next;
+    doubled = false;
+    amount = estimate(s.hands[0], s.trump);
+    blurCard();
+    $("#hand").replaceChildren();
+    render(true);
+    save();
+    sound.play("deal");
+    tween(
+      $("#center"),
+      [
+        { opacity: 0, transform: "translateY(-18px)" },
+        { opacity: 1, transform: "translateY(0)" }
+      ],
+      380
+    );
+  }
+  function lock() {
+    if (busy || s.bids) return;
+    s = bid(s, amount, doubled);
+    save();
+    sound.play(doubled ? "flag" : "peg");
+    advance();
+  }
+  var btn = (act, text, cls = "brass") => `<button class="${cls}" data-act="${act}">${text}</button>`;
+  function dialog(title, body, compact = false) {
+    blurCard();
+    modal.className = compact ? "compact" : "";
+    modal.innerHTML = `<button class="medallion close" aria-label="Close" data-act="close">${icon("close")}</button><h2 id="heading">${title}</h2>${body}`;
+    if (!modal.open) {
+      modal.showModal();
+      sound.play("open");
+    }
+    modal.scrollTop = 0;
+  }
+  function guide() {
+    dialog(
+      "Captain\u2019s guide",
+      `
+ <p><b>Call exactly how many tricks you\u2019ll take.</b> A trick is one card from each captain. Play clockwise, starting with the glowing captain. The highest total after four rounds wins. Tied captains share victory.</p>
+ <h3>Follow the first suit</h3>
+ <p>The first suited card sets the lead. Match it if you can. If you can\u2019t, play any card. <em>You can always play a special.</em> Highest trump beats other suits. Without trump, highest of the lead suit wins. Ranks run from 5 to Ace. The winner leads next unless Ghost Ship takes the lead.</p>
+ <p>Play 4, 5, 6, then 7 tricks. You get one extra card each round. <b>Leave one behind</b> on your last turn. It scores nothing.</p>
+ <h3>Make your bid</h3>
+ <p>Beside each captain you\u2019ll see <em>won / bid</em>. An exact bid earns 10 points plus 2 per trick called. Miss either way and lose 3 per trick off. A zero bid earns 10 if you take none. Fly the <b>Black Flag</b> once per voyage to double your gain or loss that round.</p>
+ <h3>The six specials</h3><p>The deck holds two of each, plus 40 suited cards. Each captain gets at least one special.</p>
+ <div class="codex">${KEYS.map((power) => `<div class="entry">${drawCard({ id: "book-" + power, power })}<div><h3>${POWERS[power].name}</h3>${POWERS[power].info}</div></div>`).join("")}</div>
+ <h3>When powers collide</h3>
+ <p>Bell overrides all powers. An active Witch beats Leviathan. If two Witches or two Leviathans tie, the first wins. If none can win, the opener takes the trick. The last Ghost Ship and last Stormglass control their effects.</p>
+ <h3>At the table</h3>
+ <p>Inspect any face-up card to read its effect. Check your log by selecting a captain. Select a legal card to play it. With confirmation off, you can also drag it up. Use number keys to bid, Enter to lock it in, and keys 1\u20138 to inspect your hand from left to right. Escape closes a page.</p>
+ ${btn("close", "Back to table")}`
+    );
+  }
+  function log() {
+    const rows = [...s.past, ...s.done ? [finishRound(s)] : []];
+    dialog(
+      "Voyage log",
+      `<p style="text-align:center">${zones[s.round]} \xB7 Round ${s.round + 1} of 4 \xB7 Deal \u2116 ${s.seed}</p>
+ ${standings()}
+ <p>\u2691 Black Flag doubles that captain\u2019s round score.</p>
+ ${rows.length ? "<h3>Round scores</h3>" + rows.map((row, i) => `<div class="trickline"><b>Round ${i + 1}</b> &nbsp; ${NAMES.map((n, j) => n + " " + signs(row.points[j]) + (row.flags[j] ? "\u2691" : "")).join(" \xB7 ")}</div>`).join("") : ""}
+ <h3>This round</h3>
+ <p>Opening trump \xB7 ${cap(s.originalTrump)} &nbsp; Current trump \xB7 ${cap(read(s.table, s.trump).trump)}</p>
+ ${s.history.length ? s.history.map(
+        (r, i) => `<div class="trickline"><b>${i + 1}. ${pronoun(r.winner, "win")}</b> \xB7 ${r.reason}${r.ghost !== null && i < s.size - 1 ? " \xB7 " + pronoun(r.ghost, "lead") + " next" : ""}<div>${r.table.map((t) => NAMES[t.seat] + " \xB7 " + short(t.card) + (t.pick ? " (" + cap(t.pick) + ")" : "")).join(" &nbsp; / &nbsp; ")}</div></div>`
+      ).reverse().join("") : "<p>No completed tricks yet.</p>"}
+ ${btn("close", "Back to table")}`
+    );
+  }
+  function options() {
+    const line = (key, label2) => `<button class="setting" data-option="${key}" aria-pressed="${settings[key]}">${label2}<b>${settings[key] ? "On" : "Off"}</b></button>`;
+    dialog(
+      "Table settings",
+      `<div class="options">${line("sound", "Sound") + line("music", "Music") + line("fast", "Double speed") + line("motion", "Motion effects") + line("confirm", "Confirm card plays")}</div>
+ ${btn("guide", "Captain\u2019s guide", "soft")}${btn("scores", "Voyage log", "soft")}
+ ${btn("close", "Resume")}
+ ${busy ? "<p>New deals are available during your turn.</p>" : `<div class="actions">${btn("retry", "Replay deal", "soft")}${btn("new", "New voyage", "soft")}</div>`}`,
+      true
+    );
+  }
+  function inspect(c) {
+    chosen = c.id;
+    const own = cardByID(c.id);
+    dialog(
+      label(c),
+      `<div class="detail">${drawCard(c)}</div><div class="forecast">${own ? forecast(c) : NAMES[s.table.find((t) => t.card === c).seat] + " played this card"}</div><p>${describe(c)}</p>${can(c) ? btn("commit", c.power === "stormglass" ? "Choose trump" : "Play card") + btn("close", "Cancel", "soft") : btn("close", "Back to table")}`,
+      true
+    );
+  }
+  function commit(c, from = null) {
+    if (!can(c)) return;
+    if (c.power === "stormglass") {
+      chosen = c.id;
+      dialog(
+        "Stormglass",
+        `<p>${read(s.table, s.trump).quiet ? "The Bell silences Stormglass. Trump will stay " + cap(s.trump) + "." : "Set trump now for the rest of the round. A Bell this trick can undo your choice."}</p>
+ <div class="suits">${SUITS.map((suit) => `<button class="suitchoice ${suit}" data-suit="${suit}" title="${forecast(c, suit)}">${icon(suit)}${cap(suit)}</button>`).join("")}</div>${btn("close", "Cancel", "soft")}`,
+        true
+      );
+      return;
+    }
+    if (modal.open) modal.close();
+    advance({ id: c.id }, from);
+  }
+  var change = (key) => {
+    settings[key] = !settings[key];
+    setOptions();
+    save();
+    if (modal.open) options();
+  };
+  function updateBid() {
+    html($("#center"), bidPanel());
+    save();
+  }
+  function action(key) {
+    switch (key) {
+      case "guide":
+        return guide();
+      case "scores":
+        return log();
+      case "sound":
+      case "fast":
+        return change(key);
+      case "options":
+        return options();
+      case "close":
+        sound.play("close");
+        return modal.close();
+      case "commit":
+        return commit(cardByID(chosen));
+      case "lock":
+        return lock();
+      case "flag":
+        if (!s.bids && !s.spent[0]) {
+          doubled = !doubled;
+          sound.play(doubled ? "flag" : "click");
+          updateBid();
+          $('[data-act="flag"]').focus({ preventScroll: true });
+        }
+        return;
+      case "next":
+        if (s.done && !busy) start(lastRound() ? deal(freshSeed()) : nextRound(s));
+        return;
+      case "new":
+      case "retry":
+        if (!busy)
+          dialog(
+            key === "new" ? "Start fresh?" : "Replay this deal?",
+            `<p>${key === "new" ? "Shuffle all four rounds for a new voyage." : "Start round one with the same cards."} Your current voyage will be replaced.</p>${btn(key === "new" ? "shuffle" : "again", "Start voyage")}${btn("close", "Keep playing", "soft")}`,
+            true
+          );
+        return;
+      case "shuffle":
+      case "again":
+        if (!busy) {
+          modal.close();
+          start(deal(key === "again" ? s.seed : freshSeed()));
+        }
+    }
+  }
+  function setBid(n) {
+    amount = n;
+    sound.play("peg");
+    updateBid();
+    $('.notch[aria-pressed="true"]').focus({ preventScroll: true });
+  }
+  function resetDrag() {
+    if (!drag) return;
+    drag.button.style.removeProperty("transform");
+    drag.button.style.removeProperty("z-index");
+    drag = null;
+  }
+  var skip = null;
+  document.addEventListener("pointerdown", (e) => {
+    sound.unlock();
+    skip = null;
+    if (!e.isPrimary || e.button !== 0) return;
+    const button = e.target.closest(".hold.legal");
+    if (!button || busy || settings.confirm) return;
+    drag = { button, x: e.clientX, y: e.clientY, pointer: e.pointerId };
+    button.setPointerCapture(e.pointerId);
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!drag || drag.pointer !== e.pointerId) return;
+    const x = e.clientX - drag.x, y = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(x, y) < 9) return;
+    drag.moved = true;
+    blurCard();
+    drag.button.style.transform = `translate(${x}px,${y}px) scale(1.06)`;
+    drag.button.style.zIndex = 12;
+  });
+  document.addEventListener("pointerup", (e) => {
+    if (!drag || drag.pointer !== e.pointerId) return;
+    const { button, moved, y } = drag;
+    const drop = moved && e.clientY < y - Math.min(54, innerHeight * 0.068);
+    const from = center(button);
+    resetDrag();
+    if (moved) skip = button;
+    if (drop) commit(cardByID(button.dataset.id), from);
+  });
+  document.addEventListener("pointercancel", resetDrag);
+  window.addEventListener("blur", () => {
+    resetDrag();
+    blurCard();
+  });
+  document.addEventListener("pointerover", (e) => {
+    const btn2 = e.target.closest(".hold,.slot.full");
+    if (e.pointerType === "mouse" && btn2 && hover !== btn2) focusCard(btn2);
+  });
+  document.addEventListener("pointerout", (e) => {
+    if (hover && hover.contains(e.target) && !hover.contains(e.relatedTarget)) blurCard();
+  });
+  document.addEventListener("focusin", (e) => {
+    if (e.target.matches(".hold:focus-visible,.slot.full:focus-visible")) focusCard(e.target);
+  });
+  document.addEventListener("focusout", (e) => {
+    if (e.target === hover) blurCard();
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b || b.disabled || b === skip) return;
+    if (b.dataset.act) return action(b.dataset.act);
+    if (b.dataset.option) return change(b.dataset.option);
+    if (b.dataset.bid != null) return setBid(+b.dataset.bid);
+    if (b.dataset.suit) {
+      if (mine()) {
+        modal.close();
+        advance({ id: chosen, pick: b.dataset.suit });
+      }
+      return;
+    }
+    if (!b.dataset.id || busy) return;
+    const card = findCard(b.dataset.id);
+    if (!card) return;
+    if (!can(card) || settings.confirm || e.detail === 0) return inspect(card);
+    commit(card);
+  });
+  document.addEventListener("keydown", (e) => {
+    sound.unlock();
+    if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || modal.open) return;
+    if (e.key === "?") return guide();
+    if (busy) return;
+    if (!s.bids) {
+      if (/^[0-7]$/.test(e.key) && +e.key <= s.size) {
+        e.preventDefault();
+        setBid(+e.key);
+      }
+      if (e.key === "Enter" && (e.target === document.body || e.target.matches(".notch"))) {
+        e.preventDefault();
+        lock();
+      }
+    } else if (mine() && /^[1-8]$/.test(e.key)) {
+      const card = s.hands[0][+e.key - 1];
+      if (card) inspect(card);
+    }
+  });
+  setOptions();
+  render(!saved);
+  save();
+  if (s.bids && !s.done && turn(s) !== 0) advance();
+})();
+</script>
+  </body>
+<!-- Font licenses
+alegreya-LICENSE.txt
+Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya) Alegreya-Italic[wght].ttf: Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+eb-garamond-LICENSE.txt
+Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12) EBGaramond-Italic[wght].ttf: Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+im-fell-english-sc-LICENSE.txt
+Google Inc.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+label-LICENSE.txt
+Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-ThinItalic.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-Light.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-LightItalic.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-Regular.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-Italic.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-Medium.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-MediumItalic.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-Bold.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-BoldItalic.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-ExtraBold.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-ExtraBoldItalic.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-Black.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans) AlegreyaSans-BlackItalic.ttf: Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+pirata-one-LICENSE.txt
+Copyright (c) 2012, Rodrigo Fuenzalida (hello@rfuenzalida.com), Nicolas Massi (www.taip.com.ar / abc.taip.com.ar / nmassi@gmail.com), with Reserved Font Name 'Pirata'
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+</html>

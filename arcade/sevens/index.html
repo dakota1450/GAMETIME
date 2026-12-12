@@ -96,6 +96,18 @@
   #title .arcade-return {height:80px;min-width:80px;font-size:27px}
   #title .arcade-return svg {width:27px;height:27px}
 }
+
+/* Blacktide opens directly to the bid, so the exit sits beside the log. */
+#board header .arcade-return {
+  pointer-events:auto; width:48rem;height:48rem;margin-right:8rem;
+  border-radius:50%;color:var(--gold);box-shadow:inset 0 0 0 3px #0d1719
+}
+#board header .arcade-return svg {width:48%;height:48%}
+#board header .arcade-return span {display:none}
+#board header #brand {margin-right:auto}
+@media(max-aspect-ratio:11/10) {
+  #board header .arcade-return {width:36rem;height:36rem;margin-top:4rem;margin-right:5rem}
+}
 </style></head>
 <body>
 <!-- suit shapes, drawn once -->
