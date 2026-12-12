@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>House of Sevens</title>
+<script>
+  // Select the smaller surfaces before WebKit paints the initial stage.
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+    document.documentElement.classList.add('mobile-apple');
+</script>
 <link rel="icon" href="art/house-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="sevens-235f4de3a6aa.css">
+<link rel="stylesheet" href="sevens-3d05603fe755.css">
 
 
 
@@ -381,7 +387,7 @@
 <div id="vignette"></div>
 <div id="grain"></div>
 
-<script src="sevens-53d3be41a6ec.js"></script>
+<script src="sevens-4edc6334a7b2.js"></script>
 
 
 
