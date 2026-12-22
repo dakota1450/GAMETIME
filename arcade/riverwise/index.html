@@ -4720,13 +4720,11 @@ body:has(#modal[open]) :is(#front,#world,main) *::after{animation-play-state:pau
 }
 .arcade-return:hover,.arcade-return:focus-visible {background:#7e291c;color:white;outline:2px solid #ffde8b}
 .arcade-return svg {fill:currentColor;flex:none}
-#title .arcade-return {height:49px;font:23px var(--engr);padding:0 16px}
+#title .arcade-return {order:-1;height:var(--bar);padding:0 18px;font:23px var(--engr)}
 #title .arcade-return svg {width:20px;height:20px;stroke:none}
-.portrait #root #title .title-audio {gap:10px;left:38px}
-.portrait #root #titlePress {left:424px}
-.portrait #title .arcade-return {height:92px;width:92px;padding:0}
-.portrait #title .arcade-return span {display:none}
-.portrait #title .arcade-return svg {width:32px;height:32px}
+.wide-phone #title .arcade-return,.portrait #title .arcade-return {width:var(--bar);padding:0}
+.wide-phone #title .arcade-return span,.portrait #title .arcade-return span {display:none}
+.wide-phone #title .arcade-return svg,.portrait #title .arcade-return svg {width:38%;height:38%}
 .harbour .coverTools .arcade-return {
   font:650 clamp(14px,1.5vw,22px)/1 var(--label);text-transform:uppercase;
   min-height:39px;padding:0 .72em;background:#12252b
@@ -4741,10 +4739,6 @@ body:has(#modal[open]) :is(#front,#world,main) *::after{animation-play-state:pau
   .harbour .coverTools .academyDoor {font-size:14px}
 }
 
-@media(orientation:landscape) and (max-height:620px) {
-  #title .arcade-return {height:80px;min-width:80px;font-size:27px}
-  #title .arcade-return svg {width:27px;height:27px}
-}
 
 /* Blacktide opens directly to the bid, so the exit sits beside the log. */
 #board header .arcade-return {

@@ -11,7 +11,7 @@
     document.documentElement.classList.add('mobile-apple');
 </script>
 <link rel="icon" href="art/house-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="sevens-3d05603fe755.css">
+<link rel="stylesheet" href="sevens-2f6e3270e208.css">
 
 
 
@@ -22,7 +22,7 @@
 
 
 
-<link rel="preload" href="art/riverboat.webp" as="image">
+<link rel="preload" href="art/riverboat.webp" as="image" fetchpriority="high">
 <meta name="theme-color" content="#081919">
 <meta name="description" content="Push your luck across six gambling halls. Earn six signatures and face the dealer in the Last Wager.">
 
@@ -77,13 +77,11 @@
 }
 .arcade-return:hover,.arcade-return:focus-visible {background:#7e291c;color:white;outline:2px solid #ffde8b}
 .arcade-return svg {fill:currentColor;flex:none}
-#title .arcade-return {height:49px;font:23px var(--engr);padding:0 16px}
+#title .arcade-return {order:-1;height:var(--bar);padding:0 18px;font:23px var(--engr)}
 #title .arcade-return svg {width:20px;height:20px;stroke:none}
-.portrait #root #title .title-audio {gap:10px;left:38px}
-.portrait #root #titlePress {left:424px}
-.portrait #title .arcade-return {height:92px;width:92px;padding:0}
-.portrait #title .arcade-return span {display:none}
-.portrait #title .arcade-return svg {width:32px;height:32px}
+.wide-phone #title .arcade-return,.portrait #title .arcade-return {width:var(--bar);padding:0}
+.wide-phone #title .arcade-return span,.portrait #title .arcade-return span {display:none}
+.wide-phone #title .arcade-return svg,.portrait #title .arcade-return svg {width:38%;height:38%}
 .harbour .coverTools .arcade-return {
   font:650 clamp(14px,1.5vw,22px)/1 var(--label);text-transform:uppercase;
   min-height:39px;padding:0 .72em;background:#12252b
@@ -98,10 +96,6 @@
   .harbour .coverTools .academyDoor {font-size:14px}
 }
 
-@media(orientation:landscape) and (max-height:620px) {
-  #title .arcade-return {height:80px;min-width:80px;font-size:27px}
-  #title .arcade-return svg {width:27px;height:27px}
-}
 
 /* Blacktide opens directly to the bid, so the exit sits beside the log. */
 #board header .arcade-return {
@@ -155,9 +149,6 @@
 
 <div id="root" data-screen="title">
   <div id="cam">
-    <!-- the desk and the House's note, drawn live (board.js) -->
-    <canvas id="board"></canvas>
-
     <!-- ============ the desk shelf: what you carry from table to table ============ -->
     <div id="shelf">
       <div id="rack"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
@@ -220,6 +211,9 @@
 
       <!-- centre: the field -->
       <div id="field"><i class="rose"></i><i class="rose other"></i></div>
+      <!-- the light on the felt (board.js) -->
+      <canvas id="board"></canvas>
+      <i class="win-glow"></i>
       <div id="shopField"></div>
       <div id="playArea">
         <div id="rowAnchor"></div>
@@ -316,8 +310,8 @@
 
     <!-- ============ title ============ -->
     <section id="title" aria-label="House of Sevens">
-      <div class="river-scene" aria-hidden="true"><div class="waterlight"></div><div class="motes"></div></div>
-      <div class="river-frame" aria-hidden="true"></div>
+      <div class="river-scene" aria-hidden="true"></div>
+      <div class="river-shade" aria-hidden="true"></div>
       <div class="playbill">
         <h1 aria-label="House of Sevens">
           <svg viewBox="0 0 680 240" role="img" aria-label="House of Sevens">
@@ -340,22 +334,26 @@
         </h1>
         <div id="fanAnchor"></div>
         <p id="riverHook">Six signatures to clear your name.</p>
-        <button id="btnBegin"><i></i>Deal me in<i></i></button>
+        <div class="boarding"><button id="btnBegin"><i></i>Deal me in<i></i></button></div>
+        <div class="modes"></div>
+        <button id="journey" aria-label="Read the Black Ledger">
+          <span class="chapter"><small id="chapterNo"></small><b id="chapterName"></b><span id="chapterGoal"></span></span>
+          <span id="signatures" aria-hidden="true"></span>
+        </button>
+        <div class="best" id="best"></div>
+      </div>
+      <nav class="title-bar" aria-label="House of Sevens">
         <div class="river-links">
           <button id="titleCase"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h26v18H3zM11 9V5h10v4M3 16h26M8 9v18M24 9v18M15 15h2v4h-2z"/></svg>Gambler’s case<span id="titleScrip"></span></button>
           <button id="btnTitleRules"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8Q8 3 2 6v20q6-3 14 2 8-5 14-2V6q-6-3-14 2v20M6 12l6 1m-6 4 6 1m8-5 6-1m-6 6 6-1"/></svg>House rules</button>
         </div>
-        <div class="best" id="best"></div>
-      </div>
-      <div class="title-audio"><a class="arcade-return" aria-label="Back to Midnight Arcade" href="../">
+        <div class="title-audio"><a class="arcade-return" aria-label="Back to Midnight Arcade" href="../">
 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>
 <span>Arcade</span></a>
-        <button id="titleSound" aria-label="All sound"></button>
-        <button id="titleMusic" aria-label="Music"></button>
-      </div>
-      <button id="journey" aria-label="Read the Black Ledger">
-        <small id="chapterNo"></small><b id="chapterName"></b><span id="chapterGoal"></span>
-      </button>
+          <button id="titleSound" aria-label="All sound"></button>
+          <button id="titleMusic" aria-label="Music"></button>
+        </div>
+      </nav>
     </section>
 
     <div id="stage"><div id="spot"></div></div>
@@ -387,7 +385,7 @@
 <div id="vignette"></div>
 <div id="grain"></div>
 
-<script src="sevens-4edc6334a7b2.js"></script>
+<script src="sevens-9e6c4b068d39.js"></script>
 
 
 

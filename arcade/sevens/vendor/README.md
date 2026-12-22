@@ -6,7 +6,7 @@ Everything here is free to use in this game. Only the files the game loads were 
 | Folder | What | Licence | Used for |
 |---|---|---|---|
 | `kenney-casino-audio/` | Kenney "Casino Audio" 1.1: 54 card, chip and dice sounds (OGG) | CC0 (credit optional: Kenney.nl) | card slides, places, chip stacks layered under the synth hits |
-| `ambientcg/Paper001`, `Paper003` | ambientCG paper materials (colour, normal, roughness) | CC0 | paper grain and crease normals for the lit banknote board (`art/board/grain-n.jpg`, `crease-n.jpg`) |
+| `ambientcg/Paper001`, `Paper003` | ambientCG paper materials (colour, normal, roughness) | CC0 | retired: once lit the banknote board, no longer shipped |
 | `webgl-noise/` | Ashima Arts / Stefan Gustavson GLSL noise | MIT | reference for the board shader's noise |
 | `shockwave/` | GameMaker Discord "Shockwave" shader | MIT | technique reference for the ripple when a card slams |
 
