@@ -354,7 +354,10 @@ nav .selected:after{content:'';position:absolute;height:2px;bottom:0;left:0;righ
 .new:hover,.icon:hover{background:#fdb95019}
 main{height:calc(100dvh - var(--head));min-height:620px;display:grid;grid-template-columns:minmax(0,1fr) clamp(318px,25.9vw,440px);padding-bottom:clamp(16px,2.6vh,30px);gap:clamp(19px,1.7vw,40px)}
 .game{display:flex;flex-direction:column;min-width:0;gap:clamp(12px,1.9vh,24px)}
-.arena{flex:auto;position:relative;container-type:size;display:grid;place-items:center;isolation:isolate}
+.arena{flex:auto;position:relative;isolation:isolate}
+/* The table's units come from this box. Keep it out of flow: a size container
+   inside the flex column was measured twice, restyling every seat both times. */
+.berth{position:absolute;inset:0;container-type:size;display:grid;place-items:center}
 .felt{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#21735b,#105241 46%,#08382f 82%,#05231e);box-shadow:0 7px 12px #0006,inset 0 0 0 3px #0a2923,inset 0 0 0 4.5px #dab26a,inset 0 0 0 8px #07291f,inset 0 0 0 10px #cdb16c91,inset 0 0 50px 16px #020c0e80;border:1px solid #c5a665}
 .felt:before,.felt:after,.print{position:absolute;pointer-events:none}
 .felt:before{content:'';inset:0;background:var(--grain);opacity:.55;mix-blend-mode:soft-light}
@@ -849,7 +852,7 @@ article{margin:13px 0;padding:16px}
 .bank0,.boat,.wdMast,.acMarquee,.thTitle,.thFelt,.cr-cover{--landing:url(assets/stop1.webp)}
 body {background:var(--paper); color:var(--ink)}
 body:after {opacity:.18;mix-blend-mode:multiply}
-body:has(#front:not([hidden])) :is(header,main) {display:none}
+#front:not([hidden]) ~ :is(header,main) {display:none}
 #front {min-height:100svh;background:#181615;display:grid;place-items:center;overflow:hidden}
 #front[hidden] {display:none}
 .jacket {
@@ -1412,7 +1415,7 @@ dialog:has(.postcard) {width:min(94vw,880px)}
    brass at the table. The game uses a single viewport in seated play. */
 body {--head:clamp(64px,8.75vh,96px);background:#101c20;color:var(--ivory)}
 body:after{opacity:.11}
-body:has(#front:not([hidden])) #world,[hidden]{display:none!important}
+#front:not([hidden]) ~ #world,[hidden]{display:none!important}
 .jacket{height:100dvh;min-height:320px}
 .coverInk{top:7%;left:5%;width:43%}
 .coverInk h1{margin:1.1cqw 0 min(3.2cqw,4.35dvh)}
@@ -1534,9 +1537,11 @@ header .brand .ico{fill:currentColor;stroke-width:1.6}
 .stopMenu span{text-align:left}
 .stopMenu small{font:600 14px/1 var(--label);margin-bottom:2px;color:var(--gold);display:block}
 .workout header .tools [data-do=settings]{display:none}
-.freeTable main{display:flex;flex-direction:column;max-width:none;min-height:535px;height:calc(100dvh - var(--head));padding:0 0 max(14px,2.2dvh)}
-.freeTable .game{position:relative;flex:auto;margin:auto;width:min(100%,178dvh,1850px);gap:clamp(6px,1.15dvh,14px)}
-.freeTable .arena{height:auto;flex:1 1 auto}
+/* Fixed tracks give the table its height in one pass. In a flex column it was
+   laid out at two sizes whenever the controls changed. */
+.freeTable main{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);gap:0;max-width:none;min-height:535px;height:calc(100dvh - var(--head));padding:0 0 max(14px,2.2dvh)}
+.freeTable .game{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);position:relative;margin:0 auto;width:min(100%,178dvh,1850px);gap:clamp(6px,1.15dvh,14px)}
+.freeTable .arena{height:auto}
 .freeTable .scene{width:min(100cqw,188cqh);height:min(100cqh,72cqw)}
 .meta{inset:4% 2.8% auto;pointer-events:none;font-size:clamp(14px,1.43cqw,20px);text-shadow:0 1px 3px #000}
 .meta>*,.meta button{padding:.46em .82em;min-width:0;background:#13191cee;box-shadow:0 3px #080e10;border-radius:6px;color:#c9d9cd;line-height:1}
@@ -3117,8 +3122,9 @@ dialog:has(.frPause) .dialogbody{padding:0}
 
 /* Clay chips. Each rack has its own origin on the felt, away from the
    pocket cards, dealer button and moving wager. */
-.rack{position:absolute;width:8cqw;height:auto;pointer-events:none;overflow:visible;
-  filter:drop-shadow(0 .19cqw .13cqw #031618a1)}
+.rack{position:absolute;width:8cqw;aspect-ratio:122/84;pointer-events:none}
+.rack svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rack svg:first-child{filter:drop-shadow(0 .19cqw .13cqw #031618a1)}
 .seat1 .rack,.seat2 .rack{left:calc(50% + 5.86cqw)}
 .seat4 .rack,.seat5 .rack{right:calc(50% + 5.86cqw)}
 .seat1 .rack,.seat5 .rack{bottom:-1.8cqw;width:7.4cqw}
@@ -3214,8 +3220,8 @@ dialog:has(.frPause) .dialogbody{padding:0}
   .seat[data-pose="Fold"] .cutout{animation:chinDown .5s ease-out forwards}
   .seat[data-pose="Raise"] .cutout,.seat[data-pose="Bet"] .cutout,.seat.win .cutout{animation:chinUp .55s ease-out}
   .seat[data-pose="Check"] .cutout,.seat[data-pose="Call"] .cutout{animation:nodHead .49s ease-out}
-  .seat:not(.folded) .rack>g:last-child .topChip{animation:shuffleChip var(--pace) calc(var(--pause) - var(--clock)) infinite}
-  .seat.active .rack>g:last-child .topChip{animation-duration:1.13s;animation-delay:0s}
+  .seat:not(.folded) .topChip{animation:shuffleChip var(--pace) calc(var(--pause) - var(--clock)) infinite}
+  .seat.active .topChip{animation-duration:1.13s;animation-delay:0s}
   .shoved:before{animation:shineIn .55s ease-out}
   .showdownLight .slot:last-child{animation:spot 1.4s ease-in-out infinite alternate}
   .riverShot .board{animation:closeUp .82s ease-in-out}
@@ -3236,7 +3242,7 @@ dialog:has(.frPause) .dialogbody{padding:0}
 @keyframes chinUp{35%{scale:1.18;rotate:var(--pose);translate:0 -4%}}
 @keyframes chinDown{to{scale:1.12;translate:0 5%;rotate:var(--pose)}}
 @keyframes nodHead{35%{scale:1.1;translate:0 4%;rotate:var(--pose)}}
-@keyframes shuffleChip{0%,35%,49%,100%{translate:0 0}41%{translate:-3px -9px}46%{translate:2px -3px}}
+@keyframes shuffleChip{0%,35%,49%,100%{translate:0 0}41%{translate:-2.46% -10.7%}46%{translate:1.64% -3.6%}}
 @keyframes shineIn{from{opacity:0;scale:.68 1}}
 @keyframes spot{to{box-shadow:inset 0 0 .15em #ffcf6659;background-color:#ffb22f1c}}
 @keyframes closeUp{38%,57%{scale:var(--punch,1.055)}}
@@ -4674,9 +4680,9 @@ dialog:has(.rlSheet){width:min(95vw,1180px);max-height:94dvh}
  .dialogbody .tabs:has([data-do=speed]) button{padding:0 2px;font-size:13px}
 }
 /* A modal should never keep animating a second scene behind the backdrop. */
-body:has(#modal[open]) :is(#front,#world,main) *,
-body:has(#modal[open]) :is(#front,#world,main) *::before,
-body:has(#modal[open]) :is(#front,#world,main) *::after{animation-play-state:paused!important}
+.modalOpen :is(#front,#world,main) *,
+.modalOpen :is(#front,#world,main) *::before,
+.modalOpen :is(#front,#world,main) *::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:no-preference){
  body[data-speed="820"] .card.deal{animation-duration:.265s}
  body:is([data-speed="350"],[data-speed="100"]) .card.deal{animation-duration:.165s;animation-delay:0s}
@@ -4825,12 +4831,12 @@ body:has(#modal[open]) :is(#front,#world,main) *::after{animation-play-state:pau
 </header>
 <main>
   <section class="game" aria-label="Poker table">
-    <div class="arena">
+    <div class="arena"><div class="berth">
       <div class="felt"><div class="print"></div></div>
       <div class="meta"><button type="button" id="pace" data-do="cyclePace"><b>$1 / $2 NL</b><span></span></button><button data-do="log" id="handInfo" title="Hand actions"></button></div>
       <div id="quip" hidden></div>
       <div class="scene"><div id="table"></div></div>
-    </div>
+    </div></div>
     <div id="controls"></div>
     <div class="pocketTools">
       <button class="stackBook" data-do="notebook" aria-label="Hand history and stats"><i data-i="history"></i><span>Logbook</span></button>
@@ -10772,11 +10778,15 @@ const Cinema=(()=>{
       if(!n)return '';
       let h='<g transform="translate('+x+' '+y+')" style="color:var(--rack-'+color+','+colors[color]+')">';
       for(let i=0;i<n-1;i++)h+='<use href="#clayRim" y="'+(-4*i)+'"/>';
-      return h+'<g transform="translate(0 '+(4-4*n)+')"><use href="#clayFace" class="topChip"/></g></g>';
+      return h+(color==='gold'?'':'<use href="#clayFace" y="'+(4-4*n)+'"/>')+'</g>';
     }
-    return '<svg class="rack" data-count="'+count+'" viewBox="0 0 122 84" aria-hidden="true" focusable="false">'+
-      '<ellipse cx="60" cy="68" rx="'+(count<=2?24:59)+'" ry="13" fill="#030e14" opacity=".54"/>'+
-      tower(count-center-right,24,60,'blue')+tower(right,98,60,'red')+tower(center,61,69,'gold')+'</svg>';
+    // The chip the player toys with has a layer of its own. Moving it inside
+    // the stack's drawing repainted all six racks on every frame.
+    const layer=(body,extra='')=>'<svg viewBox="0 0 122 84" focusable="false"'+extra+'>'+body+'</svg>';
+    return '<div class="rack" data-count="'+count+'" aria-hidden="true">'+
+      layer('<ellipse cx="60" cy="68" rx="'+(count<=2?24:59)+'" ry="13" fill="#030e14" opacity=".54"/>'+
+        tower(count-center-right,24,60,'blue')+tower(right,98,60,'red')+tower(center,61,69,'gold'))+
+      layer('<use href="#clayFace" x="61" y="'+(73-4*center)+'" style="color:var(--rack-gold,'+colors.gold+')"/>',' class="topChip"')+'</div>';
   }
 
   // Hand-traced closing eyelids in each original portrait's local coordinates.
@@ -15193,19 +15203,21 @@ function animateTable(){
   previousTable=g;previousEvent=event;
   if(!front.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const rate=prefs.speed===100?.35:prefs.speed===350?.5:prefs.speed===820?.72:1;
-  const travel=(el,origin,duration,delay=0)=>{
-    if(!el||!origin)return;
-    const a=origin.getBoundingClientRect(),b=el.getBoundingClientRect();
+  const travel=(el,a,duration,delay=0,b=el.getBoundingClientRect())=>{
     const dx=(a.left+a.right-b.left-b.right)/2,dy=(a.top+a.bottom-b.top-b.bottom)/2;
     el.animate([{translate:dx+'px '+dy+'px',scale:.44,rotate:'-28deg',opacity:0},
       {opacity:1,offset:.26},{translate:'0px 0px',scale:1,rotate:'0deg'}],
       {duration:duration*rate,delay:delay*rate,fill:'backwards',easing:'cubic-bezier(.18,.87,.24,1.1)'});
   };
   if(initial){
-    document.querySelectorAll('.hole .card,.pocket').forEach((el,i)=>travel(el,$('.pot'),330,i*26));
+    // Measure every card before moving any, or each one lays the table out again.
+    const from=$('.pot').getBoundingClientRect();
+    [...document.querySelectorAll('.hole .card,.pocket')].map(el=>[el,el.getBoundingClientRect()])
+      .forEach(([el,box],i)=>travel(el,from,330,i*26,box));
   }else if(moved&&prefs.speed!==100){
     const origin=$(event.i?'.seat'+event.i:'.hero');
-    if(event.amount)travel($('.w'+event.i),origin,285);
+    const stake=event.amount&&$('.w'+event.i);
+    if(stake&&origin)travel(stake,origin.getBoundingClientRect(),285);
     if(origin)origin.querySelector('.avatar').animate([{scale:1.09},{scale:1}],{duration:290*rate});
   }
   if(g.done&&(initial||moved||!painted.settled)){
@@ -15728,6 +15740,10 @@ document.addEventListener('click',e=>{
   if(['careerStart','embark'].includes(b.dataset.do))tone('enter');
   route(b.dataset.do,b.dataset.n??'0');
 });
+// A class instead of body:has(#modal[open]). That selector made the browser
+// restyle the whole page each time a chip or a card was added to the table.
+new MutationObserver(()=>document.body.classList.toggle('modalOpen',modal.open))
+  .observe(modal,{attributes:true,attributeFilter:['open']});
 modal.addEventListener('close',()=>{if(!modal.open)TableTasks.stop();if(!front.hidden)DeckUI.label();schedule();});
 modal.addEventListener('click',e=>{
   if(e.target===modal && (e.clientX<modal.offsetLeft||e.clientX>modal.offsetLeft+modal.offsetWidth||e.clientY<modal.offsetTop||e.clientY>modal.offsetTop+modal.offsetHeight))modal.close();
