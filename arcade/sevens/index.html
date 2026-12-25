@@ -11,7 +11,7 @@
     document.documentElement.classList.add('mobile-apple');
 </script>
 <link rel="icon" href="art/house-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="sevens-2f6e3270e208.css">
+<link rel="stylesheet" href="sevens-9b899db1cc56.css">
 
 
 
@@ -25,7 +25,6 @@
 <link rel="preload" href="art/riverboat.webp" as="image" fetchpriority="high">
 <meta name="theme-color" content="#081919">
 <meta name="description" content="Push your luck across six gambling halls. Earn six signatures and face the dealer in the Last Wager.">
-
 
 
 
@@ -175,20 +174,7 @@
 
       <!-- top centre: the House is watching -->
       <section id="gauge" class="eye">
-        <div class="eyeball">
-          <svg viewBox="0 0 632 640" aria-hidden="true">
-            <defs><clipPath id="almond"><path d="M136 303Q315 158 494 303Q315 448 136 303Z"/></clipPath></defs>
-            <g clip-path="url(#almond)">
-              <rect x="120" y="200" width="390" height="200" fill="#fbf4e2"/>
-              <g id="iris"><circle class="ir" cx="315" cy="303" r="66" fill="#2f6fa8" stroke="#141210" stroke-width="8"/><circle class="ir2" cx="315" cy="303" r="44" fill="none" stroke="#24578a" stroke-width="6"/>
-                <circle id="pupil" cx="315" cy="303" r="27" fill="#141210"/><circle cx="296" cy="282" r="11" fill="#fff"/></g>
-              <g id="lidT"><path d="M120 120H510V262Q315 168 120 262Z" fill="#f2c25a" stroke="#141210" stroke-width="10"/></g>
-              <g id="lidB"><path d="M120 486H510V344Q315 438 120 344Z" fill="#f2c25a" stroke="#141210" stroke-width="10"/></g>
-            </g>
-          </svg>
-          <img data-art="board/eye-base.webp" decoding="async" alt="">
-          <i class="rays"></i>
-        </div>
+        <div class="eyeball"></div>
         <div id="heat" class="cold"><span class="cap">Heat</span><div id="heatPips"></div></div>
         <div class="g-read"><div id="diamonds" aria-hidden="true"></div><span class="cap">Toward a Charlie</span><b id="charlieN">0<small> of 7</small></b><span id="gSub"></span></div>
       </section>
@@ -210,11 +196,10 @@
       </section>
 
       <!-- centre: the field -->
-      <div id="field"><i class="rose"></i><i class="rose other"></i></div>
+      <div id="field"><i class="house-print"></i></div>
       <!-- the light on the felt (board.js) -->
       <canvas id="board"></canvas>
       <i class="win-glow"></i>
-      <div id="shopField"></div>
       <div id="playArea">
         <div id="rowAnchor"></div>
         <button id="btnPocket" aria-keyshortcuts="B" hidden><b></b><small></small></button>
@@ -257,54 +242,38 @@
 
       <div id="tableReader" role="status" aria-live="polite" aria-atomic="true"></div>
 
-      <!-- the lounge: the note turned over, between tables -->
-      <section id="shop">
-        <button id="shopCase">Gambler’s case</button>
-        <header class="shop-head">
-          <div class="medal left"><i class="engr corner"></i><b>$</b></div>
-          <div class="ribbon"><img data-art="board/banner.webp" decoding="async" alt=""><h2>The Lounge</h2></div>
-          <div class="sh-line">Between tables</div>
-          <p class="sh-flav">Charms last the whole run. Services change your deck for good. Click one of your own charms to sell it.</p>
-        </header>
-        <section class="shop-next" id="shopNext">
-          <div class="medal right"><i class="engr corner"></i><b id="nextTarget">0</b></div>
-          <div class="sn-cap">Next table</div>
-          <div class="sn-name" id="nextName"></div>
-          <div class="sn-line" id="nextLine"></div>
-          <div class="sn-boss" id="nextBoss"></div>
-        </section>
-        <div class="shelves">
-          <div class="shelf"><h3 id="charmsCap">Charms</h3><div class="items" id="shelfCharms"></div></div>
-          <div class="shelf"><h3>Services</h3><div class="items" id="shelfSvc"></div></div>
-        </div>
-        <div class="backroom">
-          <div class="mech">
-            <div class="mech-k">Behind the curtain</div>
-            <h3>The Mechanic</h3>
-            <p>Tricks ride up your sleeve, two at a time, and come out at the table when you click them.</p>
-            <p>Each one you pull adds heat. With any heat on, the House may catch the next, and the hotter it is the likelier. Caught, and your hand is void.</p>
-            <p class="mech-heat" id="mechHeat"></p>
+      <!-- the lounge: the same table, between games -->
+      <section id="shop" aria-label="The lounge">
+        <button id="register" aria-haspopup="dialog"><b id="interest">+$0</b> interest</button>
+        <section id="offer" data-face="next">
+          <div class="of-face of-next">
+            <i class="of-eye" aria-hidden="true"></i>
+            <div class="of-copy"><span class="cap" id="nextCap">Next table</span><b id="nextName"></b><p id="nextBoss"></p></div>
+            <div class="of-sum"><span class="cap" id="nextLine"></span><b id="nextTarget">0</b></div>
           </div>
-          <div class="shelf"><h3>Tonight's tricks</h3><div class="items" id="shelfTricks"></div></div>
+          <div class="of-face of-quote" role="status">
+            <div class="of-copy"><span class="cap" id="offerCap"></span><b id="offerName"></b><p id="offerLine"></p></div>
+            <div class="of-sum"><span class="cap" id="offerSumCap"></span><b id="offerSum"></b><small id="offerSumLine"></small></div>
+          </div>
+        </section>
+        <div class="goods front">
+          <div class="items" id="shelfCharms" role="group" aria-label="Charms"></div>
+          <div class="items" id="shelfSvc" role="group" aria-label="Services"></div>
         </div>
-        <section id="bandit" aria-label="The one-armed bandit">
-          <div class="bd-crown"><i class="bd-bulbs" aria-hidden="true"></i><b>Bandit</b></div>
-          <div class="bd-body">
-            <div class="bd-window"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><i class="bd-line" aria-hidden="true"></i></div>
+        <div class="goods back">
+          <div class="items" id="shelfTricks" role="group" aria-label="Sleeve tricks"></div>
+          <section id="bandit" aria-label="The one-armed bandit">
+            <div class="bd-window"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div></div>
+            <div class="bd-lever" id="bdLever" aria-hidden="true"><i class="rod"></i><b class="knob"></b><i class="hub"></i></div>
             <ul class="bd-pay" id="bdPay"></ul>
-            <button class="bd-pull" id="btnPull"><span>Pull</span><small id="bdCost">$2 a pull</small></button>
-          </div>
-          <div class="bd-lever" id="bdLever" aria-hidden="true"><i class="rod"></i><b class="knob"></b><i class="hub"></i></div>
-        </section>
-        <button class="backdoor" id="btnBackRoom">The back room <span>›</span></button>
-        <footer class="shop-foot">
-          <div class="interest"><span class="cap">Interest after the next table</span><b id="interest">+$0</b><small id="interestSub"></small></div>
-          <div class="shop-acts">
-            <button class="act restock" id="btnReroll"><span>Restock</span><small id="rerollCost">$2</small></button>
-            <button class="act next" id="btnNext"><span>Next table</span><small>Take a seat</small></button>
-          </div>
-          <button class="chipbtn deckchip" id="btnShopDeck">See your deck</button>
-        </footer>
+            <button class="bd-pull" id="btnPull"><span>Pull</span><b id="bdCost">$2</b></button>
+          </section>
+        </div>
+        <div class="shop-acts">
+          <button class="act side" id="btnReroll"><span>Restock</span><small id="rerollCost">$2</small></button>
+          <button class="act next" id="btnNext"><span>Next table</span></button>
+          <button class="act side" id="btnBackRoom"><span></span><small></small></button>
+        </div>
       </section>
     </div>
 
@@ -361,7 +330,7 @@
     <div id="pops"></div>
     <div id="toast" role="status"></div>
     <div id="palmAsk" inert class="palm-ask"><b>A pair!</b><span id="palmRisk"></span><div><button id="palmYes" class="chipbtn">Palm it <small>heat +2</small></button><button id="palmNo" class="chipbtn ghost">Take the bust</button></div></div>
-    <button id="sellBtn" class="chipbtn sell" hidden></button>
+    <div id="charmAct" hidden><button id="sellBtn" class="chipbtn"></button></div>
   </div>
   <div id="flash"></div>
   <div id="punchDial" class="punch-dial" hidden>
@@ -385,8 +354,7 @@
 <div id="vignette"></div>
 <div id="grain"></div>
 
-<script src="sevens-9e6c4b068d39.js"></script>
-
+<script src="sevens-600d91587abd.js"></script>
 
 
 
