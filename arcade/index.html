@@ -22,7 +22,7 @@ body{
   padding:max(22px,env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left))
 }
 body::before{content:'';position:fixed;inset:10px;border:1px solid #ae8c5363;outline:1px solid #ae8c533b;outline-offset:-5px;pointer-events:none;z-index:2}
-main{width:min(100%,1380px);min-width:0;text-align:center}
+main{width:min(100%,1560px);min-width:0;text-align:center}
 .crest,.crest i,header p,footer,nav,.stock,.admit,.genre{display:flex;align-items:center;justify-content:center}
 .crest img{height:clamp(35px,6.2vh,61px);width:auto}
 .crest{gap:12px}
@@ -34,7 +34,7 @@ main{width:min(100%,1380px);min-width:0;text-align:center}
 h1{font:400 clamp(38px,min(6vw,9.5vh),82px)/1.08 Show,Georgia,serif;color:#ffe6af;letter-spacing:-.04em;text-shadow:0 2px #492519,0 5px #ae5136,0 9px 17px #0009}
 header p,.genre,.admit,footer{text-transform:uppercase}
 header p{margin:clamp(11px,2vh,22px) 0 clamp(20px,4vh,40px);color:var(--gold);font-size:17px;font-weight:600;letter-spacing:.26em}
-nav{gap:clamp(16px,1.8vw,28px);align-items:stretch}
+nav{gap:clamp(14px,1.6vw,28px);align-items:stretch}
 .game{
   position:relative;display:flex;max-width:395px;flex:1 1 0;flex-direction:column;min-width:0;padding:6px;
   background:var(--paper);color:var(--ink);text-decoration:none;isolation:isolate;
@@ -56,17 +56,24 @@ nav{gap:clamp(16px,1.8vw,28px);align-items:stretch}
 .tide img{object-position:50% 54%}
 .velvet{--paper:#ffda55;--color:#160f27}
 .velvet img{object-position:50% 38%}
+.lamp{--paper:#d9c6ee;--color:#4a1f63}
+.lamp img{object-position:50% 34%}
 .stock{position:relative;flex:1;flex-direction:column;border-top:2px solid var(--ink);padding:0 5% clamp(13px,2.3vh,24px)}
-.genre{margin-top:-14px;height:26px;color:var(--paper);background:var(--ink);padding:0 19px;gap:.67em;letter-spacing:.13em;font-size:14px;font-weight:650;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%,7px 50%)}
+.genre{margin-top:-14px;height:26px;color:var(--paper);background:var(--ink);padding:0 19px;gap:.67em;letter-spacing:.13em;font-size:14px;font-weight:650;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%,7px 50%)}
 .genre::before,.genre::after{width:4px;height:4px}
 h2{height:clamp(40px,min(4.8vw,7.2vh),62px);display:flex;align-items:center;justify-content:center;margin:6px 0 4px;white-space:nowrap;line-height:1}
-.sevens h2{font:400 clamp(16px,1.65vw,25px)/1 Show,Georgia,serif;letter-spacing:-.05em}
-.riverwise h2{font:400 clamp(33px,3.5vw,52px)/1 Cut,Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase}
-.tide h2{font:400 clamp(38px,3.6vw,54px)/1 Pirata,Georgia,serif;letter-spacing:.015em}
-.velvet h2{font:400 clamp(35px,3.7vw,54px)/1 Bangers,Georgia,serif}
-.stock p{font-size:clamp(16px,1.35vw,19px);max-width:27ch;line-height:1.19;text-wrap:balance;margin:0 auto auto;padding-bottom:clamp(12px,2.3vh,22px)}
+.sevens h2{font:400 clamp(14px,1.36vw,23px)/1 Show,Georgia,serif;letter-spacing:-.05em}
+.riverwise h2{font:400 clamp(30px,2.85vw,48px)/1 Cut,Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase}
+.tide h2{font:400 clamp(32px,3vw,50px)/1 Pirata,Georgia,serif;letter-spacing:.015em}
+.velvet h2{font:400 clamp(31px,3vw,50px)/1 Bangers,Georgia,serif}
+.lamp h2 b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lamp h2 svg{display:block;width:92%;max-width:268px;height:auto}
+.stock p{font-size:clamp(16px,1.25vw,19px);max-width:27ch;line-height:1.19;text-wrap:balance;margin:0 auto auto;padding-bottom:clamp(12px,2.3vh,22px)}
 .admit{width:82%;height:44px;gap:12px;background:var(--color);color:#fff0d1;letter-spacing:.17em;font-weight:700;font-size:20px;outline:1px solid #ffebbb8c;outline-offset:-4px;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
 .admit span{border:6px solid transparent;border-right:0;border-left:9px solid currentColor}
+.admit i{font-style:normal}
+.admit em{display:none;font-style:normal;font-size:14px;letter-spacing:.09em}
+@media(hover:none) and (pointer:coarse){.lamp .admit i,.lamp .admit span{display:none}.lamp .admit em{display:inline}}
 footer{font-size:14px;font-weight:550;letter-spacing:.13em;gap:17px;color:#d7c6a6;margin-top:clamp(25px,4.7vh,46px)}
 footer i{color:var(--gold);width:5px;height:5px}
 @media (hover:hover){
@@ -83,6 +90,11 @@ footer i{color:var(--gold);width:5px;height:5px}
   .crest img{height:28px}h1{font-size:clamp(34px,7vh,48px)}
   .picture{height:clamp(130px,29vh,184px)}header p{margin:10px 0 17px;font-size:14px}
   .stock p{font-size:16px}footer{margin-top:22px}
+}
+@media(min-width:926px) and (max-width:1180px){
+  .genre{padding:0 13px;font-size:13px;letter-spacing:.07em}
+  .stock p{font-size:16px}.admit em{font-size:12px;letter-spacing:.04em}
+  .riverwise h2{font-size:clamp(25px,2.75vw,33px)}
 }
 @media(max-width:925px),(max-aspect-ratio:4/5){
   body{--gutter:clamp(16px,4.8vw,45px)}
@@ -102,8 +114,10 @@ footer i{color:var(--gold);width:5px;height:5px}
   .riverwise h2{font-size:clamp(25px,7.9vw,39px)}
   .tide h2{font-size:clamp(27px,8vw,42px)}
   .velvet h2{font-size:clamp(26px,7.5vw,40px)}
+  .lamp h2{margin:8px 0 7px}.lamp h2 svg{width:82%;max-width:215px}
   .stock p{line-height:1.09;padding-bottom:7px;font-size:clamp(14px,3.75vw,17px)}
   .admit{font-size:16px;height:34px;gap:7px;width:85%}
+  .admit em{font-size:13px;letter-spacing:.06em}
   footer{margin:24px 0 0;gap:9px;letter-spacing:.07em;font-size:12px}
 }
 @media(max-width:925px) and (max-height:880px){
@@ -111,20 +125,21 @@ footer i{color:var(--gold);width:5px;height:5px}
   body{padding-block:18px}
   footer{margin-top:19px}
 }
-@media(max-width:925px) and (max-height:795px){
-  .stock p{display:none}.game{min-height:clamp(103px,17svh,134px)}
-  h2{min-height:30px}
+@media(max-width:925px) and (max-height:870px){
+  .stock p{display:none}.game{min-height:clamp(98px,14.2svh,134px)}
+  h2,.lamp h2{min-height:30px;margin:3px 0}
 }
 @media(max-width:925px) and (max-height:620px){
   body{padding-block:14px}
-  h2{min-height:21px;margin:2px 0}
+  h2,.lamp h2{min-height:21px;margin:2px 0}
   .stock{padding-block:8px}
   footer{display:none}
 }
-@media(min-width:630px) and (max-width:925px) and (max-height:900px){
+@media(min-width:630px) and (max-width:925px) and (max-height:1200px){
   main{width:100%}
   nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .game{min-height:clamp(106px,31svh,206px)}
+  .game{min-height:clamp(100px,21.5svh,206px)}
+  .lamp{grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}
   .sevens h2{font-size:2.15vw}.riverwise h2{font-size:4vw}.tide h2{font-size:4.3vw}
   .velvet h2{font-size:4.4vw}
   .stock{padding:9px}
@@ -135,20 +150,20 @@ footer i{color:var(--gold);width:5px;height:5px}
   .crest,.stock p,footer,header p{display:none}
   h1{font-size:clamp(23px,8.8vh,41px);margin:0 0 5vh}
   nav{display:flex;flex-direction:row;gap:1.7vw}
-  .game{display:flex;min-height:0;flex:1}
+  .game{display:flex;min-height:0;flex:1}.lamp{width:auto}
   .picture{height:40vh;position:relative}
   .picture img{position:absolute;inset:0}
   .stock{border:0;border-top:1px solid var(--ink);padding:0 5px 9px}
   h2{height:9vh;min-height:0;margin:4px 0}
-  .sevens h2{font-size:1.68vw}.riverwise h2{font-size:3.5vw}.tide h2{font-size:3.9vw}
-  .velvet h2{font-size:3.75vw}
-  .genre{font-size:clamp(9px,1.3vw,13px);height:20px;margin-top:-11px;padding-inline:9px;clip-path:none;background:var(--ink);color:var(--paper)}
-  .admit{height:32px;font-size:15px}
+  .sevens h2{font-size:1.32vw}.riverwise h2{font-size:2.8vw}.tide h2{font-size:3.1vw}
+  .velvet h2{font-size:3vw}.lamp h2 svg{width:88%}
+  .genre{font-size:clamp(8px,1.15vw,12px);height:20px;margin-top:-11px;padding-inline:7px;gap:.45em;letter-spacing:.06em;clip-path:none;background:var(--ink);color:var(--paper)}
+  .admit{height:32px;font-size:15px}.admit em{font-size:clamp(8px,1.25vw,12px);letter-spacing:.02em}
 }
 @media(orientation:landscape) and (max-height:500px) and (min-width:501px) and (max-width:660px){
   .genre{padding-inline:5px;letter-spacing:.05em}
   .genre::before,.genre::after{display:none}
-  .velvet h2{font-size:3.55vw}
+  .velvet h2{font-size:2.8vw}
 }
 @media(prefers-reduced-motion:reduce){.game,.picture img{transition:none}}
 </style>
@@ -197,6 +212,15 @@ footer i{color:var(--gold);width:5px;height:5px}
         <span class="admit">Play<span aria-hidden="true"></span></span>
       </div>
     </a>
+    <a class="game lamp" href="lampblack/" data-game="lampblack" aria-label="Play Lampblack. Needs a keyboard and mouse, or a controller">
+      <div class="picture"><img alt="" src="blot.webp"></div>
+      <div class="stock">
+        <div class="genre">Dig and build</div>
+        <h2><b>Lampblack</b><svg viewBox="-.2 -.2 52.6 6.9" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width=".38" stroke-linejoin="round" d="M1 4.9Q1 5.2 1.3 5.2L4.7 5.2Q5 5.2 5 5.5L5 6.2Q5 6.5 4.7 6.5L0.3 6.5Q0 6.5 0 6.2L0 0.3Q0 0 0.3 0L0.7 0Q1 0 1 0.3zM5.9 1.6Q5.9 1.3 6.2 1.3L6.6 1.3Q6.9 1.3 6.9 1L6.9 0.3Q6.9 0 7.2 0L9.6 0Q9.9 0 9.9 0.3L9.9 1Q9.9 1.3 10.2 1.3L10.6 1.3Q10.9 1.3 10.9 1.6L10.9 6.2Q10.9 6.5 10.6 6.5L10.2 6.5Q9.9 6.5 9.9 6.2L9.9 4.2Q9.9 3.9 9.6 3.9L7.2 3.9Q6.9 3.9 6.9 4.2L6.9 6.2Q6.9 6.5 6.6 6.5L6.2 6.5Q5.9 6.5 5.9 6.2zM8.6 2.6Q8.9 2.6 8.9 2.3L8.9 1.6Q8.9 1.3 8.6 1.3L8.2 1.3Q7.9 1.3 7.9 1.6L7.9 2.3Q7.9 2.6 8.2 2.6zM11.8 0.3Q11.8 0 12.1 0L12.5 0Q12.8 0 12.8 0.3L12.8 1Q12.8 1.3 13.1 1.3L13.5 1.3Q13.8 1.3 13.8 1.6L13.8 2.3Q13.8 2.6 14.1 2.6L14.5 2.6Q14.8 2.6 14.8 2.3L14.8 1.6Q14.8 1.3 15.1 1.3L15.5 1.3Q15.8 1.3 15.8 1L15.8 0.3Q15.8 0 16.1 0L16.5 0Q16.8 0 16.8 0.3L16.8 6.2Q16.8 6.5 16.5 6.5L16.1 6.5Q15.8 6.5 15.8 6.2L15.8 4.2Q15.8 3.9 15.5 3.9L15.1 3.9Q14.8 3.9 14.8 4.2L14.8 4.9Q14.8 5.2 14.5 5.2L14.1 5.2Q13.8 5.2 13.8 4.9L13.8 4.2Q13.8 3.9 13.5 3.9L13.1 3.9Q12.8 3.9 12.8 4.2L12.8 6.2Q12.8 6.5 12.5 6.5L12.1 6.5Q11.8 6.5 11.8 6.2zM19 1.3Q18.7 1.3 18.7 1.6L18.7 2.3Q18.7 2.6 19 2.6L20.4 2.6Q20.7 2.6 20.7 2.3L20.7 1.6Q20.7 1.3 20.4 1.3zM17.7 0.3Q17.7 0 18 0L21.4 0Q21.7 0 21.7 0.3L21.7 1Q21.7 1.3 22 1.3L22.4 1.3Q22.7 1.3 22.7 1.6L22.7 2.3Q22.7 2.6 22.4 2.6L22 2.6Q21.7 2.6 21.7 2.9L21.7 3.6Q21.7 3.9 21.4 3.9L19 3.9Q18.7 3.9 18.7 4.2L18.7 6.2Q18.7 6.5 18.4 6.5L18 6.5Q17.7 6.5 17.7 6.2zM24.9 1.3Q24.6 1.3 24.6 1.6L24.6 2.3Q24.6 2.6 24.9 2.6L26.3 2.6Q26.6 2.6 26.6 2.3L26.6 1.6Q26.6 1.3 26.3 1.3zM23.6 0.3Q23.6 0 23.9 0L27.3 0Q27.6 0 27.6 0.3L27.6 1Q27.6 1.3 27.9 1.3L28.3 1.3Q28.6 1.3 28.6 1.6L28.6 2.3Q28.6 2.6 28.3 2.6L27.9 2.6Q27.6 2.6 27.6 2.9L27.6 3.6Q27.6 3.9 27.9 3.9L28.3 3.9Q28.6 3.9 28.6 4.2L28.6 4.9Q28.6 5.2 28.3 5.2L27.9 5.2Q27.6 5.2 27.6 5.5L27.6 6.2Q27.6 6.5 27.3 6.5L23.9 6.5Q23.6 6.5 23.6 6.2zM26.3 5.2Q26.6 5.2 26.6 4.9L26.6 4.2Q26.6 3.9 26.3 3.9L24.9 3.9Q24.6 3.9 24.6 4.2L24.6 4.9Q24.6 5.2 24.9 5.2zM30.5 4.9Q30.5 5.2 30.8 5.2L34.2 5.2Q34.5 5.2 34.5 5.5L34.5 6.2Q34.5 6.5 34.2 6.5L29.8 6.5Q29.5 6.5 29.5 6.2L29.5 0.3Q29.5 0 29.8 0L30.2 0Q30.5 0 30.5 0.3zM35.4 1.6Q35.4 1.3 35.7 1.3L36.1 1.3Q36.4 1.3 36.4 1L36.4 0.3Q36.4 0 36.7 0L39.1 0Q39.4 0 39.4 0.3L39.4 1Q39.4 1.3 39.7 1.3L40.1 1.3Q40.4 1.3 40.4 1.6L40.4 6.2Q40.4 6.5 40.1 6.5L39.7 6.5Q39.4 6.5 39.4 6.2L39.4 4.2Q39.4 3.9 39.1 3.9L36.7 3.9Q36.4 3.9 36.4 4.2L36.4 6.2Q36.4 6.5 36.1 6.5L35.7 6.5Q35.4 6.5 35.4 6.2zM38.1 2.6Q38.4 2.6 38.4 2.3L38.4 1.6Q38.4 1.3 38.1 1.3L37.7 1.3Q37.4 1.3 37.4 1.6L37.4 2.3Q37.4 2.6 37.7 2.6zM41.3 1.6Q41.3 1.3 41.6 1.3L42 1.3Q42.3 1.3 42.3 1L42.3 0.3Q42.3 0 42.6 0L46 0Q46.3 0 46.3 0.3L46.3 1Q46.3 1.3 46 1.3L43.6 1.3Q43.3 1.3 43.3 1.6L43.3 2.3Q43.3 2.6 43 2.6L42.6 2.6Q42.3 2.6 42.3 2.9L42.3 3.6Q42.3 3.9 42.6 3.9L43 3.9Q43.3 3.9 43.3 4.2L43.3 4.9Q43.3 5.2 43.6 5.2L46 5.2Q46.3 5.2 46.3 5.5L46.3 6.2Q46.3 6.5 46 6.5L42.6 6.5Q42.3 6.5 42.3 6.2L42.3 5.5Q42.3 5.2 42 5.2L41.6 5.2Q41.3 5.2 41.3 4.9zM48.2 2.3Q48.2 2.6 48.5 2.6L48.9 2.6Q49.2 2.6 49.2 2.3L49.2 1.6Q49.2 1.3 49.5 1.3L49.9 1.3Q50.2 1.3 50.2 1L50.2 0.3Q50.2 0 50.5 0L51.9 0Q52.2 0 52.2 0.3L52.2 1Q52.2 1.3 51.9 1.3L51.5 1.3Q51.2 1.3 51.2 1.6L51.2 2.3Q51.2 2.6 50.9 2.6L50.5 2.6Q50.2 2.6 50.2 2.9L50.2 3.6Q50.2 3.9 50.5 3.9L50.9 3.9Q51.2 3.9 51.2 4.2L51.2 4.9Q51.2 5.2 51.5 5.2L51.9 5.2Q52.2 5.2 52.2 5.5L52.2 6.2Q52.2 6.5 51.9 6.5L50.5 6.5Q50.2 6.5 50.2 6.2L50.2 5.5Q50.2 5.2 49.9 5.2L49.5 5.2Q49.2 5.2 49.2 4.9L49.2 4.2Q49.2 3.9 48.9 3.9L48.5 3.9Q48.2 3.9 48.2 4.2L48.2 6.2Q48.2 6.5 47.9 6.5L47.5 6.5Q47.2 6.5 47.2 6.2L47.2 0.3Q47.2 0 47.5 0L47.9 0Q48.2 0 48.2 0.3z"/></svg></h2>
+        <p>Carve through the dark. Build a home by lamplight and win back nine flames.</p>
+        <span class="admit"><i>Play</i><em>Needs a keyboard</em><span aria-hidden="true"></span></span>
+      </div>
+    </a>
   </nav>
   <footer><span>Single player</span><i aria-hidden="true"></i><span>Saves stay on this device</span></footer>
 </main>
@@ -209,9 +233,12 @@ footer i{color:var(--gold);width:5px;height:5px}
     if (!dir) return;
     e.preventDefault();
     const i = games.indexOf(document.activeElement);
-    const vertical = e.key === 'ArrowUp' || e.key === 'ArrowDown';
+    const vertical = e.key === 'ArrowUp' || e.key === 'ArrowDown', last = games.length - 1;
     const step = vertical && getComputedStyle(games[0].parentElement).display === 'grid' ? 2 : 1;
-    games[i === -1 ? (dir > 0 ? 0 : games.length - 1) : (i + dir * step + games.length) % games.length].focus();
+    let n = i === -1 ? (dir > 0 ? 0 : last) : i + dir * step;
+    // Two to a row and one below: down from either side reaches the last before it goes round.
+    if (n > last) n = step === 2 && i < last ? last : 0; else if (n < 0) n = last;
+    games[n].focus();
   });
 </script>
 </body>

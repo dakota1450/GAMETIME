@@ -12,7 +12,52 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fell-sc.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/pirata-one.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/ultra-recut.woff2" crossorigin>
-</head>
+<style>.arcade-return {
+  display:inline-flex;align-items:center;justify-content:center;gap:.38em;
+  border:1px solid #f1ca84aa;border-radius:2em;line-height:1;
+  text-decoration:none;color:#ffe7b3;background:#0b2222e8;white-space:nowrap;
+}
+.arcade-return:hover,.arcade-return:focus-visible {background:#7e291c;color:white;outline:2px solid #ffde8b}
+.arcade-return svg {fill:currentColor;flex:none}
+#title .arcade-return {order:-1;height:var(--bar);padding:0 18px;font:23px var(--engr)}
+#title .arcade-return svg {width:20px;height:20px;stroke:none}
+.wide-phone #title .arcade-return,.portrait #title .arcade-return {width:var(--bar);padding:0}
+.wide-phone #title .arcade-return span,.portrait #title .arcade-return span {display:none}
+.wide-phone #title .arcade-return svg,.portrait #title .arcade-return svg {width:38%;height:38%}
+.harbour .coverTools .arcade-return {
+  font:650 clamp(14px,1.5vw,22px)/1 var(--label);text-transform:uppercase;
+  min-height:39px;padding:0 .72em;background:#12252b
+}
+.harbour .coverTools .arcade-return svg {width:1.06em;height:1.06em}
+@media(max-aspect-ratio:9/10), (max-height:500px) {
+  .harbour .coverTools .arcade-return {min-width:34px;min-height:34px;padding:0}
+  .harbour .arcade-return span {display:none}
+}
+@media(max-width:380px) {
+  .harbour .coverTools {gap:4px}
+  .harbour .coverTools .academyDoor {font-size:14px}
+}
+
+/* Lampblack's name fills the left of its title, so the exit sits above it and leaves with the title. */
+#title + .arcade-return {
+  display:none;position:fixed;z-index:5;left:2.4vw;top:max(1rem,env(safe-area-inset-top));
+  height:max(2.5rem,38px);padding:0 max(1rem,14px) .1rem;font:max(1.35rem,18px)/1 Pirata,Georgia,serif
+}
+.titling:not(.open) #title + .arcade-return {display:inline-flex}
+#title + .arcade-return svg {width:max(1rem,14px);height:max(1rem,14px)}
+
+/* Blacktide opens directly to the bid, so the exit sits beside the log. */
+#board header .arcade-return {
+  pointer-events:auto; width:48rem;height:48rem;margin-right:8rem;
+  border-radius:50%;color:var(--gold);box-shadow:inset 0 0 0 3px #0d1719
+}
+#board header .arcade-return svg {width:48%;height:48%}
+#board header .arcade-return span {display:none}
+#board header #brand {margin-right:auto}
+@media(max-aspect-ratio:11/10) {
+  #board header .arcade-return {width:36rem;height:36rem;margin-top:4rem;margin-right:5rem}
+}
+</style></head>
 <body class="titling">
 <svg width="0" height="0" aria-hidden="true"><filter id="cut" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="cutsm"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <canvas id="c" tabindex="0" aria-label="Lampblack game view"></canvas>
@@ -27,7 +72,9 @@
 </div>
 <div id="banner"><h2></h2><p></p></div>
 <div id="veil"><div id="panel" role="dialog"></div></div>
-<div id="title"></div>
+<div id="title"></div><a class="arcade-return" aria-label="Back to Midnight Arcade" href="../">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>
+<span>Arcade</span></a>
 <div id="tip"></div><div id="carry"></div>
 <div id="fail"></div>
 <script type="module" src="lampblack.1a485d9c9c.js"></script>
