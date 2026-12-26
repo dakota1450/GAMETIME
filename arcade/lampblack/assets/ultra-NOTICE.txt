@@ -1,0 +1,3 @@
+ultra-recut.woff2 is a modified copy of Ultra 1.001 by Astigmatic (Apache License 2.0, see ultra-LICENSE.txt).
+Changed for Lampblack: the figure 3 has been redrawn with a flat top, because at small sizes it was read as an 8.
+Nothing else differs. ultra.woff2 is the original, unmodified; tools/recut.py makes one from the other.
