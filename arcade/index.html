@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#0d1b1f">
 <title>Midnight Arcade</title>
 <link rel="icon" href="moon.svg" type="image/svg+xml">
-<style>@font-face{font-family:Show;src:url(ultra-latin-400-normal.woff2);font-display:swap}
+<style>@font-face{font-family:Knell;src:url(grenze-gotisch.woff2);font-display:swap}
+@font-face{font-family:Show;src:url(ultra-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:Hand;src:url(barlow-condensed.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:Cut;src:url(passion.woff2);font-display:swap}
 @font-face{font-family:Pirata;src:url(pirata-one.woff2);font-display:swap}
@@ -58,6 +59,9 @@ nav{gap:clamp(14px,1.6vw,28px);align-items:stretch}
 .velvet img{object-position:50% 38%}
 .slack{--paper:#bce9ee;--color:#164568}
 .slack h2{font:400 min(13cqw,34px)/1 Show,Georgia,serif;letter-spacing:-.04em}
+.knell{--paper:#f0bd84;--color:#5b1d33}
+.knell img{object-position:42% 40%}
+.knell h2{font:500 min(18cqw,52px)/1 Knell,Georgia,serif}
 .lamp{--paper:#d9c6ee;--color:#4a1f63}
 .lamp img{object-position:50% 34%}
 .stock{container-type:inline-size;position:relative;flex:1;flex-direction:column;border-top:2px solid var(--ink);padding:0 5% clamp(13px,2.3vh,24px)}
@@ -75,7 +79,7 @@ h2{height:clamp(40px,min(4.8vw,7.2vh),62px);display:flex;align-items:center;just
 .admit span{border:6px solid transparent;border-right:0;border-left:9px solid currentColor}
 .admit i{font-style:normal}
 .admit em{display:none;font-style:normal;font-size:14px;letter-spacing:.09em}
-@media(hover:none) and (pointer:coarse){:is(.lamp,.slack) .admit i,:is(.lamp,.slack) .admit span{display:none}:is(.lamp,.slack) .admit em{display:inline}}
+@media(hover:none) and (pointer:coarse){:is(.lamp,.slack,.knell) .admit i,:is(.lamp,.slack,.knell) .admit span{display:none}:is(.lamp,.slack,.knell) .admit em{display:inline}}
 footer{font-size:14px;font-weight:550;letter-spacing:.13em;gap:17px;color:#d7c6a6;margin-top:clamp(25px,4.7vh,46px)}
 footer i{color:var(--gold);width:5px;height:5px}
 @media (hover:hover){
@@ -98,6 +102,15 @@ footer i{color:var(--gold);width:5px;height:5px}
   .genre{padding:0 10px;font-size:13px;letter-spacing:.07em}
   .stock p{font-size:16px}.admit em{font-size:12px;letter-spacing:.04em}
   .riverwise h2{font-size:clamp(22px,2.4vw,32px)}
+}
+/* Seven games sit in two rows on a desk. */
+@media(min-width:926px) and (min-aspect-ratio:4/5){
+  nav{flex-wrap:wrap;row-gap:clamp(24px,3.6vh,38px)}
+  .game{flex:0 1 calc(25% - 21px);max-width:350px}
+  .picture{height:clamp(130px,21vh,230px)}
+  header p{margin:10px 0 clamp(16px,2.4vh,26px)}
+  .sevens h2{font-size:clamp(15px,1.6vw,25px)}
+  .stock p{padding-bottom:12px}.stock{padding-bottom:14px}.admit{height:39px}
 }
 @media(max-width:925px),(max-aspect-ratio:4/5){
   body{--gutter:clamp(16px,4.8vw,45px)}
@@ -231,6 +244,15 @@ footer i{color:var(--gold);width:5px;height:5px}
         <div class="genre">Keep shop</div>
         <h2>Slackwater</h2>
         <p>Pick the sea’s pockets. Make a living from what the tide leaves behind.</p>
+        <span class="admit"><i>Play</i><em>Needs a keyboard</em><span aria-hidden="true"></span></span>
+      </div>
+    </a>
+    <a class="game knell" href="knell/" data-game="knell" aria-label="Play Knell. Needs a keyboard and mouse, or a controller">
+      <div class="picture"><img alt="" src="bell.webp"></div>
+      <div class="stock">
+        <div class="genre">Fight &amp; loot</div>
+        <h2>Knell</h2>
+        <p>You have had half a funeral. Cross nine lands for a better weapon and the other half.</p>
         <span class="admit"><i>Play</i><em>Needs a keyboard</em><span aria-hidden="true"></span></span>
       </div>
     </a>
