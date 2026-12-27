@@ -1,0 +1,27 @@
+// The title is a place: standing stones on the strand, with the sea coming in round them and going out again.
+import { World } from 'slackwater/world.js';
+import { F, W, MW } from 'slackwater/defs.js';
+import { hash, damp, clamp, rand, lerp, TAU } from 'slackwater/math.js';
+import { newPlayer, drawPlayer } from 'slackwater/player.js';
+import { drawPet } from 'slackwater/stage.js';
+import { FX } from 'slackwater/fx.js';
+const L = { S: ['.XXXX', 'XX...', '.XXX.', '...XX', 'XXXX.'], L: ['XX...', 'XX...', 'XX...', 'XX...', 'XXXXX'], A: ['.XXX.', 'XX.XX', 'XXXXX', 'XX.XX', 'XX.XX'], C: ['.XXXX', 'XX...', 'XX...', 'XX...', '.XXXX'], K: ['XX.XX', 'XXXX.', 'XXX..', 'XXXX.', 'XX.XX'], W: ['X...X', 'X...X', 'X.X.X', 'XXXXX', 'XX.XX'], T: ['XXXXX', '.XXX.', '..XX.', '..XX.', '..XX.'], E: ['XXXXX', 'XX...', 'XXXX.', 'XX...', 'XXXXX'], R: ['XXXX.', 'XX.XX', 'XXXX.', 'XX.XX', 'XX.XX'] };
+export class Title {
+  constructor(game, view) { this.g = game; this.view = view; this.fx = new FX(); }
+  build() {
+    const w = new World(11), X = 46, Z = 68; this.o = [X, Z]; w.big = []; const deco = new Set(); for (let z = Z - 10; z < Z + 32; z++) for (let x = X - 18; x < X + 60; x++) { if (!w.in(x, z) || z < 58) continue; const i = z * MW + x; w.setObj(x, z, null); w.setWall(x, z, 0); w.solid[i] = 0; w.setFloor(x, z, hash(x >> 2, z >> 1, 3) > 0.84 ? F.shingle : F.sand); w.bed[i] = lerp(0.6, 0.27, clamp((z - Z + 4) / 22)) + (hash(x >> 1, z >> 1, 9) - 0.5) * 0.045; deco.add(i); }
+    const put = (t, x0, z0) => [...t].forEach((c, i) => L[c].forEach((row, j) => [...row].forEach((q, k) => { if (q === 'X') w.setWall(x0 + i * 6 + k, z0 + j, W.ring); }))); put('SLACK', X, Z); put('WATER', X, Z + 7);
+    for (const [x, z, id] of [[-3, 2, 'p_kelp'], [-4, 7, 'crate'], [31, 1, 'p_driftwood'], [33, 4, 'c_star'], [-2, 13, 'p_seaglass'], [30, 9, 'c_crab'], [12, 6, 'p_cockle'], [18, 13, 'p_nautilus'], [34, 11, 'ribs'], [-6, 11, 'p_teapot'], [24, 6, 'p_coin'], [6, 13, 'digspot'], [38, 7, 'wrackpile'], [40, 2, 'p_cork'], [42, 12, 'coalrock'], [28, 14, 'p_kelp'], [-7, 4, 'boulder']]) w.setObj(X + x, Z + z, { id, s: x }); return w;
+  }
+  enter() { this.w = this.build(); this.view.setWorld(this.w); this.fx.clear(); const p = this.p = newPlayer(this.o[0] + 21.2, this.o[1] + 13.6); p.a = -0.6; this.cat = { k: 'cat', x: p.x + 1.1, z: p.z + 0.5, a: -0.5, ph: 0, v: 0, love: 3 }; this.fade = 0; this.out = null; this.k = 0; this.moved = -9; const s = this.view.scene; Object.assign(s, { hurt: 0, shx: 0, shy: 0, vignette: 0.75, slip: [0, 0], punch: [0, 0, 0, 0] }); s.pushes.fill(0); s.ripples.fill(0); this.hard = 1; }
+  leave(fn) { this.out = fn; }
+  frame(dt, t, I, snd) {
+    const v = this.view, r = v.r, [X, Z] = this.o, s = v.scene, p = this.p; r.fit = 24 * 44; if (this.out) { this.k += dt * 1.7; if (this.k > 1) { const f = this.out; this.out = null; r.fit = 0; f(); return; } } this.fade = Math.min(1, this.fade + dt * 0.7);
+    const cx = X - 3.4 + r.W / 48 + (I.cx / innerWidth - 0.5) * 0.7, cz = Z + 6.4 + (I.cy / innerHeight - 0.5) * 0.5, sw = 0.5 + 0.5 * Math.sin(t * 0.21 - 1.1), tide = lerp(0.3, 0.55, sw * sw * (3 - 2 * sw)) + 0.012 * Math.sin(t * 1.3); v.eye = p; v.update(cx, cz, t, dt, { hour: 19.05, weather: 'clear', tide, under: 0, wet: 0 }, this.hard); this.hard = 0; r.off ||= [0, 0]; let [lx, lz] = r.unproject(s, I.cx, I.cy); if (I.cx !== this.ix || I.cy !== this.iy) { this.moved = this.ix === undefined ? -9 : t; this.ix = I.cx; this.iy = I.cy; }
+    const idle = t - this.moved > 5; if (idle) { lx = X + 14 + Math.sin(t * 0.33) * 15; lz = Z + 6.4 + Math.sin(t * 0.77 + 1) * 5; } this.lx = damp(this.lx ?? X + 12, lx, idle ? 1.5 : 9, dt); this.lz = damp(this.lz ?? Z + 6, lz, idle ? 1.5 : 9, dt); const f = 0.95 + 0.04 * Math.sin(t * 8) + 0.03 * Math.sin(t * 21);
+    v.lamp(this.lx, this.lz + 0.2, [1.75, 1.1, 0.56, 14], f, 0.3); v.glow(X + 5, Z + 16, 0.3, 0.6, 0.8); v.glow(X + 26, Z + 16, 0.3, 0.6, 0.8); v.lamp(X + 14, Z + 19, [0.34, 0.68, 0.95, 19], 0.85, 0.5); r.part(this.lx, 0.7, this.lz, 74, 1, 0.75, 0.4, 0.35, 3, 0); v.flame(this.lx, 0.45, this.lz, 0.85, t, 1, 0); if (Math.random() < 0.3) this.fx.embers(this.lx, 0.7, this.lz, 0xffc46a, 1, 0.1); v.objects(t, null, null);
+    const a = Math.atan2(this.lx - p.x, this.lz - p.z), want = Math.hypot(this.lx - p.x, this.lz - p.z) > 1.4 ? a : p.a; p.a += clamp(((want - p.a + Math.PI) % TAU + TAU) % TAU - Math.PI, -2.6 * dt, 2.6 * dt); p.look = p.a; p.blink -= dt; if (p.blink < 0) p.blink = rand(2, 5); p.scarf.forEach((q, i) => { q.x = p.x - Math.sin(p.a) * (0.16 + i * 0.1) + Math.sin(t * 2.2 - i * 0.7) * 0.03 * i; q.z = p.z - Math.cos(p.a) * (0.16 + i * 0.1); q.y = 0.5 - i * 0.035 + Math.sin(t * 3 - i) * 0.012 * i; });
+    drawPlayer(p, { tools: { net: 0, rod: 0, hatchet: 0, pick: 0, spade: 0, crowbar: 0, can: 0, tank: 0 }, inv: [], held: () => null, fx: this.fx, view: v, water: 0, st: {}, under: 0, shop: {} }, r, t, { bare: 1 }); v.lamp(p.x, p.z, [0.95, 0.66, 0.38, 5], f, 0.5); this.cat.a = p.a + 0.3; drawPet(this.cat, r, t, v, null);
+    if (Math.random() < 0.4) this.fx.add({ x: cx + rand(-21, 21), y: rand(0.2, 1.7), z: cz + rand(-10, 10), vx: rand(0.05, 0.35), vy: rand(-0.02, 0.12), vz: 0, g: 0, life: rand(2, 5), s: 1, c: 0xffdca0, k: Math.random() < 0.3 ? 1 : 0, sway: 0.5, a: 0.8 }); this.fx.update(dt); this.fx.draw(r); v.puffs.length = 0; v.flood(); s.fade = this.fade * (1 - this.k); r.frame(s); snd.tick('title');
+  }
+}

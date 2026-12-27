@@ -1,0 +1,78 @@
+// Machines, and the brass tubes between them. Time here is minutes on the clock, so work goes on while you sleep.
+import { ITEMS, OBJ, MACH, RECIPES, PART } from 'slackwater/items.js';
+import { add, room, can, take, spend, count } from 'slackwater/bag.js';
+import { MW, SHORE } from 'slackwater/defs.js';
+import { clamp } from 'slackwater/math.js';
+export const xz = i => [i % MW, Math.floor(i / MW)];
+export const SPEED = [1, 1.6, 2.4, 3.6], UPGRADE = [{ coin: 180, brass: 2 }, { coin: 1100, brass: 3, clockwork: 2 }, { coin: 9000, steel: 3, spring: 4, riftglass: 1 }], topOf = g => g.st.rung ? 3 : 2;
+export const recipesFor = (id, plans) => RECIPES.filter(r => r.at === id && (!r.plan || plans.has(r.plan)) && (!r.secret || plans.has('x_' + r.out)) && (!r.know || plans.has('k_' + r.out)));
+export const has = (o, k) => (o.pt || []).reduce((s, id) => s + (PART[id][k] || 0), 0); // what the parts in a machine come to
+export const queueMax = (g, o) => 4 + (o.lv || 0) * 3 + g.st.queue + has(o, 'queue');
+// Make a thing often enough and your hands know it: quicker, then finer, then signed, which people pay for.
+export const MASTER = [10, 30, 75], MASTERY = ['', 'Practised', 'Sure of hand', 'Signed work'], MASTERWHAT = ['', 'Made a quarter faster.', 'Far oftener fine.', 'Your name is on it. Worth 15% more.'];
+export const masteryOf = (g, id) => { const n = g.did['m_' + id] || 0; let k = 0; while (k < 3 && n >= MASTER[k]) k++; return k; };
+export const speedOf = (g, o, id) => SPEED[o.lv || 0] * (1 + g.st.mach + (g.st.vigil && (g.hour >= 19 || g.hour < 6) ? 0.5 : 0)) * (1 + has(o, 'speed')) * (has(o, 'night') && (g.hour >= 20 || g.hour < 6) ? 2 : 1) * (id && masteryOf(g, id) ? 1.25 : 1) * (1 + (o._pw || 0) + (o._st || 0) + (g.somes?.fanned.has(o) ? 0.5 : 0));
+export class Works {
+  constructor(g) { this.g = g; this.links = []; this.cans = []; this.t = 0; this.nets = null; }
+  // Every chest a bench or machine at x,z can use: the pack first, then chests near by or on the same line.
+  bags(x, z, pack = true) { const g = this.g, out = pack ? [g.inv] : [], seen = new Set(), i = z * MW + x, net = this.netOf(i); if (net) for (const k of net) { const o = g.world.objs.get(k); if (o?.s) { out.push(o.s); seen.add(k); } } for (let dz = -7; dz <= 7; dz++) for (let dx = -7; dx <= 7; dx++) { const k = (z + dz) * MW + x + dx, o = g.world.objs.get(k); if (o?.s && !seen.has(k) && g.world.lot(x + dx, z + dz)) out.push(o.s); } return out; }
+  linkable(o) { const d = o && OBJ[o.id]; return !!(d && (d.store || d.slots || d.machine)); }
+  link(a, b) { if (a === b || this.links.some(l => (l[0] === a && l[1] === b) || (l[0] === b && l[1] === a))) return false; this.links.push([a, b]); this.nets = null; return true; }
+  len(a, b) { const [ax, az] = xz(a), [bx, bz] = xz(b); return Math.max(1, Math.ceil(Math.hypot(ax - bx, az - bz))); }
+  drop(i) { let n = 0; this.links = this.links.filter(l => { if (l[0] !== i && l[1] !== i) return true; n += this.len(l[0], l[1]); return false; }); this.nets = null; return n; }
+  graph() { if (this.nets) return this.nets; const adj = new Map(); for (const [a, b] of this.links) { (adj.get(a) || adj.set(a, []).get(a)).push(b); (adj.get(b) || adj.set(b, []).get(b)).push(a); } const nets = [], seen = new Set(); for (const s of adj.keys()) if (!seen.has(s)) { const q = [s]; seen.add(s); for (const k of q) for (const n of adj.get(k)) if (!seen.has(n)) { seen.add(n); q.push(n); } nets.push(q); } this.adj = adj; return this.nets = nets; }
+  netOf(i) { return this.graph().find(n => n.includes(i)); }
+  route(a, b) { this.graph(); const from = new Map([[a, null]]), q = [a]; for (const k of q) { if (k === b) break; for (const n of this.adj.get(k) || []) if (!from.has(n)) { from.set(n, k); q.push(n); } } if (!from.has(b)) return null; const out = []; for (let c = b; c !== null; c = from.get(c)) out.push(xz(c)); return out.reverse(); }
+
+  queue(o, r, x, z, times = 1) { const g = this.g; let n = 0; o.q ||= []; for (; n < times; n++) { if (o.q.length >= queueMax(g, o)) break; const got = spend(this.bags(x, z), r.in); if (!got) break; o.q.push(r.i); } return n; }
+  outRoom(o) { return (o.out?.length || 0) < 4; }
+  quality(o, id) { const g = this.g; if (id === 'postcard') return g.snap.postq(); const f = 0.05 + g.st.fine + (o?.lv || 0) * 0.08 + (o ? has(o, 'fine') : 0) + (id && masteryOf(g, id) > 1 ? 0.2 : 0) + (id && g.knack?.[id] || 0) * 0.18; return Math.random() < f ? (Math.random() < g.st.superb + (o ? has(o, 'superb') : 0) ? 2 : 1) : 0; }
+  fineOf(o) { return has(o, 'fine') > 0; }
+  // Where a chute empties: the nearest chest with room for it.
+  chest(x, z, id, q) { const g = this.g; let best = null, bd = 99; for (let dz = -9; dz <= 9; dz++) for (let dx = -9; dx <= 9; dx++) { const o = g.world.obj(x + dx, z + dz), k = o?.s ? this.takes(o, id) : 0, d = Math.hypot(dx, dz) - (k > 1 ? 40 : 0); if (k && d < bd && g.world.lot(x + dx, z + dz) && room(o.s, id, q)) { bd = d; best = [o, x + dx, z + dz]; } } return best; }
+  chute(o, x, z, live) { if (!o.out?.length || !has(o, 'chute')) return; for (let k = o.out.length - 1; k >= 0; k--) { const s = o.out[k], c = this.chest(x, z, s.id, s.q || 0); if (!c) continue; s.n = add(c[0].s, s.id, s.n, s.q || 0); if (!s.n) o.out.splice(k, 1); o.fresh = 0; if (live) { this.g.view?.shake(c[1], c[2], this.g.time); this.g.finds[s.id] ||= this.g.day; } } }
+  put(o, id, n, q = 0) { o.out ||= []; const s = o.out.find(s => s.id === id && (s.q || 0) === q); if (s) s.n += n; else o.out.push({ id, n, q }); o.fresh = 1; this.produced = o; }
+  tick(min, live = true) {
+    const g = this.g; for (const [i, o] of g.world.objs) { const d = MACH[o.id]; if (!d) continue; const [x, z] = xz(i); if (o.tray && !o.q?.length) { g.steep(o, min, x, z, live); continue; } if (d.passive) { const age = o.ck?.q || 0; this.produced = null; this.passive(o, d.passive, min, x, z); if (live && (this.produced === o || o.ck?.q > age)) g.snd?.ready?.(o, x, z); } else if (o.id === 'broodlamp') { if (o.egg > 0) { const was = o.egg; o.egg = Math.max(0, o.egg - min / 1440 * SPEED[o.lv || 0]); if (was > 0 && o.egg === 0) { o.hatch = 1; if (live) g.snd?.ready?.(o, x, z); } } }
+      else if (o.q?.length) {
+        o._pw = this.powered(x, z);
+        if (!this.outRoom(o)) { o.stuck = 1; continue; } if (d.heavy && !o._on) { o.stuck = 2; continue; } o.stuck = 0; let left = min * speedOf(g, o, RECIPES[o.q[0]].out); // several jobs can finish in one long step, overnight
+        while (left > 0 && o.q.length && this.outRoom(o)) { const r = RECIPES[o.q[0]]; o.t = o.t ?? r.t; const k = Math.min(left, o.t); o.t -= k; left -= k; if (o.t <= 0.001) { o.t = undefined; o.last = o.q.shift(); this.put(o, r.out, r.n * (Math.random() < g.st.twin + has(o, 'twin') ? 2 : 1), ITEMS[r.out].tags.length ? this.quality(o, r.out) : 0); if (Math.random() < g.st.save + has(o, 'save')) { const [k, n] = Object.entries(r.in)[0]; if (ITEMS[k]) this.put(o, k, n); } g.made?.(r, o, x, z, live); this.chute(o, x, z, live); if (!o.q.length && has(o, 'again') && spend(this.bags(x, z, false), r.in)) o.q.push(r.i); } }
+      } }
+    if (g.st.tube !== undefined && this.links.length) { this.t += min; const step = (g.st.tube ? 1.2 : 2.4) / (g.st.pipe ? 2 : 1); let k = 0; while (this.t > step && k++ < 200) { this.t -= step; let any = false; for (const net of this.graph()) any = this.move(net, live) || any; if (!any && !live) { this.t = 0; break; } } }
+  }
+  passive(o, kind, min, x, z) {
+    const g = this.g, sp = SPEED[o.lv || 0] * (1 + has(o, 'speed')); this.chute(o, x, z, true); if (!this.outRoom(o)) return;
+    if (kind === 'salt') { if (g.tide > 0.7) o.fill = clamp((o.fill || 0) + min / 60); else if (o.fill > 0) { o.fill = Math.max(0, o.fill - min / 150); if (o.fill === 0) this.put(o, 'salt', Math.round(3 * sp)); } }
+    else if (kind === 'fogbottle') { o.p = (o.p || 0) + min / 1440 * sp * (g.weather === 'fog' ? 5 : 0.5); while (o.p >= 1) { o.p--; this.put(o, 'fogbottle', 1); } }
+    else if (kind === 'stormjar') { if (g.weather === 'storm') { o.p = (o.p || 0) + min / 420 * sp; while (o.p >= 1) { o.p--; this.put(o, 'stormjar', 1); g.strike?.(x, z); } } }
+    else if (kind === 'picker') { o.p = Math.min(1, (o.p || 0) + min / 14 * sp); if (o.p < 1) return; const R = 3 + (o.lv || 0); for (let dz = -R; dz <= R; dz++) for (let dx = -R; dx <= R; dx++) { const c = g.world.obj(x + dx, z + dz); if (c?.id !== 'crop' || !g.ripe(c)) continue; o.p = 0; const { n, q } = g.reap(c); this.put(o, c.c, n, q); g.cropDone(x + dx, z + dz, c); g.count('picked2'); o.at = [dx, dz, g.time]; g.view?.shake(x + dx, z + dz, g.time); return; } }
+    else if (kind === 'honey') { let near = 0; for (let dz = -4; dz <= 4; dz++) for (let dx = -4; dx <= 4; dx++) if (g.world.obj(x + dx, z + dz)?.id === 'crop') near++; o.p = (o.p || 0) + min / 1440 * sp * (0.5 + Math.min(1.5, near * 0.12)) * (1 + g.st.bees); while (o.p >= 1) { o.p--; this.put(o, 'honey', 1, this.quality(o)); } }
+    else if (kind === 'dredge') { const out = g.tide < 0.5; o.down = clamp((o.down || 0) + (out ? 1 : -1) * min / 40); if (out) { o.p = (o.p || 0) + min / 26 * sp; while (o.p >= 1) { o.p--; const T = [['scrapbrass', 5], ['scrapiron', 5], ['seacoal', 5], ['sand', 6], ['cockle', 5], ['clam', 3], ['coin', 2], ['bone', 1], ['pearl', 0.5], ['amber', 0.6], ['riftglass', 0.4]]; let r = Math.random() * T.reduce((s, e) => s + e[1], 0); for (const [id, w] of T) { r -= w; if (r <= 0) { this.put(o, id, 1); break; } } } } }
+  }
+  // One errand for a line of tubes. Clear what is finished, then feed what is hungry, then fill the shelves.
+  move(net, live) {
+    const g = this.g, W = g.world.objs, at = net.map(i => [i, W.get(i)]).filter(e => e[1]), chests = at.filter(e => e[1].s), going = (id, q) => this.cans.reduce((s, c) => s + (c.id === id && c.q === q ? c.n : 0), 0);
+    for (const [i, o] of at) if (MACH[o.id] && o.out?.length) { const s = o.out[0], fit = e => this.takes(e[1], s.id) && room(e[1].s, s.id, s.q) >= s.n + going(s.id, s.q), c = chests.find(e => this.takes(e[1], s.id) > 1 && fit(e)) || chests.find(fit); if (c) { o.out.shift(); o.stuck = 0; this.send(i, c[0], s, live); return true; } }
+    for (const [i, o] of at) if (MACH[o.id] && (o.auto !== undefined || o.ord?.length) && (o.q?.length || 0) < 2) { const bags = chests.map(e => e[1].s), r = this.next(o, bags); if (r) { const src = chests.find(e => Object.keys(r.in).some(k => count([e[1].s], k)))?.[0] ?? chests[0][0], got = spend(bags, r.in); (o.q ||= []).push(r.i); if (live) this.send(src, i, { id: got[0].id, n: 0, q: 0 }, live); return true; } }
+    for (const [i, o] of at) if (o.w && OBJ[o.id].slots) for (let k = 0; k < OBJ[o.id].slots; k++) { const want = o.keep?.[k]; if (!want) continue; const s = o.w[k], full = 5; if (s && (s.id !== want || s.n >= full) || this.cans.some(c => c.to === i && c.slot === k)) continue; for (const [ci, c] of chests) { const idx = c.s.findIndex(e => e && e.id === want && (!s || (e.q || 0) === (s.q || 0))); if (idx < 0) continue; const e = c.s[idx], n = Math.min(e.n, full - (s?.n || 0)); e.n -= n; if (!e.n) c.s[idx] = null; this.send(ci, i, { id: want, n, q: e.q || 0 }, live, k); return true; } }
+    return false;
+  }
+  send(a, b, s, live, slot) { const c = { to: b, id: s.id, n: s.n, q: s.q || 0, slot }; if (!live) return this.land(c); const pts = this.route(a, b); if (!pts) return this.land(c); c.pts = pts; c.t = 0; this.cans.push(c); this.g.snd?.at('tube', pts[0][0], pts[0][1], 0.4); }
+  land(c) { if (!c.n) return; const g = this.g, o = g.world.objs.get(c.to); if (o?.s) { const left = add(o.s, c.id, c.n, c.q); if (left) g.spill(c.id, left, c.q, ...xz(c.to)); } else if (o?.w && c.slot !== undefined) { const s = o.w[c.slot]; if (s && (s.id !== c.id || (s.q || 0) !== c.q)) return g.spill(c.id, c.n, c.q, ...xz(c.to)); if (s) s.n += c.n; else o.w[c.slot] = { id: c.id, n: c.n, q: c.q }; (o._j ||= [])[c.slot] = g.time; } else g.spill(c.id, c.n, c.q, ...xz(c.to)); }
+  fly(dt) { for (let i = this.cans.length - 1; i >= 0; i--) { const c = this.cans[i]; c.t += dt * (this.g.st.tube ? 11 : 6.5) * (this.g.st.pipe ? 1.7 : 1); let L = 0; for (let k = 1; k < c.pts.length; k++) L += Math.hypot(c.pts[k][0] - c.pts[k - 1][0], c.pts[k][1] - c.pts[k - 1][1]); if (c.t >= L) { this.cans.splice(i, 1); this.land(c); this.g.view?.shake(...xz(c.to), this.g.time); } } }
+  // ---- Porter, who carries ----
+  short(o, k) { const id = o.keep?.[k] || o.w[k]?.id || o.was?.[k], s = o.w[k]; return id && (!s || s.id === id && s.n < 4) ? id : null; }
+  errand(lot = true) { const g = this.g, R = g.world.rooms.shop; for (let z = R.z0 - 1; z <= R.z1; z++) for (let x = R.x0; x <= R.x1; x++) { const o = g.world.obj(x, z); if (!o?.w || !OBJ[o.id].slots) continue; for (let k = 0; k < o.w.length; k++) { const id = this.short(o, k); if (!id) continue; const q = o.w[k]?.q; for (const [i, c] of g.world.objs) { if (!Array.isArray(c.s)) continue; const e = c.s.find(s => s && s.id === id && (q === undefined || (s.q || 0) === (q || 0))); if (e) return { to: [x, z], o, k, id, q: e.q || 0, from: xz(i), c, n: Math.min(e.n, 6 - (o.w[k]?.n || 0)) }; } } } return null; }
+  lifted(E) { const n = Math.min(E.n, count([E.c.s], E.id)); let left = n; E.c.s.forEach((s, i) => { if (left && s && s.id === E.id && (s.q || 0) === E.q) { const m = Math.min(left, s.n); s.n -= m; left -= m; if (!s.n) E.c.s[i] = null; } }); return n - left; }
+  dropped(E, n) { const s = E.o.w[E.k]; if (n && (!s || s.id === E.id && (s.q || 0) === E.q)) { if (s) s.n += n; else E.o.w[E.k] = E.q ? { id: E.id, n, q: E.q } : { id: E.id, n }; (E.o._j ||= [])[E.k] = this.g.time; } else if (n) this.g.putAway(E.id, n, E.q); }
+  porterAt() { const R = this.g.world.rooms.shop; for (let z = R.z0; z <= R.z1; z++) for (let x = R.x0; x <= R.x1; x++) { const o = this.g.world.obj(x, z); if (o?.id === 'porter') return [x, z]; } return null; }
+  porterAll() { if (!this.porterAt()) return 0; let n = 0, E; while (n < 90 && (E = this.errand())) { this.dropped(E, this.lifted(E)); n++; } return n; }
+  porter(dt, walk) { // he goes on foot, and is polite about corners
+    const at = this.porterAt(), g = this.g; if (!at) { this.man = null; return; } const M = this.man ||= { x: at[0] + 0.5, z: at[1] + 1.4, a: 0, ph: 0, st: 'wait', t: 1, n: 0 }; const go = (x, z) => { const p = walk(M.x, M.z, x, z); if (!p) return false; M.path = p; M.pi = 0; return true; };
+    if (M.st === 'wait') { M.v = 0; if ((M.t -= dt) > 0) return; M.t = 1.6; const E = this.errand(); if (!E) { if (Math.hypot(M.x - at[0] - 0.5, M.z - at[1] - 1.5) > 0.7) { if (go(at[0], at[1] + 1)) { M.st = 'home'; } } return; } M.E = E; if (!go(...E.from)) { this.dropped(E, this.lifted(E)); g.sound('shelve', ...E.to, 0.4); return; } M.st = 'fetch'; return; }
+    const w = M.path?.[M.pi]; if (w) { const dx = w[0] - M.x, dz = w[1] - M.z, l = Math.hypot(dx, dz), sp = 2.3; if (l < Math.max(0.12, sp * dt)) M.pi++; else { M.x += dx / l * sp * dt; M.z += dz / l * sp * dt; M.v = sp; M.ph += dt * sp * 5; const a = Math.atan2(dx, dz); M.a += Math.atan2(Math.sin(a - M.a), Math.cos(a - M.a)) * Math.min(1, dt * 9); } return; }
+    M.v = 0; if (M.st === 'home') { M.st = 'wait'; M.t = 1; return; } if (M.st === 'fetch') { M.n = this.lifted(M.E); M.hold = M.n ? M.E.id : null; if (!M.n || !go(...M.E.to)) { this.dropped(M.E, M.n); M.hold = null; M.st = 'wait'; M.t = 0.6; return; } M.st = 'bring'; g.sound('take', M.x, M.z, 0.5); return; } if (M.st === 'bring') { this.dropped(M.E, M.n); M.hold = null; M.st = 'wait'; M.t = 0.5; g.sound('shelve', M.x, M.z, 0.6); g.count('carried', M.n); }
+  }
+  flush() { if (this.man?.hold) { this.dropped(this.man.E, this.man.n); this.man = null; } for (const c of this.cans.splice(0)) this.land(c); }
+}

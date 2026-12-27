@@ -1,0 +1,141 @@
+// Somebody. Three things that you made, put together, with a spring in the middle, so that they get up.
+// What it holds is what it does. What it is built on is how it goes about it. What is on top is what it notices. And what the three of them are like, added up, is what it is like.
+import { ITEMS, OBJ, MACH, RECIPES } from 'slackwater/items.js';
+import { PAT, ware } from 'slackwater/wares.js';
+import { NAT, NKEYS } from 'slackwater/natures.js';
+import { Crew } from 'slackwater/crew.js';
+import { DOOR } from 'slackwater/world.js';
+import { SHORE } from 'slackwater/defs.js';
+import { LAMPS } from 'slackwater/curios.js';
+import { xz } from 'slackwater/works.js';
+import { count, take } from 'slackwater/bag.js';
+import { hash, clamp, rand, pick } from 'slackwater/math.js';
+// [what it does, how you would say so, the first thing it does when it gets up]
+export const HANDS = {
+  key: ['Sees to the machines', 'Empties what has finished, sets it off again, and winds up anybody who has run down.', 'It goes round every machine you have and touches each of them once, on the side.'],
+  knife: ['Brings in the garden', 'Picks what is ripe, and puts back whatever was there before.', 'It looks out of the window at the beans. The beans, very slightly, stand up straight.'],
+  flask: ['Waters the beds', 'Finds whatever is dry, and sees to it.', 'It tips a little on the floor, to see. It is satisfied with the floor.'],
+  ring: ['Goes out on the sand', 'Walks down when the sea goes out, and comes home with a sack.', 'It turns round twice, and then it is facing the sea.'],
+  charm: ['Keeps the animals company', 'Finds every one of them, every day, and says good morning.', 'Something with four legs has already come to see. They look at each other for a long time.'],
+  top: ['Amuses the queue', 'Spins a top on the floor by the counter. Nobody minds waiting.', 'It sets the top going on the bench, and looks up, to see if you saw.'],
+  flute: ['Plays in the street', 'Stands outside while you are open. People come down to see what it is.', 'It plays four notes. It appears to be thinking about a fifth.'],
+  fan: ['Fans the machines', 'Stands by whichever one is busy, and that one goes half as fast again.', 'It fans you, a little. You did look hot.'],
+  haft: ['Goes up on the hill', 'Walks up to the heath every morning, and comes home with wood and stone and whatever was under them.', 'It takes hold of the leg of the bench, and thinks about it, and lets go.'],
+  stick: ['Lights the lamps', 'Goes round at dusk. The harbour pays you for it, and people stay out later.', 'It holds its light up to your helmet, to see if there is anybody in.'],
+};
+export const BODY = {
+  box: ['Holds a great deal', 'Does three jobs at every stop, and brings twice as much home.', 0.235, 1.24], figure: ['Has knees', 'A third quicker on its feet than any of the others.', 0.275, 1.3], bell: ['You can hear it coming', 'People come down the street to see what it is.', 0.27, 1.25], clock: ['Keeps going', 'Runs twice as long on one winding.', 0.425, 1.12], cushion: ['Easy to have about', 'Everybody in the shop waits a little longer.', 0.165, 1.35],
+};
+export const HEAD = {
+  bowl: ['Nothing in it but good will', 'Learns twice as fast.', 0.2, 0.98], lantern: ['Can see in the dark', 'Works until midnight, and brings its own light.', 0, 0.8], mask: ['Has a face', 'People get fond of it. Everything it does is good for your name.', -0.03, 0.98], mirror: ['Notices things', 'What it handles is oftener a grade finer.', 0, 0.72], vane: ['Always knows where to go next', 'Does not stop to think between one job and another.', 0.02, 0.76], sky: ['Knows something', 'Every morning, it has put something by for you.', 0.02, 0.76],
+};
+export const SLOTS = [['h', 'In its hands', HANDS], ['b', 'Built on', BODY], ['t', 'On top', HEAD]], TIN = 36;
+// what it is like, and what that means
+export const TEMPERED = {
+  b: ['Cheerful', 'Now and then somebody gives it a penny.'], w: ['Kind', 'Whoever is waiting waits longer, for having seen it.'], s: ['Sweet-natured', 'It does your good name good.'], f: ['Gentle', 'It is easy on its spring, and runs for longer.'], q: ['Quick', 'It takes much less time over everything.'], l: ['Loud', 'It sings. The others keep up with it.'], d: ['Thoughtful', 'It often does a thing without using anything up.'],
+  c: ['Cool-headed', 'It sees to whatever is next door while it is there.'], a: ['Salt', 'It keeps finding things. Nobody has asked where.'], h: ['Sharp', 'Where there was one, it sometimes gets two.'], o: ['Old-fashioned', 'It takes trouble. Things come out finer.'], u: ['Quiet', 'It does not go to bed. It works all night, and you do not hear it.'], x: ['Peculiar', 'Now and then there are two of it.'],
+};
+// what it does when you stop to talk
+const SAYS = {
+  b: ['It has polished one of your buttons. Only the one.', 'It holds its arms out. You are meant to say how nice.', 'It is doing the same small dance as yesterday.'], w: ['It pats your hand. Its own hand is warm.', 'It has saved you a place, next to it, on the floor.', 'It has put a leaf on you, in case you were cold.'], s: ['It gives you a toffee. The toffee is a pebble.', 'It has drawn you, in the dust. You have a very big hat.', 'It bows to you, and then to the wall behind you.'], f: ['It leans on you a little.', 'It has gone round the edge of a snail, and is waiting for you to do the same.', 'It puts one finger on your sleeve, and takes it off again.'],
+  q: ['It has gone. No, it is behind you.', 'It is tapping its foot. It is not cross. That is only its foot.', 'It has finished listening before you started.'], l: ['BONG, it says.', 'It has something to tell you. It is telling the whole street.', 'It has learned a tune. It has learned the beginning of a tune.'], d: ['It looks at you for some time. You feel that you have been read.', 'It is thinking about the well.', 'It shows you a hole that it has found. It is a good hole.'], c: ['It nods, once.', 'It has seen worse.', 'It waits, politely, for you to have finished.'],
+  a: ['It has a shell for you. It has eleven shells for you.', 'It is dripping. It has not rained.', 'It smells of the end of the pier.'], h: ['It has straightened the thing that you had just put down.', 'It points at your shoe. There is something on your shoe.', 'It takes the measure of you, and writes it on its arm.'], o: ['It takes off its hat. It was not wearing a hat.', 'It shows you the right way to hold that. It is kind about it.', 'It has found out which was your grandmother\'s chair, and nobody is to sit in it.'], u: ['It says nothing, in a friendly way.', 'It puts a finger where its mouth would be.', 'You had not noticed that it was there. It had noticed you.'], x: ['It waves at somebody standing just beside you.', 'There were two of it a moment ago. They seem to have settled it between them.', 'It is casting the wrong shadow. It sees you looking, and changes it.'],
+};
+export const NAMES = ['Mr Button', 'Perhaps', 'Tuesday', 'Small Arthur', 'Nearly', 'The Other One', 'Crumpet', 'Margin', 'Mrs Hinge', 'Ampersand', 'Fetch', 'Elbow', 'Old Reliable', 'Bother', 'Pocket', 'Miss Wick', 'Ditto', 'Not Again', 'Halfpenny', 'The Deputy', 'Thimble', 'Mr Forthwith', 'Second Tuesday', 'Lodger'];
+export const LEARN = [0, 40, 130, 320], LEARNED = ['New to it', 'Getting the hang of it', 'Good at it', 'Somebody'];
+export const newSome = () => ({ on: [], keep: 10, log: {}, k: 0, told: 0 });
+const BYE = 3.2, OUTSIDE = [DOOR.x + 2, DOOR.z + 2], SEA9 = ['cockle', 'starfish', 'seaglass', 'seaglass', 'amber', 'coin', 'pearl', 'buttons'], KIND9 = [['cockle', 'primrose', 'coin', 'buttons', 'seaglass'], ['amber', 'spoons', 'honey', 'pearl', 'coin'], ['pearl', 'silver', 'clockwork', 'amber', 'ember'], ['gem1', 'riftglass', 'silver', 'pearl', 'clockwork']];
+export const someId = p => 's.' + p.map(e => e.id).join('|');
+
+export class Somebodies extends Crew {
+  constructor(g) { super(g); this.rd = {}; this.fanned = new Set(); }
+  get C() { return this.g.some9; }
+  open() { return this.g.plans.has('cradle9'); }
+  hold() { return Math.min(5, 1 + this.g.makerRank()); }
+  cradle() { if (this.crT !== this.g.day + ':' + Math.floor(this.g.time / 2)) { this.crT = this.g.day + ':' + Math.floor(this.g.time / 2); this.cr = null; for (const [i, o] of this.g.world.objs) if (o.id === 'cradle9') { this.cr = xz(i); break; } } return this.cr; }
+  // ---- what it is ----
+  sum(p) { const n = {}; for (const e of p) { const w = ware(e.id)?.ware; if (w) for (const k in w.n) if (w.n[k] > 0) n[k] = (n[k] || 0) + w.n[k] * (1 + (e.q || 0) * 0.15) * (w.m ? 1.25 : 1); } const L = Object.entries(n).sort((a, b) => b[1] - a[1] || NKEYS.indexOf(a[0]) - NKEYS.indexOf(b[0])); return { n, lead: L[0]?.[0] || 'u', k: clamp((L[0]?.[1] || 0) / 14, 0.4, 1.7) }; }
+  of(h) { return this.rd[h.id] ||= { ...this.sum(h.p), h: ITEMS[h.p[0].id].ware.p, b: ITEMS[h.p[1].id].ware.p, t: ITEMS[h.p[2].id].ware.p, mesh: someId(h.p) }; }
+  is(h, k) { const R = this.of(h); return R.lead === k ? R.k : 0; }
+  lvOf(h) { let i = 0; while (i < 3 && h.xp >= LEARN[i + 1]) i++; return i; }
+  skill(h) { return 1 + this.lvOf(h) * 0.9 + this.of(h).k * 0.7; }
+  max(h) { return TIN * (this.of(h).b === 'clock' ? 2 : 1) * (1 + this.is(h, 'f') * 0.7); }
+  up(h) { return h.w > 0 && !h.off; }
+  trait(h) { return this.sk9 ? this.of(h).b === 'box' ? 'strong' : this.is(h, 'q') ? 'quick' : '' : ''; }
+  pace(h) { return 2.7 / (1 + this.lvOf(h) * 0.2) / (1 + this.is(h, 'q') * 0.5) * (this.C.on.some(o => o !== h && this.up(o) && this.is(o, 'l')) ? 0.84 : 1) * (h.w < this.max(h) * 0.12 ? 1.6 : 1); }
+  // ---- making one, and taking it to bits ----
+  why(p) { const g = this.g; if (this.C.on.length >= this.hold()) return 'full'; if (!p.every(Boolean)) return 'parts'; if (!SLOTS.every(([, , T], i) => T[ware(p[i].id)?.ware?.p])) return 'wrong'; return count(g.works.bags(...(this.cradle() || [70, 46])), 'clockwork') < 1 ? 'spring' : ''; }
+  // Whoever calls these has already taken the parts out of wherever they were.
+  make(p, name) { const g = this.g, C = this.C; if (this.why(p) || !take(g.works.bags(...(this.cradle() || [70, 46])), 'clockwork', 1)) return null; const id = 'z' + ++C.k, used = new Set(C.on.map(h => h.n)), free = NAMES.filter(n => !used.has(n)), h = { id, n: (name || '').trim().slice(0, 22) || free[Math.floor(hash(C.k, g.seed, 9) * free.length)] || 'Somebody', p: p.map(e => ({ id: e.id, q: e.q || 0 })), w: 1, xp: 0, did: 0, d: g.day }; h.w = this.max(h); C.on.push(h); const c = this.cradle() || [70, 46], at = this.beside(...c, { x: c[0] + 0.5, z: c[1] + 1.5 }) || c; this.men[id] = { x: at[0] + 0.5, z: at[1] + 0.5, a: 0, ph: 0, v: 0, st: 'rise', t: 1.7, blink: 2, k: C.on.length }; g.count('somebody'); g.xp('maker', 60); g.refresh(); g.ui?.dirty(); return h; }
+  swap(h, i, id, q = 0) { if (!SLOTS[i][2][ware(id)?.ware?.p]) return false; const old = h.p[i], f = h.w / this.max(h); h.p[i] = { id, q }; delete this.rd[h.id]; h.w = f * this.max(h); this.g.give(old.id, 1, old.q || 0, 'quiet'); const m = this.men[h.id]; if (m) { m.job = m.path = null; m.t = 0.4; } this.g.keptT = -9; this.g.refresh(); this.g.ui?.dirty(); return true; }
+  apart(h) { const g = this.g; this.C.on = this.C.on.filter(o => o !== h); delete this.men[h.id]; delete this.rd[h.id]; for (const e of h.p) g.give(e.id, 1, e.q || 0, 'quiet'); g.give('clockwork', 1, 0, 'quiet'); g.keptT = -9; g.refresh(); g.ui?.dirty(); }
+  rename(h, n) { n = (n || '').trim().slice(0, 22); if (n) h.n = n; }
+  wind(h, m = this.men[h.id]) { const f = h.w / this.max(h); h.w = this.max(h); if (m) { m.wind = 1.15; if (m.st === 'stop') m.st = 'work'; } if (f <= 0) this.g.refresh(); return f; }
+  // ---- when, and how much ----
+  hours(h) { const R = this.of(h); if (R.h === 'stick') return [17, 24]; if (R.h === 'flute' || R.h === 'top') return [8.5, R.t === 'lantern' ? 24 : 21]; return [7, R.lead === 'u' ? 31 : R.t === 'lantern' ? 24 : 20]; }
+  due(h) { const [a, b] = this.hours(h), t = this.g.hour < 5 ? this.g.hour + 24 : this.g.hour; return !h.off && t >= a && t < b; }
+  stats(s) { for (const h of this.C.on) { if (!this.up(h)) continue; const R = this.of(h), l = 1 + this.lvOf(h) * 0.25; if (R.h === 'flute') s.foot += 0.1 * l; if (R.h === 'top') s.patience += 0.3 * l; if (R.h === 'stick') s.eve += 0.16 * l; if (R.b === 'bell') s.foot += 0.05; if (R.b === 'cushion') s.patience += 0.14; if (R.lead === 'w') s.patience += 0.2 * R.k; } }
+  // ---- finding something to do ----
+  jobs(h) {
+    const g = this.g, R = this.of(h), W = g.world, busy = Object.values(this.men).map(m => m.job?.i); if (R.h === 'knife') return super.jobs({ ...h, role: 'beds' }).filter(j => j.k !== 'water'); if (R.h === 'flask') return super.jobs({ ...h, role: 'beds' }).filter(j => j.k === 'water');
+    if (R.h === 'key') { const L = super.jobs({ ...h, role: 'works' }); for (const o of this.C.on) { const m = this.men[o.id]; if (o !== h && !o.off && m && o.w < this.max(o) * 0.3 && !busy.includes('w' + o.id)) L.push({ k: 'wind', i: 'w' + o.id, x: Math.floor(m.x), z: Math.floor(m.z), who: o, p: -1 }); } return L; }
+    if (R.h === 'charm') return g.pets.filter(p => p.fed !== g.day && !g.voy?.aboard && !busy.includes('p' + p.k)).map(p => ({ k: 'pat', i: 'p' + p.k, x: Math.floor(p.x), z: Math.floor(p.z), pet: p, p: 0 })); if (R.h === 'stick') return LAMPS.map(([x, z], i) => ({ k: 'lamp', i: 'l' + i, n: i, x, z, p: 0 })).filter(j => g.play.canLight(j.x, j.z) && !busy.includes(j.i)); return [];
+  }
+  store(id, n, q, x, z) { const g = this.g, h = this.h9; if (h && ITEMS[id]) { const R = this.of(h); if (q < 2 && ITEMS[id].tags.length && Math.random() < (R.t === 'mirror' ? 0.22 : 0) + this.is(h, 'o') * 0.24) q++; if (ITEMS[id].value < 500 && !ITEMS[id].furniture && Math.random() < this.is(h, 'h') * 0.16) { n++; this.bonus = id; } } return super.store(id, n, q, x, z); }
+  // One thing done. What it is like shows in how it comes out.
+  do(h, m, j, echo) {
+    const g = this.g, R = this.of(h); let ok = false; this.h9 = h; this.bonus = null; try {
+      if (j.k === 'wind') { if (j.who.w < this.max(j.who) * 0.7) { this.wind(j.who); g.sound('ratchet', j.x, j.z, 0.5); ok = true; } } else if (j.k === 'pat') { if (j.pet.fed !== g.day) { g.zoo.pat(j.pet); ok = true; } } else if (j.k === 'lamp') { if (g.play.canLight(j.x, j.z)) { g.life.light(j.n, 1); g.earn(3, 'job'); ok = true; } }
+      else { const seed = j.k === 'sow' && g.beds9[j.i]; ok = super.do({ ...h, role: R.h }, m, j); if (ok && Math.random() < this.is(h, 'd') * 0.22) { if (seed) super.store('s_' + seed, 1, 0, j.x, j.z); else if (j.k === 'feed') { const id = Object.keys(j.r.in).find(k => ITEMS[k]); if (id) super.store(id, 1, 0, j.x, j.z); } } }
+    } finally { this.h9 = null; } if (!ok) return false; h.did++; h.xp += R.t === 'bowl' ? 2 : 1; h.td = h.td?.[0] === g.day ? [g.day, h.td[1] + 1] : [g.day, 1]; if (this.lvOf(h) > (h.lv || 0)) { h.lv = this.lvOf(h); g.count('taught'); g.refresh(); if (!this.dark) { g.sound('level', m.x, m.z, 0.6); g.fx.ring(m.x, m.z, 0xffe27a, 1.4, 0.6); g.ui?.strip?.(`<span><i>${h.n}</i> ${h.lv > 2 ? 'is somebody, now' : 'is getting better at it'}.</span>`, 'new', 4200); } }
+    if (this.bonus && !this.dark) g.fx.text(m.x, 1.3, m.z, 'Two', { c: '#ffe27a', size: 15, life: 0.9 }); if (R.t === 'mask') g.shop.standing += 0.12; if (R.lead === 's') g.shop.standing += 0.14 * R.k; if (Math.random() < this.is(h, 'b') * 0.14) { const n = 2 + Math.floor(Math.random() * 5 + g.stage * 2); g.earn(n, 'job'); if (!this.dark) g.fx.text(m.x, 1.3, m.z, '+' + n, { c: '#ffe27a', size: 15, life: 0.9 }); } if (Math.random() < this.is(h, 'a') * 0.09) super.store(pick(SEA9), 1, 0, m.x, m.z);
+    if (!echo) { let more = (R.b === 'box' ? 2 : 0) + Math.round(this.is(h, 'c')); if (more && j.k !== 'wind' && j.k !== 'pat') for (const o of this.jobs(h).filter(o => o.k === j.k && Math.hypot(o.x - j.x, o.z - j.z) < 2.4).slice(0, more)) this.do(h, m, o, 1); if (Math.random() < this.is(h, 'x') * 0.2) { const L = this.jobs(h).filter(o => o.k !== 'wind'); if (L.length) { const o = pick(L); if (this.do(h, m, o, 1) && !this.dark) { m.twin = { x: o.x + 0.5, z: o.z + 1.1, t: 1.1 }; g.fx.ring(o.x + 0.5, o.z + 0.5, 0xb06ae0, 1.2, 0.5); } } } } return true;
+  }
+  sack9(h) { this.sk9 = 1; const got = this.of(h).h === 'haft' ? this.hill9(h) : super.sack9(h); this.sk9 = 0; const n = this.is(h, 'h') + this.is(h, 'a'); for (let i = 0; i < Math.round(n * 2); i++) { const id = pick(SEA9); got[id] = (got[id] || 0) + 1; } return got; }
+  // What there was, up there. Wood and stone, and rather better things once it knows its way about.
+  hill9(h) { const T = [['driftwood', 14], ['timber', 16], ['stone', 14], ['flint', 8], ['resin', 5], ['mushroom', 7], ['blackberry', 6], ['hazel', 5], ['bone', 3], ...(this.g.stage > 0 ? [['iron', 5], ['scrapbrass', 5]] : []), ...(this.g.stage > 2 ? [['silverore', 2], ['amber', 3]] : [])].filter(e => ITEMS[e[0]]), tot = T.reduce((a, e) => a + e[1], 0), got = {}; for (let i = Math.round(6 + this.lvOf(h) * 2.4 + (this.of(h).b === 'box' ? 5 : 0)); i > 0; i--) { let r = Math.random() * tot; for (const [id, w] of T) if ((r -= w) <= 0) { got[id] = (got[id] || 0) + 1; break; } } return got; }
+  roam9(h, m, dt, sp) { const g = this.g, W = g.world; m.bent = 0; if (!this.walk(m, dt, sp)) return; if ((m.t -= dt) > 0) { m.bent = m.z < 26 ? 1 : 0; return; } m.t = rand(1.4, 2.8); for (let k = 0; k < 8; k++) { const x = Math.floor(clamp(m.x + rand(-7, 7), 52, 84)), z = Math.floor(clamp(m.z + rand(-6, 5), 12, 25)); if (W.blockedFor(x, z)) continue; if (this.go(m, x, z)) { if (Math.random() < 0.5) g.sound('chop', m.x, m.z, 0.22); return; } } m.t = 3; }
+  empty(h, m) { const g = this.g; if (h.bagged === g.day) return; h.bagged = g.day; const got = this.sack9(h); let n = 0; this.h9 = h; for (const id in got) { this.store(id, got[id], g.finish?.(id) || 0, 68, 52); n += got[id]; } this.h9 = null; h.did += n; h.xp += n * (this.of(h).t === 'bowl' ? 2 : 1) * 0.6; h.td = [g.day, n]; this.C.log.sand = (this.C.log.sand || 0) + n; if (!this.dark) this.reportSack(h, h.n, got, n); }
+  cuppa() { }
+  // ---- where it stands ----
+  nest(k) { const c = this.cradle(), W = this.g.world; if (c) for (const [a, b] of [[0, 1], [1, 1], [-1, 1], [1, 0], [-1, 0], [0, 2], [1, 2], [-1, 2], [2, 1], [-2, 1]].slice(k).concat([[0, 1], [1, 0], [-1, 0], [0, -1]])) if (!W.blockedFor(c[0] + a, c[1] + b)) return [c[0] + a, c[1] + b]; return super.post({ role: 'works' }); }
+  post(h, m) {
+    const g = this.g, W = g.world, R = this.of(h), S = g.shop; if (g.fest?.live?.()) return [57 + (m.k % 4), 52 + (m.k % 3)]; if (R.h === 'flute') return OUTSIDE; if (R.h === 'stick') return [DOOR.x - 1, DOOR.z + 3]; if (R.h === 'ring') return [59, 57]; if (R.h === 'haft') return [68, 25]; if (R.h === 'top') { const q = S.till() && S.spotInLine(1); if (q) for (const [a, b] of [[1, 0], [-1, 0], [1, 1], [-1, 1], [2, 0], [0, 1]]) { const x = Math.floor(q[0]) + a, z = Math.floor(q[1]) + b; if (!W.blockedFor(x, z)) return [x, z]; } return [DOOR.x, DOOR.z - 1]; }
+    return super.post({ role: R.h === 'key' || R.h === 'fan' ? 'works' : R.h === 'charm' ? 'works' : 'beds' });
+  }
+  busiest(m) { let b = null, bs = -1; for (const [i, o] of this.g.world.objs) { if (!MACH[o.id] || !o.q?.length || o.stuck || MACH[o.id].passive) continue; const [x, z] = xz(i); if (!this.g.world.lot(x, z)) continue; const s = Math.min(600, (o.t || RECIPES[o.q[0]].t) + o.q.length * 60) - Math.hypot(x - m.x, z - m.z) * 8 + (m.fan === i ? 120 : 0) - (this.fanned.has(o) && m.fan !== i ? 900 : 0); if (s > bs) { bs = s; b = [i, x, z, o]; } } return b; }
+  update(dt) {
+    const g = this.g, dh = clamp(g.hour - (this.lh ?? g.hour), 0, 0.5); this.lh = g.hour; this.fanned.clear(); const fest = g.fest?.live?.(); for (const [k, h] of this.C.on.entries()) {
+      const R = this.of(h), on = this.due(h) || (fest && !h.off); let m = this.men[h.id]; if (!m) { const at = this.nest(k); m = this.men[h.id] = { x: at[0] + 0.5, z: at[1] + 0.5, a: 0, ph: k, v: 0, st: h.w <= 0 ? 'stop' : 'rest', t: rand(0.2, 1.4), blink: 3, k }; } m.k = k; m.v = 0; m.bent = 0; m.play = 0;
+      m.blink = m.blink < 0 ? rand(2, 5) : m.blink - dt; if (m.holdT > 0 && (m.holdT -= dt) <= 0) m.hold = null; if (m.say && (m.say.t -= dt) <= 0) m.say = null; if (m.twin && (m.twin.t -= dt) <= 0) m.twin = null; if (m.wind > 0) { m.wind -= dt; m.v = 0; continue; } if (m.st === 'rise') { if ((m.t -= dt) <= 0) { m.st = 'work'; m.t = 0.6; } continue; }
+      if (h.off || h.w <= 0) { if (h.w <= 0 && m.st !== 'stop') { m.st = 'stop'; m.job = m.path = null; g.refresh(); if (Math.hypot(g.player.x - m.x, g.player.z - m.z) < 14) g.sound('creak', m.x, m.z, 0.5); } if (h.w > 0 && h.off) { if (m.st !== 'home' && m.st !== 'rest') { m.st = 'home'; m.job = null; if (!this.go(m, ...this.nest(k))) m.st = 'rest'; } if (m.st === 'home' && this.walk(m, dt, 1.6)) m.st = 'rest'; } continue; }
+      const you = g.player, near = Math.hypot(you.x - m.x, you.z - m.z) < 3.4, eye = near && g.target?.kind === 'some9' && g.target.h === h; m.eye = eye ? (m.eye || 0) + dt : Math.max(0, (m.eye || 0) - dt * 2); if ((eye && m.eye < 4) || (near && m.say?.t > BYE - 1.6)) { m.v = 0; this.face(m, you.x, you.z, dt); m.up = 1; continue; } m.up = 0; const slow = h.w < this.max(h) * 0.12, sp = 1.75 * (R.b === 'figure' ? 1.35 : 1) * (1 + this.is(h, 'q') * 0.35) * (slow ? 0.55 : 1);
+      if (!on) { if (m.st !== 'home' && m.st !== 'rest') { m.st = 'home'; m.job = null; if (R.h === 'ring' || R.h === 'haft') this.empty(h, m); if (!this.go(m, ...this.nest(k))) { const n = this.nest(k); m.x = n[0] + 0.5; m.z = n[1] + 0.5; m.st = 'rest'; } } if (m.st === 'home' && this.walk(m, dt, sp)) m.st = 'rest'; continue; }
+      if (m.st === 'rest' || m.st === 'home') { m.st = 'work'; m.t = rand(0.1, 0.8); m.path = null; } h.w = Math.max(0, h.w - dh);
+      if (fest) { if (!m.at || m.at !== 'f' + g.day) { m.at = 'f' + g.day; this.go(m, ...this.post(h, m)); } if (this.walk(m, dt, sp)) { m.play = 1; this.face(m, 59.5, 49, dt); } continue; }
+      if (R.h === 'ring') { this.comb(h, m, dt, sp); continue; } if (R.h === 'haft') { this.roam9(h, m, dt, sp); continue; }
+      if (R.h === 'flute' || R.h === 'top') { const t = this.post(h, m); if (Math.hypot(t[0] + 0.5 - m.x, t[1] + 0.5 - m.z) > 0.6) { if (!m.path || m.pi >= m.path.length) this.go(m, ...t); } if (this.walk(m, dt, sp)) { m.play = 1; if (g.shop.open) { h.xp += dt * (R.t === 'bowl' ? 0.16 : 0.08); if (this.lvOf(h) > (h.lv || 0)) { h.lv = this.lvOf(h); g.refresh(); } } this.face(m, m.x + Math.sin(g.time * 0.4) * 0.5, m.z + 3, dt); if ((m.t -= dt) <= 0) { m.t = R.h === 'flute' ? rand(0.32, 0.9) : rand(2, 4); if (near || Math.hypot(you.x - m.x, you.z - m.z) < 13) { if (R.h === 'flute') { g.sound('whistle', m.x, m.z, 0.16, { pitch: pick([0.75, 0.84, 1, 1.12, 1.26]) }); g.fx.text(m.x + rand(-0.2, 0.3), 1.15, m.z, pick(['♪', '♫']), { c: '#f1e4c6', size: 16, life: 1.2 }); } else g.sound('hum', m.x, m.z, 0.12, { pitch: 1.4 }); } } } continue; }
+      if (R.h === 'fan') { if ((m.ft = (m.ft || 0) - dt) <= 0 || !m.fan) { m.ft = 4; const b = this.busiest(m); if (b && b[0] !== m.fan) { const at = this.beside(b[1], b[2], m); if (at && this.go(m, ...at)) { m.fan = b[0]; m.fx = [b[1], b[2]]; } } else if (!b) m.fan = null; } const o = m.fan && g.world.objs.get(m.fan); if (o?.q?.length && this.walk(m, dt, sp)) { this.fanned.add(o); m.play = 1; this.face(m, m.fx[0] + 0.5, m.fx[1] + 0.5, dt); h.xp += dt * (R.t === 'bowl' ? 0.16 : 0.08); if (this.lvOf(h) > (h.lv || 0)) h.lv = this.lvOf(h); if (Math.random() < dt * 3) g.fx.add({ x: m.x, y: 0.6, z: m.z, vx: (m.fx[0] + 0.5 - m.x) * 1.6, vy: 0.2, vz: (m.fx[1] + 0.5 - m.z) * 1.6, g: 0, life: 0.5, s: 2, c: 0xd8e8f0, k: 0 }); } else if (!o?.q?.length) { m.fan = null; if (this.walk(m, dt, sp) && (m.t -= dt) < 0) { m.t = rand(2, 5); if (Math.random() < 0.4) this.go(m, ...this.post(h, m)); } } continue; }
+      if (m.job) { const j = m.job; if (!this.walk(m, dt, sp)) continue; const tx = j.pet ? j.pet.x : j.x + 0.5, tz = j.pet ? j.pet.z : j.z + 0.5; if (j.pet && Math.hypot(tx - m.x, tz - m.z) > 1.8 && (j.n = (j.n || 0) + 1) < 5) { const at = this.beside(Math.floor(tx), Math.floor(tz), m); if (at && this.go(m, ...at)) continue; } this.face(m, tx, tz, dt); m.bent = 1; if ((m.t -= dt) > 0) continue; this.do(h, m, j); m.job = null; m.t = R.t === 'vane' ? 0 : 0.3; continue; }
+      if (!this.walk(m, dt, sp)) continue; if ((m.t -= dt) > 0) continue; m.t = R.t === 'vane' ? 0.35 : 1.4; const J = this.jobs(h).map(j => [j, Math.hypot(j.x + 0.5 - m.x, j.z + 0.5 - m.z) + j.p * 5]).sort((a, b) => a[1] - b[1]); let ok = false; for (const [j] of J.slice(0, 4)) { const at = j.k === 'sow' || j.o?.id === 'crop' ? this.beside(j.x, j.z, m) || [j.x, j.z] : this.beside(j.x, j.z, m); if (!at || !this.go(m, ...at)) continue; m.job = j; m.t = this.pace(h); ok = true; break; } if (!ok) { if (Math.random() < 0.3) this.go(m, ...this.post(h, m)); m.t = rand(1.5, 3); }
+    }
+  }
+  // ---- night, and the morning after ----
+  evening() { const g = this.g; this.dark = 1; if (!this.C.on.some(h => this.up(h) && this.of(h).h === 'fan' && this.of(h).lead === 'u')) this.fanned.clear(); try { for (const h of this.C.on) { if (!this.up(h)) continue; const R = this.of(h), [a, b] = this.hours(h), t = g.hour < 5 ? g.hour + 24 : g.hour, left = Math.min(h.w, clamp(b - Math.max(a, t), 0, 12)); h.w = Math.max(0, h.w - left); if (R.h === 'ring' || R.h === 'haft') { if (h.bagged !== g.day) this.empty(h, { x: 68, z: 52 }); } else if (left > 0) this.rush(h, Math.round(left * (3 + this.skill(h) * 1.4) * (1 + this.is(h, 'q') * 0.5))); } } finally { this.dark = 0; } }
+  dawn(note) {
+    const g = this.g, C = this.C, T = g.tempers9(); if (!this.open() && T >= 6 && g.stage >= 1) { g.plans.add('cradle9'); C.told = g.day; note('You came down in the night for a glass of water, and a thing that you had made was looking at you. You have drawn a cradle. It is only to see. There is a page for it at the workbench.', 'cradle9'); }
+    this.men = {}; this.lh = undefined; const down = []; for (const h of C.on) { if (h.w <= 0 && !h.off) down.push(h.n); if (this.up(h) && this.of(h).t === 'sky') { const L = KIND9[Math.min(3, Math.max(0, Math.floor(g.stage) - 1))].filter(i => ITEMS[i]), id = L[Math.floor(hash(g.day, C.on.indexOf(h), g.seed) * L.length)]; super.store(id, id === 'coin' ? 3 : 1, 0, 70, 46); note(`${h.n} had put something by for you: ${ITEMS[id].name.toLowerCase()}.`, id); } } if (down.length) note(`${down.length > 1 ? down.slice(0, -1).join(', ') + ' and ' + down[down.length - 1] + ' have' : down[0] + ' has'} run down. ${down.length > 1 ? 'They want' : 'It wants'} winding.`, 'clockwork'); C.log = {};
+  }
+  // ---- being looked at ----
+  targetAt(mx, mz) { let b = null, bd = 0.5; for (const h of this.C.on) { const m = this.men[h.id]; if (!m) continue; const d = Math.hypot(m.x - mx, (m.z - 0.22 - mz) * 0.8); if (d < bd) { bd = d; b = { kind: 'some9', h, x: m.x, z: m.z }; } } return b; }
+  poke(t) { const g = this.g, h = t.h, m = this.men[h.id]; if (!m) return; if (h.w < this.max(h) * 0.7) { const f = this.wind(h, m); g.sound('ratchet', m.x, m.z, 0.9); g.sound('ratchet', m.x, m.z, 0.7, { pitch: 1.2 }); g.fx.sparks(m.x, 0.7, m.z, 0xffe27a, 8, 0.5); g.xp('maker', 2); if (f <= 0) { m.say = { text: 'Its head comes up. It looks round to see who it was.', t: BYE + 1 }; g.fx.text(m.x, 1.3, m.z, '♥', { c: '#ffb0b8', size: 18 }); } return; } const L = SAYS[this.of(h).lead]; h.sy = ((h.sy ?? Math.floor(hash(g.day, 5) * L.length)) + 1) % L.length; m.say = { text: L[h.sy], t: BYE }; g.sound('tick2', m.x, m.z, 0.5); if (h.hi !== g.day) { h.hi = g.day; h.xp += 1; } }
+}
+
+export function extendSome(Game) {
+  const was = { refresh: Game.prototype.refresh, kept: Game.prototype.kept };
+  Object.assign(Game.prototype, {
+    refresh() { const s = was.refresh.call(this); if (this.somes && this.some9) this.somes.stats(s); return s; },
+    // A great thing goes on doing what it did, whatever it has been made part of.
+    kept(m) { was.kept.call(this, m); if (this.somes) for (const h of this.some9.on) if (this.somes.up(h)) for (const e of h.p) if (ITEMS[e.id]?.ware?.m) this.keptS.add(ITEMS[e.id].ware.m); return this.keptS.has(m); },
+  });
+}

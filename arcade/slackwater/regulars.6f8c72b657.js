@@ -1,0 +1,27 @@
+// The people who come back. Each has one face, a favourite thing, and something to give you once they are sure of you.
+import { ITEMS } from 'slackwater/items.js';
+export const REGS = {
+  hobb: { name: 'Hobb Tarrow', k: 'fisher', L: { skin: 0xd8a07c, hair: 'h_short', hc: 0xe8e0dc, beard: 'h_beard', hat: 'c_souwester', tc: 0xd8a02c, coat: 0x3e5a7a }, fav: ['rope', 'net', 'grog', 'biscuit'], says: 'Third generation. The first two are still out there.' },
+  mim: { name: 'Mim Pascoe', k: 'neighbour', L: { skin: 0xf0c8a8, hair: 'h_bun', hc: 0x9a96a4, hat: 'c_bonnet', tc: 0x7a3e4a, coat: 0x7a3e4a, dress: 1, basket: 1 }, fav: ['jam', 'candle', 'bread', 'waxtaper'], says: 'Buys for eleven. Lives alone.' },
+  dov: { name: 'Little Dov', k: 'child', L: { skin: 0xb07a58, hair: 'h_curls', hc: 0x2a2030, hat: null, coat: 0xc2453b, size: 0.7 }, fav: ['toyboat', 'marbles', 'puppet', 'soldier'], says: 'Is saving up for "a big one", and will not say of what.' },
+  brill: { name: 'Constance Brill', k: 'neighbour', L: { skin: 0x7a4e3c, hair: 'h_long', hc: 0x2a2030, hat: null, coat: 0x4a6a5a, dress: 1, specs: 1 }, fav: ['paper', 'ink', 'broadside', 'specs'], says: 'Teaches. Has been marking the same essay since spring.' },
+  sexton: { name: 'Old Gabriel', k: 'neighbour', from: 1, L: { skin: 0xe8b898, hair: 'h_short', hc: 0xe8e0dc, beard: 'h_tache', hat: 'c_cap', tc: 0x3a3a44, coat: 0x3a4a5a }, fav: ['oil', 'hymnal', 'waxtaper', 'soap'], says: 'Digs the graves. Business is slow, and he minds.' },
+  vane: { name: 'Bosun Vane', k: 'sailor', from: 1, L: { skin: 0x5a3a30, hair: 'h_short', hc: 0x2a2030, hat: 'c_sailor', tc: 0xf0ece4, coat: 0x2e4070, size: 1.08 }, fav: ['grog', 'compass', 'gansey', 'sailorbox'], says: 'Has been told the ship sails tonight, every night, for nine years.' },
+  ash: { name: 'Pilgrim Ash', k: 'pilgrim', from: 1, L: { skin: 0xd8a07c, hat: 'c_hood', tc: 0x6a5a6a, coat: 0x6a5a6a }, fav: ['eye', 'candle', 'honey', 'worrystone'], says: 'Walking to the Light. Has reached it several times.' },
+  mossop: { name: 'Mrs Mossop', k: 'neighbour', from: 1, L: { skin: 0xf0c8a8, hair: 'h_bun', hc: 0xd8a860, hat: 'c_sunhat', tc: 0xe8d8a8, coat: 0x8a6a4a, dress: 1, basket: 1, size: 1.06 }, fav: ['gourd', 'pie', 'honeycake', 'tart'], says: 'Judges the cake at the fair. Has never declared a winner.' },
+  lisle: { name: 'The Honourable Lisle', k: 'gentry', from: 2, L: { skin: 0xf0c8a8, hair: 'h_short', hc: 0xa8683a, hat: 'c_top', tc: 0x34303c, coat: 0x5a2c44, scarf: 0xe8c060, size: 1.1 }, fav: ['necklace', 'rosewater', 'lowtide', 'cutlery'], says: 'Is here for the air, and has been for thirty years.' },
+  oke: { name: 'Professor Oke', k: 'collector', from: 2, L: { skin: 0x7a4e3c, hair: 'h_short', hc: 0x9a96a4, beard: 'h_beard', hat: null, coat: 0x34443a, specs: 1 }, fav: ['riftglass', 'nautilus', 'scrimshaw', 'float'], says: 'Writing a book about the tide. The tide has asked to see a draft.' },
+  dame: { name: 'Dame Ottiline', k: 'gentry', from: 2, L: { skin: 0xe8b898, hair: 'h_bun', hc: 0xe8e0dc, hat: 'c_veil', tc: 0x5a4a6a, coat: 0x2c3a5a, dress: 1 }, fav: ['musicbox', 'greyamber', 'shawl', 'clock'], says: 'Buries one husband a year. It is always the same one.' },
+  long: { name: 'The One Who Counts', k: 'tall', from: 2, L: { tall: 1 }, fav: ['coin', 'eye', 'pearl', 'tidewatch'], says: 'It has counted your shelves. It has counted you. It seems satisfied.' },
+};
+export const BOND = [4, 10, 20]; // purchases until they say so
+// What they do about it: something the first time, something better the second, and the third is a custom of the house.
+const GIFT = { hobb: ['net', 'anchor'], mim: ['jam', 'teatable'], dov: ['marbles', 'crabcrown'], brill: ['paper', 'bookcase'], sexton: ['oil', 'somebody'], vane: ['grog', 'shipwheel'], ash: ['candle', 'fanlight'], mossop: ['honey', 'palm'], lisle: ['pearl', 'mirror'], oke: ['nautilus', 'orrery'], dame: ['buttons', 'piano'], long: ['gem1', 'smallrift'] };
+export const bondOf = n => { let b = 0; while (b < 3 && n >= BOND[b]) b++; return b; };
+export const favOf = (c, id) => !!c.reg && (REGS[c.reg].fav.includes(id) || c.tea === id);
+// Who might walk in just now, if it is going to be somebody you know.
+export function someone(g, night) { const here = new Set(g.shop.cust.map(c => c.reg)), L = Object.keys(REGS).filter(id => { const R = REGS[id]; return (R.from || 0) <= g.stage && !here.has(id) && g.regs[id]?.day !== g.day && (R.k === 'tall') === !!night && !(R.k === 'child' && g.hour > 18); }); return L.length ? L[Math.floor(Math.random() * L.length)] : null; }
+export function bought(g, c, items) {
+  const id = c.reg, R = REGS[id], r = g.regs[id] ||= { n: 0, day: 0 }, was = bondOf(r.n); r.n += 1 + (items.some(i => R.fav.includes(i.id)) ? 1 : 0); r.day = g.day; const cup = !r.tea && items.find(i => ITEMS[i.id].blend && g.shop.taste(c.k, i.id) > 0.8); if (cup) { r.tea = c.tea = cup.id; g.ui?.note(`${R.name} has decided that ${ITEMS[cup.id].name} is theirs. They will be back for it.`); g.sound('heart'); g.count('taken'); } const b = bondOf(r.n); if (b <= was) return null;
+  g.sound('heart'); if (b < 3) { const it = GIFT[id][b - 1], n = ITEMS[it].furniture ? 1 : Math.max(1, Math.min(5, Math.round(60 / Math.max(6, ITEMS[it].value)))); if (ITEMS[it].furniture) { g.attic[it] = (g.attic[it] || 0) + 1; } else g.give(it, n, 0, 'gift'); return { id, b, it, n }; } g.customs.picks++; return { id, b };
+}

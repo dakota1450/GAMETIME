@@ -1,0 +1,82 @@
+// The makers' table. Once a season the town says what sort of thing it is in the mood for, and four other people think they can do it better than you.
+// Everybody is marked by the same rule, and everybody's things are really made of what they say they are made of.
+import { ITEMS } from 'slackwater/items.js';
+import { PAT, MARVEL, ware } from 'slackwater/wares.js';
+import { seasonOf, yearOf, festDay, dayIn, WEEK } from 'slackwater/season.js';
+import { hash, clamp } from 'slackwater/math.js';
+const T = (t, say, w, no = '') => ({ t, say, w: Object.fromEntries([...w.matchAll(/([a-z])(\d)/g)].map(m => [m[1], +m[2]])), no: [...no] });
+// four for each season, so that nobody can say that they knew
+export const THEMES = [
+  T('Something in a hurry', 'It has been a long winter. We should like to see something get a move on.', 'q2b1', 'u'), T('Something to wake the street', 'Half of them are still asleep. It ought to be heard from the pier, and it ought to feel like an open window.', 'l2c1', 'f'), T('Something for a small person', 'Four new babies since Rust. It must be kind, and it must not have corners.', 's2f1', 'h'), T('Something glad to be out of the water', 'The boats go in today. Bring us something that came out, and is pleased about it.', 'a2b1', 'd'),
+  T('Something to keep cool with', 'Nobody has slept since Tuesday. We want something that feels like the inside of a church.', 'c2u1', 'w'), T('Something that shows off', 'It is the one week of the year with any light in it. Let us see it bounce off something, hard.', 'b2h1', 'u'), T('Something to eat outdoors with', 'It need not be food. It ought to make you think of an afternoon with jam in it.', 's2w1', 'c'), T('Something for a hot night', 'For when you can hear the whole town through the window, and the sea underneath it.', 'l2d1', 'c'),
+  T('Something your grandmother had', 'We do not mean old-fashioned. We mean old, and warm down one side from being near her.', 'o2w1', 'q'), T('Something with an edge on it', 'The evenings are drawing in, and tempers with them.', 'h2o1', 's'), T('Something to think about', 'Nothing jolly. There is a time for jolly. Something that goes down a long way, and does not remark upon it.', 'd2u1', 'b'), T('Something for the hearthrug', 'It is to be put in front of a fire and be in nobody\'s way.', 'w2f1', 'h'),
+  T('Something for the small hours', 'It is three in the morning, and you are the only one up. What would you want in the room?', 'u2d1', 'l'), T('Something that nobody can explain', 'It is the end of the year. We have been explaining things since Thaw.', 'x2o1', 's'), T('Something for cold hands', 'It is to be picked up by somebody who has just come in, and not put down again for some time.', 'w2s1', 'h'), T('Something that has seen a ghost', 'Everyone will be telling stories. We want one that has been in one.', 'x2c1', 'w'),
+];
+// What the others bring. id is a real design; the words are theirs.
+const R = (id, n, job, lv, L, out, E) => ({ id, n, job, lv, L, out, E: E.map(([w, t, say]) => ({ w, t, say })) });
+export const RIVALS = [
+  R('slype', 'Mr Auberon Slype', 'Slype and Daughter, by appointment', 9, { skin: 0xf0c8a8, hair: 'h_short', hc: 0x2a2030, beard: 'h_tache', hat: 'c_top', tc: 0x3a2c4a, coat: 0x3a2c4a, scarf: 0xf0e6d4, size: 1.14 }, 'He has a card that says so.', [
+    ['w.stick.silver.glass.sunstone.gild', 'Dawn, Interpreted', 'One does not light it. One is lit.'], ['w.bowl.silver.glass.ice.freeze', 'Winter, by Appointment', 'It has been kept in its own carriage.'], ['w.mask.silver.cotton.riftglass.rift', 'A Face One Might Wear', 'I shall not be drawn on whose.'], ['w.knife.steel.bone.fossil2.grave', 'Candour', 'It is not for bread.'], ['w.cushion.cotton.sailcotton.down.pad', 'Repose', 'I am told that it is comfortable.'], ['w.bell.brass.wire.stormjar.bells', 'An Announcement', 'The Palace has the other one.'], ['w.fan.cotton.silver.rosewater.sugar', 'A Blush', 'One waves it at oneself.'], ['w.ring.silver.nautilus.salt.brine', 'The Sea, Considered', 'I have been to the sea. I found it large.'],
+    ['w.box.blackoak.silver.oldcod.ink', 'Provenance', 'The contents are a matter of record.'], ['w.vane.steel.wire.spring.wind', 'Haste, at Rest', 'It points to where one ought to be.'], ['w.bowl.amber.brass.honey.wax', 'Hearth, after a Fashion', 'I understand that people have them in kitchens.'], ['w.figure.bone.cotton.worrystone.muffle', 'Nobody, Seated', 'He took a great deal of finding.'], ['w.flask.bluejohn.silver.ink.ink', 'The Bottom of It', 'Do not take out the stopper. There is no reason. Do not.']]),
+  R('ivo', 'Ivo', 'the smith', 7, null, 'He has made it very large, so that you can see what he means.', [
+    ['w.bell.iron.sheet.squib.bells', 'IT IS A DOORBELL', 'You will not need the door!'], ['w.knife.scrapiron.bone.seacoal.fire', 'FOR TOAST', 'You do not want a fire! It IS the fire!'], ['w.top.brass.iron.spring.wind', 'IT WILL NOT STOP', 'It has been going since Tuesday! I cannot get it off the bench!'], ['w.box.iron.brass.spoons.oiled', 'A BOX OF SPOONS', 'It is so that you know where they are!'], ['w.stick.brass.iron.candle.polish', 'A VERY GOOD CANDLESTICK', 'It holds up the candle! What else do you want it to do!'], ['w.key.iron.brass.flint.grave', 'A KEY', 'I do not know what to! I never do!']]),
+  R('bettany', 'Bettany Crake', 'the shipwright', 6, null, 'There is a pencil behind her ear, and another in the thing.', [
+    ['w.figure.timber.rope.salt.oiled', 'A man in a boat', 'I have left off the boat. I did not want to alarm anybody.'], ['w.bowl.driftwood.cork.kelp.brine', 'A bowl that floats', 'It is a bowl. It just happens to float. A lot of things happen to float.'], ['w.cushion.sailcloth.rope.down.pad', 'So as not to sit on nails', 'I have sat on it. I can feel nothing. It is very strange.'], ['w.top.cork.bone.cockle.plain', 'It goes round in the bath', 'Not a boat. I should like that written down.'], ['w.box.blackoak.iron.smokedfish.smoke', 'My father\'s lunch', 'He never had the box. I thought he ought to have had the box.'], ['w.charm.hazel.rope.honey.wax', 'For over the bunk', 'It is for people who are away.']]),
+  R('mossop', 'Mrs Mossop', 'number nine', 5, { skin: 0xf0c8a8, hair: 'h_bun', hc: 0xd8d0d4, coat: 0x8a5a6a, dress: 1, over: 'w_apron', oc: 0xf0e6d4, size: 0.92 }, 'It is still warm. It ought not to be warm.', [
+    ['w.cushion.cotton.sailcotton.rosewater.scent', 'My cushion', 'It is only my cushion. I have another cushion.'], ['w.bowl.clay.cockle.jam.sugar', 'For the birds', 'They will not go near it. They stand round it in a ring.'], ['w.charm.bone.cotton.mint.freeze', 'For a headache', 'You put it on the headache.'], ['w.fan.paper.hazel.daisy.plain', 'I had some paper left', 'Is it a fan? Well, then.'], ['w.stick.clay.glass.henegg.wax', 'A light for the stairs', 'It has come out rather like Mr Mossop.'], ['w.figure.clay.hazel.fossil4.smoke', 'Mr Mossop', 'I did not mean him to look like that. He did look like that.']]),
+];
+export const DAUGHTER = { n: 'Isolde Slype', L: { skin: 0xf0c8a8, hair: 'h_bun', hc: 0xc8582c, coat: 0x5a4a3a, over: 'w_apron', oc: 0x8a7a6a, specs: 1, size: 0.96 } };
+// What happens the first four times that you finish above him.
+export const SLY = [null,
+  { t: '"Charming," says Mr Slype.', p: ['He looks at your card for some time. "Local," he says, and puts it in his pocket.', 'The girl who carries his cases looks at your card too, over his elbow, for rather longer.'] },
+  { t: '"I was told that it would be jam."', p: ['Mr Slype says this to nobody. Behind him, the girl with the cases laughs, and turns it into a cough.', 'She has burns on her fingers, the small round sort that you get from solder. He has none at all.'] },
+  { t: 'She is putting them back in the cases', p: ['She wraps each one as though she knew where it would break. You ask her which is the best. She tells you, and it is not the one he brought.', '"He says that nobody would look at them," she says, "if they knew." Then he calls her, and she goes.'] },
+  { t: 'She comes back by herself', p: ['They have started to put the chairs away. "They are mine," she says. "All of them. Since I was nine. He cannot draw a circle."', 'She has a file with her, worn down to the shape of a thumb. She would like you to have it, because you will know what to do with it, and because she is going to buy a new one. With her own money. With her own name on the case.'], file: 1 },
+];
+export const newShow = () => ({ day: 0, n: 0, won: 0, beat: 0, seen: {}, best: null, last: null, rib: {} });
+const QL = [[9, 'That is the very thing. I have crossed out the rest of the list.'], [7, 'That is what we asked for, more or less, and I have been asking for things for forty years.'], [5, 'One can see how one might get there from here.'], [3, 'It is a thing. I will give you that it is a thing.'], [0, 'Did anybody read you the notice?']], ML = [[9, 'I put the glass on it, and I could not find where you had stopped.'], [7, 'Whoever did this did it twice, and threw the first one away.'], [5, 'It will hold together. Things have been said about me, and that is not one of them.'], [0, 'It would not last a winter up my stairs.']], WL = [[9, 'I have NEVER seen one. I have never seen anything LIKE one. Can I hold it.'], [7, 'It is not like the other ones. I would swap for it. I would swap a crab.'], [5, 'There was one a bit like it, only it was on fire.'], [0, 'I have SEEN that one.']];
+export const word = (L, n) => L.find(e => n >= e[0])[1], JUDGES = [['quill', 'Is it what we asked for?', QL], ['marl', 'Is it well made?', ML], ['wren', 'Has she ever seen one?', WL]];
+// ---- the marks, out of ten and ten and ten ----
+export function marks(id, q, th, o = {}) {
+  const w = ITEMS[id]?.ware; if (!w) return [1, 1, 1]; const W = Object.entries(th.w), sum = W.reduce((s, e) => s + e[1], 0), x = W.reduce((s, [k, v]) => s + v * Math.min(1, (w.n[k] || 0) / 6), 0) / sum - th.no.reduce((s, k) => s + Math.min(0.5, (w.n[k] || 0) / 8), 0);
+  const at = PAT[w.p].at, work = o.skill ?? [4, 6, 8][q || 0] + (at >= 20 ? 1 : 0) + (at >= 40 ? 1 : 0), M = w.m && MARVEL[w.m]; let odd = 2 + (o.seen ? 0 : 2) + (!o.sold ? 2 : o.sold < 5 ? 1 : 0) + (M ? M.great ? 5 : 3 : 0) + ((w.n.x || 0) >= 3 ? 2 : 0) + (w.t !== 'plain' ? 1 : 0); if (o.seen) odd = Math.min(3, odd); return [clamp(Math.round(1 + 9 * x), 1, 10), clamp(Math.round(work), 1, 10), clamp(odd, 1, 10)];
+}
+export function extendShow(Game, Shop, Fest) {
+  const was = { refresh: Game.prototype.refresh, wareDawn: Game.prototype.wareDawn, demand: Shop.prototype.demand, dress: Fest.prototype.dress, use: Fest.prototype.use, draw: Fest.prototype.draw };
+  Object.assign(Game.prototype, {
+    // The next thing they will want, and when.
+    theme9(day = this.day) { const s = seasonOf(day), y = yearOf(day); return THEMES[s * 4 + (Math.floor(hash(s, 71, this.seed) * 4) + y) % 4]; },
+    themeIn() { return WEEK - dayIn(this.day); },
+    showOpen() { return festDay(this.day) && this.hour >= 16 && this.hour < 22.6; }, showDone() { return this.show9.day === this.day; },
+    // Who has brought what. They do not all read the notice.
+    field9(day = this.day) {
+      const th = this.theme9(day), y = yearOf(day), s = seasonOf(day), S = this.show9; return RIVALS.map((r, i) => {
+        const rated = r.E.map((e, k) => { ware(e.w); return { e, k, m: marks(e.w, 1, th)[0] }; }), best = [...rated].sort((a, b) => b.m - a.m || a.k - b.k), pickd = r.id === 'slype' ? best[0] : hash(i, s + y * 4, this.seed) < 0.45 ? best[0] : rated[Math.floor(hash(i, s + y * 4, this.seed + 3) * rated.length)], free = r.id === 'slype' && S.beat >= 4;
+        const P = marks(pickd.e.w, 1, th, { skill: Math.min(10, r.lv + (free ? 1 : 0) + (y > 1 ? 1 : 0)), sold: r.id === 'slype' ? 9 : hash(i, y, 5) * 8, seen: 0 }); if (r.id === 'slype' && !free) P[2] = Math.min(P[2], 4 + Math.min(2, S.beat)); return { who: r.id, n: free ? DAUGHTER.n : r.n, job: free ? 'Isolde Slype, by herself' : r.job, L: free ? DAUGHTER.L : r.L, id: pickd.e.w, t: free ? pickd.e.t.replace(/, (Interpreted|by Appointment|Considered|after a Fashion|at Rest|Seated)$/, '') : pickd.e.t, say: free ? 'I made this. That is all I was going to say.' : pickd.e.say, m: P, sum: P[0] + P[1] + P[2] };
+      });
+    },
+    // Put it on the table. You get it back.
+    enter9(id, q = 0) {
+      const S = this.show9; if (!this.showOpen() || this.showDone() || !ITEMS[id]?.ware) return null; const th = this.theme9(), rows = this.field9(), m = marks(id, q, th, { seen: S.seen[id], sold: this.wares9.des[id]?.s || 0 }), me = { me: 1, n: 'You', id, q, t: ITEMS[id].name, m, sum: m[0] + m[1] + m[2] }; rows.push(me); const ord = [...rows].sort((a, b) => b.sum - a.sum || (b.me ? 1 : 0) - (a.me ? 1 : 0)); ord.forEach((r, i) => { r.pl = i + 1; });
+      const pl = me.pl, k = Object.entries(th.w).sort((a, b) => b[1] - a[1])[0][0], coin = Math.round((160 + 210 * this.stage) * [0, 1, 0.55, 0.3, 0.1, 0.1][pl]), mk = [0, 3, 2, 1, 0, 0][pl], rk = this.makerRank(), s = seasonOf(this.day), got = []; S.day = this.day; S.n++; S.seen[id] = this.day; this.earn(coin, 'fest'); this.asks9.marks += mk; this.shop.standing += [0, 14, 7, 3, 1, 1][pl]; this.xp('maker', [0, 90, 50, 30, 15, 15][pl]); this.xp('keeper', 15); this.count('shows9');
+      if (pl === 1) { S.won++; this.count('showwins'); S.best = { id, till: this.day + WEEK }; if (!S.rib[s]) { S.rib[s] = this.day; this.attic['ribbon' + s] = (this.attic['ribbon' + s] || 0) + 1; got.push('ribbon' + s); } this.give('jar_' + k, 2, 0, 'gift'); got.push('jar_' + k); } else if (pl === 2) { this.give('jar_' + k, 1, 0, 'gift'); this.give('rosette', 1, 0, 'gift'); got.push('rosette', 'jar_' + k); } let sly = 0; if (pl < rows.find(r => r.who === 'slype').pl) { S.beat++; if (SLY[S.beat]) sly = S.beat; } const r2 = this.makerRank(); this.refresh(); S.last = { d: this.day, id, q, pl, th: th.t }; this.ui?.dirty(); return { rows, me, pl, coin, mk, got, sly, th, rank: r2 > rk ? r2 : 0 };
+    },
+    refresh() { const s = was.refresh.call(this); if (this.show9?.beat >= 4) { s.fine += 0.07; s.superb += 0.08; } return s; },
+    wareDawn(note) {
+      was.wareDawn.call(this, note); const d = dayIn(this.day), t = this.theme9(); if (!this.wares9.n && this.stage < 1) return; if (d === 1) note(`The makers' table wants ${low(t.t)} this season. It is judged on the last night, in the square.`, 'jobcard'); else if (d === WEEK - 1) note(`Tomorrow night, on the makers' table: ${low(t.t)}. Mr Slype has taken rooms.`, 'jobcard'); else if (d === WEEK) note(`The makers' table is in the square from four. They want ${low(t.t)}.`, 'jobcard'); if (this.show9.best && this.show9.best.till <= this.day) this.show9.best = null;
+    },
+  });
+  Object.assign(Shop.prototype, { demand(id) { const b = this.g.show9?.best; return was.demand.call(this, id) * (b && b.id === id ? 1.35 : 1); } });
+  Object.assign(Fest.prototype, {
+    dress() { was.dress.call(this); const W = this.g.world; if (!W.obj(...TABLE) && !W.obj(TABLE[0] + 1, TABLE[1])) { W.setObj(...TABLE, { id: 'mtable' }); W.setObj(TABLE[0] + 1, TABLE[1], { id: 'mtable2' }); } this.spots = null; },
+    use(t, d) { if (d.use === 'makers') { this.g.ui?.open('fest', { what: 'makers' }); return true; } return was.use.call(this, t, d); },
+    draw(r, v, t, see, folk) {
+      was.draw.call(this, r, v, t, see, folk); if (this.k < 0 || !see(TABLE[0] + 1, TABLE[1])) return; const g = this.g, S = g.show9; if (g.hour < 16 || g.hour >= 23) return; if (this.fd !== g.day + ',' + S.beat) { this.fd = g.day + ',' + S.beat; this.fl = g.field9(); } const L = this.fl.map(f => f.id); if (S.last?.d === g.day) L.splice(2, 0, S.last.id); L.forEach((id, i) => { const x = TABLE[0] + 1 + (i - (L.length - 1) / 2) * 0.37; r.draw(ITEMS[id].mesh, M3(x, 0.47, TABLE[1] + 0.5 + (i % 2) * 0.07, 0.25 + 0.2 * Math.sin(i * 2.2)), 214 + i); });
+      const sy = this.fl[0]; folk(r, DAUGHTER.L, TABLE[0] + 2.75, TABLE[1] + 0.75, -0.5 + 0.1 * Math.sin(t * 0.7), 0, 0, t, { id: 224, blink: (t * 0.29) % 1 < 0.03, look: -0.5, nod: 0.2 }); if (S.beat < 4) folk(r, sy.L, TABLE[0] + 2.45, TABLE[1] - 0.05, 0.15 * Math.sin(t * 0.4), 0, 0, t, { id: 222, blink: (t * 0.23 + 0.4) % 1 < 0.03, look: 0.3 * Math.sin(t * 0.5) });
+    },
+  });
+}
+const low = s => s[0].toLowerCase() + s.slice(1);
+import { M } from 'slackwater/math.js';
+const M3 = (x, y, z, ry) => M.trs(x, y, z, ry, 0, 0, 0.86);
+export const TABLE = [50, 51];

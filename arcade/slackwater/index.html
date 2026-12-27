@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slackwater</title>
+<meta name="description" content="Once a day the sea walks out and leaves its pockets on the sand. Pick them, make something of them, and sell it from your own shop.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23160e1e'/%3E%3Ccircle cx='8' cy='7' r='5.4' fill='%23e39a2a'/%3E%3Ccircle cx='8' cy='7' r='3' fill='%2317466a'/%3E%3Cpath d='M3 13h10' stroke='%23c26a2a' stroke-width='2'/%3E%3Cpath d='M6.4 5.6l1.6-1' stroke='%23eaf4e2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.eeeb0e12ca.css">
+<style>.arcade-return {
+  display:inline-flex;align-items:center;justify-content:center;gap:.38em;
+  border:1px solid #f1ca84aa;border-radius:2em;line-height:1;
+  text-decoration:none;color:#ffe7b3;background:#0b2222e8;white-space:nowrap;
+}
+.arcade-return:hover,.arcade-return:focus-visible {background:#7e291c;color:white;outline:2px solid #ffde8b}
+.arcade-return svg {fill:currentColor;flex:none}
+#title .arcade-return {order:-1;height:var(--bar);padding:0 18px;font:23px var(--engr)}
+#title .arcade-return svg {width:20px;height:20px;stroke:none}
+.wide-phone #title .arcade-return,.portrait #title .arcade-return {width:var(--bar);padding:0}
+.wide-phone #title .arcade-return span,.portrait #title .arcade-return span {display:none}
+.wide-phone #title .arcade-return svg,.portrait #title .arcade-return svg {width:38%;height:38%}
+.harbour .coverTools .arcade-return {
+  font:650 clamp(14px,1.5vw,22px)/1 var(--label);text-transform:uppercase;
+  min-height:39px;padding:0 .72em;background:#12252b
+}
+.harbour .coverTools .arcade-return svg {width:1.06em;height:1.06em}
+@media(max-aspect-ratio:9/10), (max-height:500px) {
+  .harbour .coverTools .arcade-return {min-width:34px;min-height:34px;padding:0}
+  .harbour .arcade-return span {display:none}
+}
+@media(max-width:380px) {
+  .harbour .coverTools {gap:4px}
+  .harbour .coverTools .academyDoor {font-size:14px}
+}
+
+/* Both seaside and underground titles fill the left, so the exit sits above it and leaves with the title. */
+#title + .arcade-return {
+  display:none;position:fixed;z-index:5;left:2.4vw;top:max(1rem,env(safe-area-inset-top));
+  height:max(2.5rem,38px);padding:0 max(1rem,14px) .1rem;font:max(1.35rem,18px)/1 Pirata,Georgia,serif
+}
+.titling:not(.open) #title + .arcade-return {display:inline-flex}
+#title + .arcade-return svg {width:max(1rem,14px);height:max(1rem,14px)}
+
+/* Blacktide opens directly to the bid, so the exit sits beside the log. */
+#board header .arcade-return {
+  pointer-events:auto; width:48rem;height:48rem;margin-right:8rem;
+  border-radius:50%;color:var(--gold);box-shadow:inset 0 0 0 3px #0d1719
+}
+#board header .arcade-return svg {width:48%;height:48%}
+#board header .arcade-return span {display:none}
+#board header #brand {margin-right:auto}
+@media(max-aspect-ratio:11/10) {
+  #board header .arcade-return {width:36rem;height:36rem;margin-top:4rem;margin-right:5rem}
+}
+</style></head>
+<body class="titling">
+<svg width="0" height="0" aria-hidden="true"><filter id="cut" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="cutsm"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<canvas id="c" tabindex="0" aria-label="Slackwater game view"></canvas>
+<div id="over"></div>
+<div id="hud">
+  <div id="vitals"><canvas id="tide" width="220" height="66"></canvas><div id="when"></div><div id="purse"><img alt=""><b>0</b><span></span></div><div id="chips"></div></div>
+  <div id="side"><canvas id="mini" width="168" height="168"></canvas><div id="quest"></div><div id="wants"></div></div>
+  <div id="firsts" role="status" aria-atomic="true"></div>
+  <div id="bar"></div>
+</div>
+<div id="veil"><div id="panel" role="dialog"></div></div>
+<div id="title"></div><a class="arcade-return" aria-label="Back to Midnight Arcade" href="../">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>
+<span>Arcade</span></a>
+<div id="tip"></div><div id="carry"></div>
+<div id="fail"></div>
+<script type="importmap">{"imports":{"slackwater/main.js":"./main.e7554a9431.js","slackwater/gl.js":"./gl.6c733b429a.js","slackwater/render.js":"./render.67d4763bf7.js","slackwater/shaders.js":"./shaders.bda32c5419.js","slackwater/defs.js":"./defs.64c81e04d1.js","slackwater/mesh.js":"./mesh.c5277b3ca1.js","slackwater/math.js":"./math.905a58cfce.js","slackwater/printer.js":"./printer.494b82ff5e.js","slackwater/world.js":"./world.05b22a7420.js","slackwater/items.js":"./items.3053502e46.js","slackwater/more.js":"./more.373320bc8a.js","slackwater/leaf.js":"./leaf.d4c5957ed8.js","slackwater/season.js":"./season.a0ec340ae0.js","slackwater/bag.js":"./bag.12bb8ee3d0.js","slackwater/curios.js":"./curios.8c98e70b43.js","slackwater/gardens.js":"./gardens.4313de56eb.js","slackwater/openingthings.js":"./openingthings.36ba66667a.js","slackwater/daythings.js":"./daythings.84884b64f9.js","slackwater/festdata.js":"./festdata.6dccf4c8d9.js","slackwater/tradedata.js":"./tradedata.3f925de51d.js","slackwater/tales.js":"./tales.3a43d5b405.js","slackwater/everdata.js":"./everdata.9bff6b367c.js","slackwater/keeps.js":"./keeps.c8808f7376.js","slackwater/yield.js":"./yield.3e4a13a8a8.js","slackwater/works.js":"./works.699beb4018.js","slackwater/invent.js":"./invent.e981167a38.js","slackwater/deep.js":"./deep.4bc3efd5b2.js","slackwater/isles.js":"./isles.56ec26f6a1.js","slackwater/freight.js":"./freight.d8ea6e2333.js","slackwater/strain.js":"./strain.0f09f4c9ec.js","slackwater/oddments.js":"./oddments.183b96d22d.js","slackwater/lateitems.js":"./lateitems.1726605b8e.js","slackwater/boxr.js":"./boxr.66f61a07c7.js","slackwater/crafts.js":"./crafts.b5687b8a44.js","slackwater/view.js":"./view.70f7e015b8.js","slackwater/workview.js":"./workview.825606654e.js","slackwater/tradegoods.js":"./tradegoods.2567df4dbb.js","slackwater/worldmesh.js":"./worldmesh.684ef0bf55.js","slackwater/revival.js":"./revival.1c132069dd.js","slackwater/evenings.js":"./evenings.a9244a65a6.js","slackwater/player.js":"./player.252dff348c.js","slackwater/keepsake.js":"./keepsake.c18a3d313e.js","slackwater/act.js":"./act.dfc467d9d9.js","slackwater/ever.js":"./ever.709230ce6c.js","slackwater/skills.js":"./skills.c6e999e8ff.js","slackwater/pets.js":"./pets.5e636a130b.js","slackwater/path.js":"./path.bb79d77a55.js","slackwater/play.js":"./play.5472e7a8ec.js","slackwater/story.js":"./story.bd2827f2f0.js","slackwater/pages.js":"./pages.af9a4f4d77.js","slackwater/shop.js":"./shop.1c2ef056b4.js","slackwater/decor.js":"./decor.bc1ac53fbc.js","slackwater/regulars.js":"./regulars.6f8c72b657.js","slackwater/lives.js":"./lives.c237054e58.js","slackwater/folk.js":"./folk.c55bb1d7eb.js","slackwater/greatworks.js":"./greatworks.bd3a0aed09.js","slackwater/boxes.js":"./boxes.0b309fae39.js","slackwater/wares.js":"./wares.31ac5e261c.js","slackwater/natures.js":"./natures.8b7ce69419.js","slackwater/briefs.js":"./briefs.9a80287dde.js","slackwater/abroad.js":"./abroad.3a7afa6278.js","slackwater/crew.js":"./crew.579608b859.js","slackwater/town.js":"./town.aa2a1876d6.js","slackwater/notions.js":"./notions.3fcfb8a612.js","slackwater/somebody.js":"./somebody.da9da8db19.js","slackwater/jobs.js":"./jobs.c1a6a22b44.js","slackwater/hafts.js":"./hafts.c82f7ccc43.js","slackwater/fx.js":"./fx.aee430107e.js","slackwater/townhouse.js":"./townhouse.85a3d5cbb9.js","slackwater/machview.js":"./machview.e7ae35991e.js","slackwater/decorview.js":"./decorview.57be36e529.js","slackwater/leafview.js":"./leafview.1a2d812972.js","slackwater/yieldview.js":"./yieldview.6a22f2f8a1.js","slackwater/inventview.js":"./inventview.700a448463.js","slackwater/craftview.js":"./craftview.865840de33.js","slackwater/wareview.js":"./wareview.1bfa7ad644.js","slackwater/models.js":"./models.0cdcfeffbe.js","slackwater/oddgoods.js":"./oddgoods.88cc87719c.js","slackwater/greatgoods.js":"./greatgoods.69201df428.js","slackwater/abroadview.js":"./abroadview.99bf6b29de.js","slackwater/craftgoods.js":"./craftgoods.4e1e548cb4.js","slackwater/goods.js":"./goods.25eed8bad2.js","slackwater/yieldgoods.js":"./yieldgoods.3f5ff21781.js","slackwater/fittings.js":"./fittings.b78f86afab.js","slackwater/fittings2.js":"./fittings2.82e8dea307.js","slackwater/festgoods.js":"./festgoods.3235e6d31c.js","slackwater/inventgoods.js":"./inventgoods.1980a515c1.js","slackwater/deepgoods.js":"./deepgoods.b3f8c66030.js","slackwater/islegoods.js":"./islegoods.f3965a78ed.js","slackwater/islewares.js":"./islewares.04dfebac0a.js","slackwater/freightwares.js":"./freightwares.e3247e2967.js","slackwater/seedgoods.js":"./seedgoods.f508aac0cc.js","slackwater/waregoods.js":"./waregoods.bf243322f2.js","slackwater/somegoods.js":"./somegoods.dd50cc042a.js","slackwater/leafgoods.js":"./leafgoods.3c46b789f7.js","slackwater/people.js":"./people.a1983ead0d.js","slackwater/scenery.js":"./scenery.b6b0f7e80b.js","slackwater/dayview.js":"./dayview.24ebe6e3c6.js","slackwater/stage.js":"./stage.90448b1a41.js","slackwater/eveningview.js":"./eveningview.eff7794f86.js","slackwater/greatview.js":"./greatview.9d2c165aa9.js","slackwater/daydata.js":"./daydata.57c31c63fe.js","slackwater/boxgoods.js":"./boxgoods.ca24862672.js","slackwater/haftgoods.js":"./haftgoods.0bcf764d8b.js","slackwater/audio.js":"./audio.de53a4237a.js","slackwater/game.js":"./game.599cd32cc4.js","slackwater/shoplife.js":"./shoplife.da0fbfe308.js","slackwater/spread.js":"./spread.9bc0c3d2bc.js","slackwater/auction.js":"./auction.4e4043ff70.js","slackwater/customs.js":"./customs.f03dc12261.js","slackwater/decorate.js":"./decorate.98c7ba3826.js","slackwater/sky.js":"./sky.1ac5c1d35e.js","slackwater/fest.js":"./fest.7227488d78.js","slackwater/trade.js":"./trade.cb65e93698.js","slackwater/life.js":"./life.b9bbb850f7.js","slackwater/voyage.js":"./voyage.ac48638fa5.js","slackwater/snap.js":"./snap.2b6c3886d0.js","slackwater/wake.js":"./wake.d48415db4d.js","slackwater/opening.js":"./opening.f6c936908e.js","slackwater/ending.js":"./ending.8fb2a1afc8.js","slackwater/copier.js":"./copier.8796d7ae1e.js","slackwater/judging.js":"./judging.421c63672c.js","slackwater/craftplay.js":"./craftplay.dd30cb0cfe.js","slackwater/rekey.js":"./rekey.aaa1c17fd7.js","slackwater/days.js":"./days.c2f9675e7f.js","slackwater/ui.js":"./ui.22b4dee2c8.js","slackwater/hud.js":"./hud.40e3f7b6d1.js","slackwater/shoptalk.js":"./shoptalk.7cf9756565.js","slackwater/eveningpage.js":"./eveningpage.db7f058812.js","slackwater/sheets.js":"./sheets.e93ae1dc59.js","slackwater/pad.js":"./pad.4e6bb43c57.js","slackwater/chart.js":"./chart.b896ab6d33.js","slackwater/sheets2.js":"./sheets2.df820e5663.js","slackwater/sheets3.js":"./sheets3.4dcb335fac.js","slackwater/sheets4.js":"./sheets4.bc90c70b03.js","slackwater/sheets5.js":"./sheets5.3f7008b47e.js","slackwater/sheets6.js":"./sheets6.2ecbe32426.js","slackwater/sheets7.js":"./sheets7.1c46dbc904.js","slackwater/sheets8.js":"./sheets8.024ce9bf7b.js","slackwater/sheets9.js":"./sheets9.8a73164a21.js","slackwater/sheets10.js":"./sheets10.a34178d669.js","slackwater/sheets11.js":"./sheets11.5411c949b9.js","slackwater/sheets12.js":"./sheets12.616f25af9c.js","slackwater/sheets13.js":"./sheets13.1a7b3f2266.js","slackwater/sheets14.js":"./sheets14.b0d84c38a1.js","slackwater/sheets15.js":"./sheets15.dfa78e503d.js","slackwater/handwork.js":"./handwork.b3fc1fd49d.js","slackwater/sheets16.js":"./sheets16.197e2a79ca.js","slackwater/sheets17.js":"./sheets17.c70f029904.js","slackwater/sheets18.js":"./sheets18.6dd5439c32.js","slackwater/sheets19.js":"./sheets19.cdc20bb31c.js","slackwater/sheets28.js":"./sheets28.ee88deb327.js","slackwater/endingpage.js":"./endingpage.a1b82365ef.js","slackwater/sheets20.js":"./sheets20.673d82c481.js","slackwater/sheets21.js":"./sheets21.08056453ad.js","slackwater/sheets22.js":"./sheets22.83551f039e.js","slackwater/sheets23.js":"./sheets23.10db1a85e4.js","slackwater/sheets24.js":"./sheets24.acf29a4812.js","slackwater/wanted.js":"./wanted.45d9624a3b.js","slackwater/sheets25.js":"./sheets25.83cb1f05ff.js","slackwater/sheets26.js":"./sheets26.aef71c824a.js","slackwater/prints.js":"./prints.858f9630a7.js","slackwater/slips.js":"./slips.81f6798595.js","slackwater/sheets27.js":"./sheets27.5e737e2a8d.js","slackwater/title.js":"./title.f98ccd6fe8.js","slackwater/shelf.js":"./shelf.7eb0f072ed.js"}}</script>
+<link rel="modulepreload" href="./main.e7554a9431.js">
+<link rel="modulepreload" href="./gl.6c733b429a.js">
+<link rel="modulepreload" href="./render.67d4763bf7.js">
+<link rel="modulepreload" href="./shaders.bda32c5419.js">
+<link rel="modulepreload" href="./defs.64c81e04d1.js">
+<link rel="modulepreload" href="./mesh.c5277b3ca1.js">
+<link rel="modulepreload" href="./math.905a58cfce.js">
+<link rel="modulepreload" href="./printer.494b82ff5e.js">
+<link rel="modulepreload" href="./world.05b22a7420.js">
+<link rel="modulepreload" href="./items.3053502e46.js">
+<link rel="modulepreload" href="./more.373320bc8a.js">
+<link rel="modulepreload" href="./leaf.d4c5957ed8.js">
+<link rel="modulepreload" href="./season.a0ec340ae0.js">
+<link rel="modulepreload" href="./bag.12bb8ee3d0.js">
+<link rel="modulepreload" href="./curios.8c98e70b43.js">
+<link rel="modulepreload" href="./gardens.4313de56eb.js">
+<link rel="modulepreload" href="./openingthings.36ba66667a.js">
+<link rel="modulepreload" href="./daythings.84884b64f9.js">
+<link rel="modulepreload" href="./festdata.6dccf4c8d9.js">
+<link rel="modulepreload" href="./tradedata.3f925de51d.js">
+<link rel="modulepreload" href="./tales.3a43d5b405.js">
+<link rel="modulepreload" href="./everdata.9bff6b367c.js">
+<link rel="modulepreload" href="./keeps.c8808f7376.js">
+<link rel="modulepreload" href="./yield.3e4a13a8a8.js">
+<link rel="modulepreload" href="./works.699beb4018.js">
+<link rel="modulepreload" href="./invent.e981167a38.js">
+<link rel="modulepreload" href="./deep.4bc3efd5b2.js">
+<link rel="modulepreload" href="./isles.56ec26f6a1.js">
+<link rel="modulepreload" href="./freight.d8ea6e2333.js">
+<link rel="modulepreload" href="./strain.0f09f4c9ec.js">
+<link rel="modulepreload" href="./oddments.183b96d22d.js">
+<link rel="modulepreload" href="./lateitems.1726605b8e.js">
+<link rel="modulepreload" href="./boxr.66f61a07c7.js">
+<link rel="modulepreload" href="./crafts.b5687b8a44.js">
+<link rel="modulepreload" href="./view.70f7e015b8.js">
+<link rel="modulepreload" href="./workview.825606654e.js">
+<link rel="modulepreload" href="./tradegoods.2567df4dbb.js">
+<link rel="modulepreload" href="./worldmesh.684ef0bf55.js">
+<link rel="modulepreload" href="./revival.1c132069dd.js">
+<link rel="modulepreload" href="./evenings.a9244a65a6.js">
+<link rel="modulepreload" href="./player.252dff348c.js">
+<link rel="modulepreload" href="./keepsake.c18a3d313e.js">
+<link rel="modulepreload" href="./act.dfc467d9d9.js">
+<link rel="modulepreload" href="./ever.709230ce6c.js">
+<link rel="modulepreload" href="./skills.c6e999e8ff.js">
+<link rel="modulepreload" href="./pets.5e636a130b.js">
+<link rel="modulepreload" href="./path.bb79d77a55.js">
+<link rel="modulepreload" href="./play.5472e7a8ec.js">
+<link rel="modulepreload" href="./story.bd2827f2f0.js">
+<link rel="modulepreload" href="./pages.af9a4f4d77.js">
+<link rel="modulepreload" href="./shop.1c2ef056b4.js">
+<link rel="modulepreload" href="./decor.bc1ac53fbc.js">
+<link rel="modulepreload" href="./regulars.6f8c72b657.js">
+<link rel="modulepreload" href="./lives.c237054e58.js">
+<link rel="modulepreload" href="./folk.c55bb1d7eb.js">
+<link rel="modulepreload" href="./greatworks.bd3a0aed09.js">
+<link rel="modulepreload" href="./boxes.0b309fae39.js">
+<link rel="modulepreload" href="./wares.31ac5e261c.js">
+<link rel="modulepreload" href="./natures.8b7ce69419.js">
+<link rel="modulepreload" href="./briefs.9a80287dde.js">
+<link rel="modulepreload" href="./abroad.3a7afa6278.js">
+<link rel="modulepreload" href="./crew.579608b859.js">
+<link rel="modulepreload" href="./town.aa2a1876d6.js">
+<link rel="modulepreload" href="./notions.3fcfb8a612.js">
+<link rel="modulepreload" href="./somebody.da9da8db19.js">
+<link rel="modulepreload" href="./jobs.c1a6a22b44.js">
+<link rel="modulepreload" href="./hafts.c82f7ccc43.js">
+<link rel="modulepreload" href="./fx.aee430107e.js">
+<link rel="modulepreload" href="./townhouse.85a3d5cbb9.js">
+<link rel="modulepreload" href="./machview.e7ae35991e.js">
+<link rel="modulepreload" href="./decorview.57be36e529.js">
+<link rel="modulepreload" href="./leafview.1a2d812972.js">
+<link rel="modulepreload" href="./yieldview.6a22f2f8a1.js">
+<link rel="modulepreload" href="./inventview.700a448463.js">
+<link rel="modulepreload" href="./craftview.865840de33.js">
+<link rel="modulepreload" href="./wareview.1bfa7ad644.js">
+<link rel="modulepreload" href="./models.0cdcfeffbe.js">
+<link rel="modulepreload" href="./oddgoods.88cc87719c.js">
+<link rel="modulepreload" href="./greatgoods.69201df428.js">
+<link rel="modulepreload" href="./abroadview.99bf6b29de.js">
+<link rel="modulepreload" href="./craftgoods.4e1e548cb4.js">
+<link rel="modulepreload" href="./goods.25eed8bad2.js">
+<link rel="modulepreload" href="./yieldgoods.3f5ff21781.js">
+<link rel="modulepreload" href="./fittings.b78f86afab.js">
+<link rel="modulepreload" href="./fittings2.82e8dea307.js">
+<link rel="modulepreload" href="./festgoods.3235e6d31c.js">
+<link rel="modulepreload" href="./inventgoods.1980a515c1.js">
+<link rel="modulepreload" href="./deepgoods.b3f8c66030.js">
+<link rel="modulepreload" href="./islegoods.f3965a78ed.js">
+<link rel="modulepreload" href="./islewares.04dfebac0a.js">
+<link rel="modulepreload" href="./freightwares.e3247e2967.js">
+<link rel="modulepreload" href="./seedgoods.f508aac0cc.js">
+<link rel="modulepreload" href="./waregoods.bf243322f2.js">
+<link rel="modulepreload" href="./somegoods.dd50cc042a.js">
+<link rel="modulepreload" href="./leafgoods.3c46b789f7.js">
+<link rel="modulepreload" href="./people.a1983ead0d.js">
+<link rel="modulepreload" href="./scenery.b6b0f7e80b.js">
+<link rel="modulepreload" href="./dayview.24ebe6e3c6.js">
+<link rel="modulepreload" href="./stage.90448b1a41.js">
+<link rel="modulepreload" href="./eveningview.eff7794f86.js">
+<link rel="modulepreload" href="./greatview.9d2c165aa9.js">
+<link rel="modulepreload" href="./daydata.57c31c63fe.js">
+<link rel="modulepreload" href="./boxgoods.ca24862672.js">
+<link rel="modulepreload" href="./haftgoods.0bcf764d8b.js">
+<link rel="modulepreload" href="./audio.de53a4237a.js">
+<link rel="modulepreload" href="./game.599cd32cc4.js">
+<link rel="modulepreload" href="./shoplife.da0fbfe308.js">
+<link rel="modulepreload" href="./spread.9bc0c3d2bc.js">
+<link rel="modulepreload" href="./auction.4e4043ff70.js">
+<link rel="modulepreload" href="./customs.f03dc12261.js">
+<link rel="modulepreload" href="./decorate.98c7ba3826.js">
+<link rel="modulepreload" href="./sky.1ac5c1d35e.js">
+<link rel="modulepreload" href="./fest.7227488d78.js">
+<link rel="modulepreload" href="./trade.cb65e93698.js">
+<link rel="modulepreload" href="./life.b9bbb850f7.js">
+<link rel="modulepreload" href="./voyage.ac48638fa5.js">
+<link rel="modulepreload" href="./snap.2b6c3886d0.js">
+<link rel="modulepreload" href="./wake.d48415db4d.js">
+<link rel="modulepreload" href="./opening.f6c936908e.js">
+<link rel="modulepreload" href="./ending.8fb2a1afc8.js">
+<link rel="modulepreload" href="./copier.8796d7ae1e.js">
+<link rel="modulepreload" href="./judging.421c63672c.js">
+<link rel="modulepreload" href="./craftplay.dd30cb0cfe.js">
+<link rel="modulepreload" href="./rekey.aaa1c17fd7.js">
+<link rel="modulepreload" href="./days.c2f9675e7f.js">
+<link rel="modulepreload" href="./ui.22b4dee2c8.js">
+<link rel="modulepreload" href="./hud.40e3f7b6d1.js">
+<link rel="modulepreload" href="./shoptalk.7cf9756565.js">
+<link rel="modulepreload" href="./eveningpage.db7f058812.js">
+<link rel="modulepreload" href="./sheets.e93ae1dc59.js">
+<link rel="modulepreload" href="./pad.4e6bb43c57.js">
+<link rel="modulepreload" href="./chart.b896ab6d33.js">
+<link rel="modulepreload" href="./sheets2.df820e5663.js">
+<link rel="modulepreload" href="./sheets3.4dcb335fac.js">
+<link rel="modulepreload" href="./sheets4.bc90c70b03.js">
+<link rel="modulepreload" href="./sheets5.3f7008b47e.js">
+<link rel="modulepreload" href="./sheets6.2ecbe32426.js">
+<link rel="modulepreload" href="./sheets7.1c46dbc904.js">
+<link rel="modulepreload" href="./sheets8.024ce9bf7b.js">
+<link rel="modulepreload" href="./sheets9.8a73164a21.js">
+<link rel="modulepreload" href="./sheets10.a34178d669.js">
+<link rel="modulepreload" href="./sheets11.5411c949b9.js">
+<link rel="modulepreload" href="./sheets12.616f25af9c.js">
+<link rel="modulepreload" href="./sheets13.1a7b3f2266.js">
+<link rel="modulepreload" href="./sheets14.b0d84c38a1.js">
+<link rel="modulepreload" href="./sheets15.dfa78e503d.js">
+<link rel="modulepreload" href="./handwork.b3fc1fd49d.js">
+<link rel="modulepreload" href="./sheets16.197e2a79ca.js">
+<link rel="modulepreload" href="./sheets17.c70f029904.js">
+<link rel="modulepreload" href="./sheets18.6dd5439c32.js">
+<link rel="modulepreload" href="./sheets19.cdc20bb31c.js">
+<link rel="modulepreload" href="./sheets28.ee88deb327.js">
+<link rel="modulepreload" href="./endingpage.a1b82365ef.js">
+<link rel="modulepreload" href="./sheets20.673d82c481.js">
+<link rel="modulepreload" href="./sheets21.08056453ad.js">
+<link rel="modulepreload" href="./sheets22.83551f039e.js">
+<link rel="modulepreload" href="./sheets23.10db1a85e4.js">
+<link rel="modulepreload" href="./sheets24.acf29a4812.js">
+<link rel="modulepreload" href="./wanted.45d9624a3b.js">
+<link rel="modulepreload" href="./sheets25.83cb1f05ff.js">
+<link rel="modulepreload" href="./sheets26.aef71c824a.js">
+<link rel="modulepreload" href="./prints.858f9630a7.js">
+<link rel="modulepreload" href="./slips.81f6798595.js">
+<link rel="modulepreload" href="./sheets27.5e737e2a8d.js">
+<link rel="modulepreload" href="./title.f98ccd6fe8.js">
+<link rel="modulepreload" href="./shelf.7eb0f072ed.js">
+<script type="module">import 'slackwater/main.js';</script>
+</body>
+</html>
