@@ -144,8 +144,11 @@ body.open #hud #hint { visibility: hidden; }
 #carry { position: fixed; left: 0; top: 0; width: 3.5rem; height: 3.5rem; pointer-events: none; z-index: 21; display: none; }
 #carry i { position: absolute; right: 0; bottom: 0; font: normal 1rem Ultra; color: var(--paper); text-shadow: 0 0 .2rem #000, .1rem .1rem 0 #000; }
 #bigmap { display: block; width: min(86vw, 78rem); height: min(72vh, 50rem); cursor: grab; border: .16rem solid var(--ink); image-rendering: pixelated; }
-.opts { display: grid; grid-template-columns: 8rem 15rem; gap: .6rem 1rem; align-items: center; font-size: 1.15rem; margin: .4rem 0 1.2rem; }
-.opts input[type=range] { width: 100%; accent-color: var(--red); }
+.opts { display: grid; grid-template-columns: 8rem minmax(15rem, max-content); gap: .6rem 1rem; align-items: center; font-size: 1.15rem; margin: .4rem 0 1.2rem; }
+.opts input[type=range] { appearance: none; -webkit-appearance: none; width: 15rem; height: 1.3rem; margin: 0; background: linear-gradient(var(--ink), var(--ink)) center / 100% .16rem no-repeat; cursor: pointer; }
+.opts input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: .8rem; height: 1.3rem; background: var(--red); border: .13rem solid var(--ink); border-radius: 0; }
+.opts input[type=range]::-moz-range-thumb { box-sizing: border-box; width: .8rem; height: 1.3rem; background: var(--red); border: .13rem solid var(--ink); border-radius: 0; } .opts input[type=range]::-moz-range-track { background: none; }
+.opts .seg { white-space: nowrap; }
 .opts .seg button { padding: .1rem .7rem; border: .13rem solid var(--ink); margin-right: -.13rem; }
 .opts .seg button.on { background: var(--ink); color: var(--paper); }
 .keys { display: grid; grid-template-columns: auto 1fr; gap: .18rem 1rem; font-size: 1.05rem; }
@@ -605,6 +608,7 @@ body.open #follow, body.fight #follow { opacity: 0; pointer-events: none; } body
 .pinbar { display: flex; align-items: center; gap: .3rem; margin: .5rem 0 0; } .pinbar button { width: 2.5rem; height: 2.5rem; padding: 0; display: grid; place-items: center; background: #e6d5ae; border: .12rem solid #b9a27a; cursor: pointer; } .pinbar button img { width: 2rem; height: 2rem; image-rendering: pixelated; pointer-events: none; } .pinbar button.on { background: #fffaec; border-color: var(--ink); } .pinbar span { margin-left: .6rem; font-size: 1.05rem; }
 .wcost { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
 .deal .tx b { color: #8a3a22; font-weight: 400; }
+#panel.blue .tx b { color: #ffe49c; }
 #panel.atlas { width: min(58rem, 94vw); } .atabs { display: flex; gap: .35rem; margin: .5rem 0 .8rem; } .atabs button { font: 1.1rem/1 FellSC; padding: .45rem .9rem; background: #fff8e4; border: .13rem solid var(--ink); } .atabs button.on { background: var(--ink); color: var(--paper); }
 .abody { max-height: 62vh; overflow-y: auto; } .abody.charts { display: grid; grid-template-columns: 18rem 1fr; gap: 1.3rem; } .chl { display: grid; gap: .3rem; align-content: start; } .chl > button:not(.go), .erg > * { display: grid; grid-template-columns: 2.8rem 1fr auto; gap: .6rem; align-items: center; text-align: left; padding: .35rem .5rem; background: #fff8e4; border: .1rem solid #c9b384; border-left: .4rem solid var(--c, #c9b384); } .chl > button:hover:not(.go), .erg > button:hover { background: #ffe9b0; } .chl > button.on:not(.go), .erg > button.on { background: var(--ink); color: var(--paper); }
 .chl img, .erg img { width: 2.8rem; height: 2.8rem; object-fit: contain; image-rendering: pixelated; } .chl b, .erg b { display: block; font: 400 1.14rem/1.1 FellSC; } .chl small, .erg small { display: block; font: 1rem/1.18 Fell; } .chd h3 { margin: 0 0 .3rem !important; } .chd h3 small { font-size: .75em; opacity: .7; } .chd .acts { margin-top: .5rem; } .chd .q i, .chl .q i { font-style: normal; } .chd .q .no, .chl .q .no { color: var(--red); }
@@ -709,3 +713,10 @@ body.split .arcade-return, .pane .arcade-return { display: none; } #nopad { posi
 /* earlier copies */
 #title nav.copies { width: 27rem; background: rgba(20, 12, 29, .93); padding: 1.5rem 1.8rem 1.6rem; border: .16rem solid var(--paper); right: 4vw; box-shadow: .4rem .4rem 0 rgba(10, 5, 14, .6); } #title nav.copies .cph { font: 1.9rem/1.1 Pirata; color: #ffe2a6; } #title .ws .gone { opacity: .85; border-left-color: #b98a5a; } #title nav.copies .ws > div { padding: .3rem .8rem .4rem; } #title nav.copies .ws b { font-size: 1.3rem; }
 .lnk.in { display: inline; margin: 0; }
+#handheld { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 14px; overflow-y: auto; padding: 24px max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)); text-align: center; color: var(--paper); font: 19px/1.4 Fell; background: radial-gradient(ellipse at 50% 30%, rgba(60, 26, 70, .82), rgba(16, 8, 24, .95) 75%); }
+#handheld h1 { font: 400 clamp(64px, 19vmin, 120px)/1 Pirata; margin: 0; text-shadow: .035em .045em 0 var(--red); } #handheld p { margin: 0; max-width: 30em; }
+#handheld button { font: 24px/1 Pirata; min-height: 52px; padding: 10px 26px; border: 0; cursor: pointer; touch-action: manipulation; } #handheld .send { background: var(--paper); color: var(--ink); margin-top: 8px; } #handheld .on { background: none; color: var(--paper); font-size: 20px; text-decoration: underline; text-underline-offset: 5px; }
+#handheld output:empty, #handheld input { display: none; } #handheld.show input { display: block; width: min(100%, 26em); font: 16px sans-serif; padding: 10px; } #handheld button:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+@media (max-height: 460px) { #handheld { gap: 7px; padding-block: 12px; font-size: 16px; line-height: 1.3; } #handheld h1 { font-size: 52px; } #handheld button { min-height: 44px; } #handheld .send { margin-top: 2px; } }
+body:has(#handheld) #title { visibility: hidden; }
+#panel.plate .treetop { max-width: 40%; } #panel.plate .treetop .treehead { max-width: 25rem; } #panel.plate .treetop .tabs { width: max-content; padding-right: 1rem; background: rgba(20, 12, 29, .92); border-radius: .4rem; }
