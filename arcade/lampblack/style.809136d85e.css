@@ -968,7 +968,15 @@ body.wash:not(.fight) #banner.aside { top: 7.8rem; }
 .returns { display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; max-width:42rem; max-height:40vh; overflow:auto; padding:.5rem; }
 .returns .go { white-space:normal; overflow-wrap:anywhere; margin:0; }
 .returns .go:first-child { background:var(--red); }
-.entrance #boss>b { visibility:hidden; }
+/* The name is already above the bar. Keep the subtitle in the free corner. */
+.fight #voice, .fight #voice.headline {
+  top:auto; bottom:1vh; max-width:21vw; left:1vw; transform:none;
+}
+.fight.entrance #voice.headline { font-size:0; text-shadow:none; }
+.fight.entrance #voice.headline small { padding:.4em .85em; }
+@media (max-aspect-ratio: 4/3) {
+  .fight #voice, .fight #voice.headline { bottom:6rem; max-width:28vw; }
+}
 
 .ix .stitches {margin:.42rem 0;color:#974528}
 .ix .stitches div,.ix .stitches i {display:flex;align-items:center;gap:.22rem}
