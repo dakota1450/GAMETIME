@@ -969,3 +969,20 @@ body.wash:not(.fight) #banner.aside { top: 7.8rem; }
 .returns .go { white-space:normal; overflow-wrap:anywhere; margin:0; }
 .returns .go:first-child { background:var(--red); }
 .entrance #boss>b { visibility:hidden; }
+
+.ix .stitches {margin:.42rem 0;color:#974528}
+.ix .stitches div,.ix .stitches i {display:flex;align-items:center;gap:.22rem}
+.ix .stitches i {opacity:.38;font-size:.54rem;margin-left:.55rem}
+.ix .stitches button {padding:0;background:none;border:0}
+.ix .stitches button:hover {background:#e8cd98}
+.ix .stitches img {width:1.8rem;height:1.8rem;object-fit:contain}
+.ix .stitches span {color:#452418;margin-left:.4rem}
+#panel .swap {display:inline-flex;align-items:center;gap:.16rem;white-space:nowrap;flex-shrink:0;padding:.08rem .36rem;margin:0 .2rem;font-size:.9rem}
+#panel .swap img {width:1.45rem;height:1.45rem;object-fit:contain}
+#panel .swap:disabled {opacity:.55}
+#panel .doubleware {display:flex;align-items:center}
+#panel .doubleware .ware {flex:1}
+.post .lt2 li:has(.swap) {grid-template-columns:2.4rem minmax(0,1fr) 3.7rem 5.7rem auto;gap:.4rem}
+.folk .ask:has(.swap) {grid-template-columns:4rem minmax(0,1fr) auto auto auto;gap:.46rem}
+#panel .lt2 li .swap {width:auto;height:auto;min-width:5.4rem;justify-content:center}
+#panel .swap:disabled {background:#cdb795;color:#38221e;opacity:.94}
