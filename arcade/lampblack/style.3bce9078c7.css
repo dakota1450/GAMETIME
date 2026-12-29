@@ -858,3 +858,114 @@ body.wash:not(.fight) #banner.aside { top: 7.8rem; }
 .gearFine .gcLine {min-height:0;}
 .gearFine .gcRow {display:none;}
 .gcExtra .q {color:#dbc2a4;}
+
+/* Anvil and attached benches */
+#panel.worktable {font-size:min(2.24vh,1.49vw,22px);width:62em;padding:1.15em 1.45em 1.35em}
+.worktable header,.worktable header>div,.worktable aside button,.workChoices button,.workChoices,.worktable .readings {display:flex;align-items:center}
+.worktable header{gap:1.2em;padding-bottom:.65em;border-bottom:3px double var(--ink)}
+.worktable header strong,.worktable main strong {font:2em/1.05 Pirata;white-space:nowrap}
+.worktable header>div{gap:.3em;overflow:auto;margin-left:auto}
+.worktable button {border:1px solid #ad8863;padding:.4em .7em;line-height:1.1}
+.worktable header>div button{padding:.12em;background:#e1c99c}
+.worktable img{width:2.25em;height:2.25em;display:block}
+.worktable button:hover,.worktable button.padon{background:#ffda85;outline:2px solid #b3472a;outline-offset:-2px}
+.worktable button.chosen,.worktable button.prime{background:#24182a;color:#ffe29c;border-color:#24182a}
+.worktable section{display:grid;grid-template-columns:1fr 22em 1fr;gap:1.3em;margin:.8em 0;height:24em}
+.worktable main{background:radial-gradient(circle at 50% 39%,#533849,#271b31 48%,#160e1e 74%);color:#ffebc7;text-align:center;position:relative;box-shadow:inset 0 0 0 .21em #241527,inset 0 0 0 .27em #a78354;display:flex;align-items:center;flex-direction:column;justify-content:center}
+.worktable .lathe{position:relative;width:15em;height:15em;display:grid;place-items:center;margin:0 auto .25em}
+.lathe:before,.lathe:after{content:"";position:absolute;inset:.65em;border:1px solid #c49a644d;border-radius:50%}
+.lathe:after{inset:.15em;background:repeating-conic-gradient(#f4cf8359 0deg .55deg,transparent .55deg 7.5deg);mask:radial-gradient(closest-side,transparent 95%,black 96%);border:none}
+.lathe canvas{width:97%;height:97%;z-index:1;filter:drop-shadow(.3em .56em .1em #10091388)}
+.worktable main strong{font-size:1.7em;max-width:95%;white-space:normal;overflow-wrap:anywhere;line-height:1.05}
+.worktable main strong.long{font-size:1.32em}
+.worktable.moreChoices:after{content:"•••";position:absolute;bottom:0;left:45%;width:10%;text-align:center;letter-spacing:.18em;font:1.35em/1 Fell;color:#85381f;pointer-events:none}
+.worktable .readings{width:94%;justify-content:space-evenly;margin-top:.65em;border-top:1px solid #a7835470;padding-top:.4em}
+.readings span {font:1em FellSC;color:#dcb985;min-width:4em}
+.readings b,.readings em{display:block;font:1.17em Ultra;color:#fff2d2}
+.readings em{font:1em Fell;height:1em;color:#89efbd}
+.readings .loss{color:#ff9d86}
+.worktable aside{display:flex;flex-direction:column;justify-content:center;gap:.55em}
+.worktable aside button,.worktable .bracket{position:relative;text-align:left;gap:.8em;height:3.45em;background:#e6d1aa66}
+.worktable aside button{font:1em FellSC;line-height:1.05}
+.worktable aside button span{min-width:0}
+.worktable aside button small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:1.23em/1.12 Fell}
+.worktable aside button:after{content:'';position:absolute;left:100%;width:1.65em;border-top:1px solid #967348}
+.worktable aside:last-child button:after{left:auto;right:100%}
+.worktable aside .chosen{box-shadow:inset .24em 0 #db5739}
+.worktable .bracket{background:none;border:1px solid #90674255;mask:linear-gradient(to right,black .55em,transparent .55em calc(100% - .55em),black calc(100% - .55em))}
+.worktable footer{border-top:3px double var(--ink);padding-top:.7em;height:9em;overflow:auto;scrollbar-width:thin}
+.worktable .workNote{font:1em/1.3 Fell;margin-bottom:.48em}
+.workNote:empty{display:none}
+.workChoices{align-items:stretch;gap:.42em;flex-wrap:wrap}
+.workChoices button{gap:.45em;font:1.08em Fell;text-align:left;max-width:22em}
+.workChoices button.prime{order:-1}
+.workChoices button.ask{background:#962f23;color:white}
+.workChoices i{width:1.5em;height:1.5em;border-radius:50%;box-shadow:inset 0 0 0 1px}
+.workChoices button small{display:block;font-size:.86em;line-height:1.08;opacity:.84}
+.workChoices button>span:has(img){display:flex;align-items:center}
+.workChoices button>span img{width:1.65em;height:1.65em}
+.workChoices button.low{opacity:.62}
+.workChoices .short{color:#b5261a}
+.worktable [data-do=tableStrike]{display:block;margin:auto}
+.worktable #blow{width:34em;max-width:100%}
+.worktable .seat{display:flex;min-width:0}
+.worktable .seat>[data-do=tablePart]{min-width:0;flex:auto}
+.worktable .seat button.fast{padding:.3em;flex:none;border-left:none}
+.worktable .seat button.fast:before{content:'+';color:#934226;position:absolute;right:.02em;top:-.23em;font:1em Ultra}
+.worktable .seat:has(.fast)>button:first-child:after{display:none}
+.worktable .trying{color:#92ebce}
+.worktable .workChoices button{max-width:17em;font-size:1em}
+.worktable .workChoices small{font-size:.92em}
+.worktable .workChoices .ask{max-width:none}
+.worktable button.chosen:hover,.worktable button.prime:hover,.worktable button.chosen.padon,.worktable button.prime.padon{color:#fff;background:#643334}
+.worktable .seat button:only-child{width:100%}
+.wardRight header button[data-do=tableOpen]{white-space:nowrap}
+.wardRight header:has([data-do=tableOpen]) select{width:32%;min-width:0}
+.wardRow button.workRow:not(.tabs *){padding:.15em}
+.wardRow .workRow img{height:1.7em;width:1.7em}
+.worktable .signs{display:grid;grid-template-columns:1fr auto;gap:.45em}
+.worktable .signs .sgn,.worktable .signs .faces{grid-column:1/-1;margin:0}
+.worktable .signs button{padding:.22em .55em}
+.worktable .signs #signname{font-size:1em}
+.worktable .signs p{margin:0}
+/* One reading position, clear of the hands and the two margins. */
+#voice, #lastBlow {
+  position:fixed; z-index:12; pointer-events:none; left:50%; transform:translateX(-50%);
+  bottom:max(14vh,6.5rem); width:max-content; max-width:min(62vw,45rem);
+  padding:.38em .9em; font:clamp(14px,1.18rem,25px)/1.22 Fell;
+  color:#fff1cf; text-align:center; background:#100a19ed; border-block:1px solid #bd935c88;
+  text-wrap:balance; overflow-wrap:anywhere;
+}
+#voice small,#lastBlow small { display:block; font:clamp(13px,1.1rem,23px)/1.2 Fell; color:#f7e1c0; }
+#voice.headline { top:19vh; bottom:auto; font:clamp(23px,2.6rem,55px)/1.12 Pirata; background:linear-gradient(90deg,transparent,#130b1bde 13% 87%,transparent); border:0; text-shadow:0 2px #6b221f,0 0 6px #000; }
+#voice.danger { color:#ffc19c; border-color:#c75439; }
+#voice.haul img { height:1.55em; vertical-align:middle; image-rendering:pixelated; }
+#voice.haul b { margin:0 .25em; font-weight:normal; color:#ffcf77; }
+.open #voice { bottom:1vh; max-width:90vw; }
+.engaged #quest,.engaged #job,.engaged #follow,.speaking #quest,.speaking #job,.speaking #follow,.dead #voice,.titling #voice { visibility:hidden; }
+#panel.almanac { width:min(72rem,96vw); }
+.almanac .ab.ix { grid-template-columns:minmax(14rem,24%) minmax(0,1fr); height:min(37rem,70vh); gap:1.35rem; overflow:visible; }
+.ab .ixn { gap:.6rem; min-width:0; }
+.ab .ixn input { font-size:max(13px,1.12rem); }
+.ab .ixl { max-height:none; overflow:auto; min-height:0; }
+.ab .ixl:empty, .ab .ixl:not(:empty)+nav {display:none}
+.ab .ixl>button { display:block; width:100%; text-align:left; padding:.32rem; font:1.3rem Pirata; }
+.ab .ixl>button:hover,.th button:hover { color:var(--red); }
+.ab .pg { min-width:0; }
+.th button { width:2.7rem; height:2.7rem; background:#fffaec; border:.1rem solid #8a7a5e; }
+.th button:hover { border-color:currentColor; }
+.ixh:has(.gearCard) { display:block; }
+.ixh .gearCard { max-width:100%; }
+.ab .pg-loose>p { max-width:40em; }
+.pg-loose .ixg { margin-bottom:1rem; }
+.pg-loose h4 { color:var(--dim); font:1.06rem FellSC; margin:1rem 0 .3rem; }
+#lastBlow { top:61%; bottom:auto; font:clamp(26px,2.45rem,54px)/1.12 Pirata; padding:.28em .78em .44em; }
+#lastBlow small { margin-top:.24rem; font-size:max(15px,1.25rem); }
+.dead #hud { transition:none; }
+.dead #over { visibility:hidden; }
+#panel.relight { max-width:90vw; width:fit-content; text-align:center; }
+.relight p { font-size:max(15px,1.26rem); }
+.returns { display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; max-width:42rem; max-height:40vh; overflow:auto; padding:.5rem; }
+.returns .go { white-space:normal; overflow-wrap:anywhere; margin:0; }
+.returns .go:first-child { background:var(--red); }
+.entrance #boss>b { visibility:hidden; }
