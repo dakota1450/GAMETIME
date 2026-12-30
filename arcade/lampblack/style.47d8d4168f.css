@@ -1049,3 +1049,18 @@ body.wash:not(.fight) #banner.aside { top: 7.8rem; }
 #slip.on { opacity: 1; } #slip h3 { font: 1.65rem/1 Pirata; margin: 0 0 .25rem !important; color: inherit; } #slip p { font: 1.06rem/1.25 Fell; margin: 0 !important; } #slip ul { list-style: none; margin: .45rem 0 0; padding: 0; display: grid; gap: .1rem; font: 1rem/1.15 Fell; } #slip li { display: flex; align-items: center; gap: .45rem; } #slip li img { width: 1.6rem; height: 1.6rem; image-rendering: pixelated; } #slip .ask li::before { content: ''; width: .5rem; height: .5rem; border: .12rem solid var(--c); flex: none; }
 #slip .do { margin-top: .5rem; padding-top: .4rem; border-top: .1rem dashed #b39a78; display: grid; gap: .15rem; } #slip .do b { font: 400 1.05rem/1.15 FellSC; } #slip .do b.up { color: #a8241c; } #slip .do small { font: italic .98rem/1.2 Fell; } #slip .tk { margin-top: .3rem; }
 #panel.back .acts { position: fixed; right: 1.6rem; top: 1.5rem; display: grid; gap: .5rem; justify-items: end; } #panel.back .acts .go2 { margin: 0; }
+
+.waterpages { display:flex; flex-wrap:wrap; gap:.25rem }
+.waterpages button { font-size:.88rem; padding:.24rem .48rem }
+.waterpages .on { background:#694533; color:#ffedbb }
+.lakecards { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.35rem }
+.lakecards .fb { display:flex; align-items:center; background:#fff9e881; padding:.35rem }
+.lakecards .fb img.bigfish { width:6rem; height:6rem; flex:none }
+.lakecards .fb small { display:block }
+.lakecards .beast img { width:5.2rem; height:5.2rem; flex:none } .lakecards .beast em { display:block; font-size:.95rem; color:#8a4a2a }
+.coat { display:inline-block; width:.6rem; height:.6rem; margin-left:.3rem; border-radius:50%; border:.08rem solid #8f7a5c; } .coat.on.c0 { background:#cdb48c } .coat.on.c1 { background:#7a6fae } .coat.on.c2 { background:#e0807a } .coat.on.c3 { background:#ffc83a; box-shadow:0 0 .4rem #ffb020 }
+.beastcard { display:flex; gap:1.2rem; align-items:center; width:min(34rem,78vw); overflow-wrap:anywhere } .beastcard > div { flex:1; min-width:0 } .beastcard h2, .beastcard p { margin:.1rem 0 }
+.beastcard figure { margin:0; flex:none; width:11rem; height:11rem; display:grid; place-items:center; background:radial-gradient(circle at 50% 62%,#fff3c8,#e9cf96 55%,transparent 71%) } .beastcard figure img { width:10.5rem; height:10.5rem }
+.beastcard .c1 img { filter:brightness(.72) hue-rotate(35deg) } .beastcard .c2 img { filter:sepia(.35) hue-rotate(-28deg) saturate(1.5) } .beastcard .c3 img { filter:sepia(.7) saturate(2.4) brightness(1.12) drop-shadow(0 0 .5rem #ffb830) }
+.hearts i { font-style:normal; font-size:1.7rem; line-height:1.2; color:#cdb892 } .hearts i.on { color:#d8442f } .gives { display:flex; align-items:center; gap:.3rem } .gives img { width:2rem; height:2rem } .gives span { margin-right:.5rem }
+.naming { display:flex; gap:.5rem; margin-top:.5rem } .naming input { font:inherit; flex:1; min-width:0; background:#fffaea; color:#211829; border:0; border-bottom:.14rem solid #725339; padding:.3rem .4rem } .naming .go { margin:0; white-space:nowrap }
