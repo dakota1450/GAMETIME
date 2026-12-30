@@ -75,6 +75,7 @@ body.open #hud #hint { visibility: hidden; }
 #banner.aside { top: 1.1rem; } #banner.aside.low { top: 5.4rem; } #banner.aside h2 { font-size: clamp(1.7rem, 3.1vw, 2.7rem); } #banner.aside p { margin-top: .1rem; font-size: 1.15rem; }
 #banner p { margin: .4rem 0 0; font: italic 1.6rem Fell; color: #f3dcb0; text-shadow: 0 0 .5rem #000, 0 0 1rem #000; }
 #banner.on { animation: stamp var(--t, 3s) both; }
+body.open #banner { visibility: hidden; }
 @keyframes stamp { 0% { opacity: 0; transform: scale(1.5); } 6% { opacity: 1; transform: scale(.97); } 9% { transform: scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
 
 /* ---- sheets of paper ---- */
@@ -1031,3 +1032,21 @@ body.wash:not(.fight) #banner.aside { top: 7.8rem; }
 #panel .eLever i { position: absolute; left: .75rem; top: .45rem; bottom: .75rem; width: 2.9rem; background: #1a1024; border: .14rem solid #7a4318; } #panel .eLever i::before { content: ""; position: absolute; left: 1.05rem; bottom: .3rem; width: .5rem; height: 1.7rem; background: #d9d0e4; border: .1rem solid #0e0816; transform-origin: 50% 100%; transform: rotate(-32deg); transition: transform .3s cubic-bezier(.5, -.4, .6, 1.3); } #panel .eLever i::after { content: ""; position: absolute; left: .78rem; bottom: .3rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: #d8402e; border: .12rem solid #0e0816; box-shadow: inset .16rem .16rem 0 #ff9a7a; transform-origin: 50% 100%; transform: rotate(-32deg) translateY(-1.35rem); transition: transform .3s cubic-bezier(.5, -.4, .6, 1.3); }
 #panel .eLever:hover:not(:disabled), #panel .eLever.padon { background: #ffbe58; } #panel .eLever:active:not(:disabled) i::before, #panel .eLever.over i::before { transform: rotate(38deg); } #panel .eLever:active:not(:disabled) i::after, #panel .eLever.over i::after { transform: rotate(38deg) translateY(-1.35rem); }
 #panel .eLever.dim, #panel .eLever:disabled { color: #a593ad; background: #372a42; box-shadow: inset 0 .16rem 0 #4d3c59, inset 0 -.34rem 0 #251a2f; } #panel .eLever.dim i::after, #panel .eLever:disabled i::after { background: #6a5870; box-shadow: none; }
+
+/* The bin under the pack, and the breaker's jaw. */
+.bin { display: inline-flex; align-items: center; gap: .6rem; margin: .5rem 0 0; padding: .2rem .7rem .2rem .2rem; border: .11rem dashed #a58a70; background: none; color: #7a5f50; font: 1rem Fell; cursor: pointer; text-align: left; }
+.bin s { position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; text-decoration: none; }
+.bin s i { position: absolute; left: .5rem; right: .5rem; top: .72rem; bottom: .28rem; background: linear-gradient(90deg, #3b2f55 0 22%, #56467a 22% 40%, #3b2f55 40% 62%, #56467a 62% 78%, #2e2444 78%); clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
+.bin s::before { content: ''; position: absolute; left: .34rem; right: .34rem; top: .46rem; height: .24rem; background: #6d5b96; transform-origin: 100% 100%; transition: transform .12s; }
+.bin s::after { content: ''; position: absolute; left: 1.05rem; right: 1.05rem; top: .3rem; height: .16rem; background: #6d5b96; }
+.bin:hover s::before, .bin.padon s::before { transform: rotate(14deg) translateY(-.2rem); }
+.bin:hover, .bin.padon { border-style: solid; color: var(--ink); background: rgba(120, 80, 60, .1); }
+.bin s img { position: relative; width: 1.7rem; height: 1.7rem; top: -.55rem; }
+.bin.sure { border: .11rem solid var(--red); color: #fffaf0; background: var(--red); }
+.packScroll { overflow: auto; max-height: calc(85vh - 3.1rem); }
+.cols > .packScroll { max-height: calc(94vh - 7rem); }
+.jaw { display: grid; grid-template-columns: 1fr auto; gap: 0 1.6rem; align-items: start; }
+.jaw h3 { margin: .1rem 0 .3rem; } .jaw .tray { grid-template-columns: repeat(5, auto); }
+.jaw .jy { white-space: nowrap; } .jaw .jy img { width: 1.5rem; height: 1.5rem; vertical-align: middle; }
+.jaw .q { max-width: 21rem; } .jaw .go { margin-right: .5rem; }
+#panel .bin.sure, #panel .bin.sure span { color: #2a0f08; font-weight: 700; } #panel.case .bin:not(.sure) { color: #c9b08c; } #panel.case .bin:not(.sure):is(:hover, .padon) { color: #ffe6b4; background: rgba(255, 200, 120, .1); }
