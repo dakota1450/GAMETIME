@@ -1081,3 +1081,32 @@ img.benchFace { width:1.8rem; height:1.8rem; vertical-align:middle; margin-right
 .proofs .proof svg { flex:1; min-height:0; width:100%; overflow:hidden; }
 .proofs .proof b { font:400 2.3rem/1 Pirata; color:var(--c); margin:.4rem 0 .35rem; } .proofs .proof span { font:1.18rem/1.25 Fell; } .proofs .proof small { font:1.02rem/1.25 Fell; color:var(--c); margin-top:.45rem; }
 .proofs .proof:is(:hover,:focus,.padon) { outline:none; transform:translateY(-.7rem) rotate(0); box-shadow:inset 0 0 0 .16rem var(--c),0 0 2.2rem color-mix(in srgb,var(--c) 45%,#0000),.5rem 1.2rem 0 #0a050ecc; } .proofs .proof:active { transform:translateY(0) scale(.98); }
+
+/* The pack as one page: the candle and what it wears, then the grid; the book as a ribbon; and the machines the trees are worked at. */
+.ribbons { position: absolute; right: 1.7rem; top: -.2rem; display: flex; gap: .7rem; z-index: 2; }
+#panel .ribbon { position: relative; padding: .75rem .85rem 1.25rem; border: 0; font: 1.25rem/1 Pirata; color: #fff0d0; background: #a8322c; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - .65rem), 0 100%); cursor: pointer; transition: padding .12s; }
+#panel .ribbon.r-pack { background: #35507c; } #panel .ribbon small { font: .8rem FellSC; border: .07rem solid #ffffff88; padding: 0 .3rem; color: inherit; } #panel .ribbon em { font: .85rem Ultra; color: #ffe08a; margin-left: .3rem; }
+#panel .ribbon:is(:hover, .padon) { padding-top: 1.15rem; background: #c9443a; } #panel .ribbon.r-pack:is(:hover, .padon) { background: #46689c; }
+#panel h2.mhead { margin: 0 0 .7rem; font: 2.2rem/1 Pirata; }
+.wear { display: flex; flex-wrap: nowrap; gap: .8rem; align-items: center; margin: 0 0 .9rem; }
+.wear .ws { display: grid; gap: .3rem; } .wear .ws.two { grid-template-columns: auto auto; }
+#panel .wear .fig { position: relative; padding: 0; border: 0; background: radial-gradient(closest-side, #fff6da 0 46%, #e9cf98 47% 62%, transparent 63%); cursor: pointer; } #panel .wear .fig:is(:hover, .padon) { background: radial-gradient(closest-side, #fffbe9 0 50%, #ffcf78 51% 68%, transparent 69%); }
+.wear #doll { display: block; width: 11.5rem; height: 11.5rem; margin: -.4rem -.6rem; }
+.wear .stats { flex: 0 1 auto; margin: 0 0 0 .5rem; font-size: 1.06rem; line-height: 1.25; } .wear .stats p { margin: 0 0 .15rem; } .wear .stats .go { margin: .5rem 0 0; } .wear .stats .go small { font: .8rem FellSC; }
+.bench > .next { margin-top: .9rem; }
+.treetop .mhead h2 { margin: 0 !important; font: 2.2rem/1 Pirata; color: inherit; } .treetop .mhead p { margin: .15rem 0 .3rem; font: italic 1.08rem/1.2 Fell; opacity: .85; } .plate .treetop .mhead h2 { color: #ffdfa0; }
+#panel.ink .treetop .mhead { border-bottom: .13rem solid #2a1a22; padding-bottom: .25rem; } #panel.ink .treetop .mhead p { margin: .1rem 0; }
+#panel.tree.atmill::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; border: .75rem solid #4a2c28; box-shadow: inset 0 0 0 .16rem #d8a040, inset 0 0 0 .36rem #140c1d, inset 0 0 2.4rem rgba(0, 0, 0, .55); } #panel.ink.atmill::after { border-color: #7a4a34; box-shadow: inset 0 0 0 .16rem #d8a040, inset 0 0 1.6rem rgba(90, 50, 20, .3); }
+#panel.tree.atmill .treetop { padding-left: 2.2rem; padding-top: 1.7rem; } #panel.tree.atmill .treefoot { bottom: 1.3rem; left: 1.6rem; }
+#panel .mlever { position: fixed; right: 2.4rem; bottom: 1.9rem; width: 11rem; height: 14.5rem; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; z-index: 5; }
+.mlever b { position: absolute; left: 50%; image-rendering: pixelated; } .mlever img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.mlever .base { width: 9rem; height: 9rem; bottom: 2.1rem; margin-left: -4.5rem; } .mlever .arm { width: 10rem; height: 10rem; bottom: 5.2rem; margin-left: -5rem; transform-origin: 50% 92%; transform: rotate(-24deg); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.mlever span { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; padding: .3rem .8rem .4rem; font: 1.25rem/1 Pirata; color: #c9b4d0; background: #1d1229; border: .13rem solid #6a567e; }
+.mlever.ready span { color: #2a1408; background: #eda53e; border-color: #ffe09a; } .mlever.ready .arm { animation: levwait 1.5s ease-in-out infinite; } @keyframes levwait { 0%, 70%, 100% { transform: rotate(-24deg); } 82% { transform: rotate(-17deg); } }
+.mlever:is(:hover, .padon) .arm { transform: rotate(-14deg); animation: none; } #panel .mlever.pulled .arm { animation: levpull .8s cubic-bezier(.5, 0, .3, 1); } @keyframes levpull { 0% { transform: rotate(-24deg); } 38% { transform: rotate(48deg); } 58% { transform: rotate(46deg); } 100% { transform: rotate(-24deg); } }
+#panel .mlever.stuck .arm { animation: levstuck .3s; } @keyframes levstuck { 25%, 75% { transform: rotate(-16deg); } 50% { transform: rotate(-26deg); } }
+.standup { position: absolute; left: 50%; bottom: 17%; transform: translateX(-50%); z-index: 6; pointer-events: none; text-align: center; animation: standgo 2.3s ease-in both; } @keyframes standgo { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
+.standup div { display: flex; gap: .4rem; justify-content: center; perspective: 40rem; } .standup img { width: 10rem; height: 10rem; image-rendering: pixelated; transform-origin: 50% 100%; animation: standup .55s cubic-bezier(.2, 1.7, .4, 1) both; filter: drop-shadow(0 .5rem 0 rgba(42, 26, 34, .3)); } @keyframes standup { from { transform: rotateX(88deg) scale(.7); } to { transform: none; } }
+.standup p { display: inline-block; margin: .2rem 0 0; padding: .3rem 1rem .4rem; font: 1.7rem/1 Pirata; color: #fff0d0; background: #2a1a22; }
+#panel.tree.atmill .treefoot { padding: .2rem .6rem; }
+.standup { position: fixed; }
