@@ -1021,22 +1021,21 @@ body.wash:not(.fight) #banner.aside { top: 7.8rem; }
 #panel .eLever.dim, #panel .eLever:disabled { color: #a593ad; background: #372a42; box-shadow: inset 0 .16rem 0 #4d3c59, inset 0 -.34rem 0 #251a2f; } #panel .eLever.dim i::after, #panel .eLever:disabled i::after { background: #6a5870; box-shadow: none; }
 
 /* The bin under the pack, and the breaker's jaw. */
-.bin { display: inline-flex; align-items: center; gap: .6rem; margin: .5rem 0 0; padding: .2rem .7rem .2rem .2rem; border: .11rem dashed #a58a70; background: none; color: #7a5f50; font: 1rem Fell; cursor: pointer; text-align: left; }
-.bin s { position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; text-decoration: none; }
-.bin s i { position: absolute; left: .5rem; right: .5rem; top: .72rem; bottom: .28rem; background: linear-gradient(90deg, #3b2f55 0 22%, #56467a 22% 40%, #3b2f55 40% 62%, #56467a 62% 78%, #2e2444 78%); clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
-.bin s::before { content: ''; position: absolute; left: .34rem; right: .34rem; top: .46rem; height: .24rem; background: #6d5b96; transform-origin: 100% 100%; transition: transform .12s; }
-.bin s::after { content: ''; position: absolute; left: 1.05rem; right: 1.05rem; top: .3rem; height: .16rem; background: #6d5b96; }
-.bin:hover s::before, .bin.padon s::before { transform: rotate(14deg) translateY(-.2rem); }
-.bin:hover, .bin.padon { border-style: solid; color: var(--ink); background: rgba(120, 80, 60, .1); }
-.bin s img { position: relative; width: 1.7rem; height: 1.7rem; top: -.55rem; }
-.bin.sure { border: .11rem solid var(--red); color: #fffaf0; background: var(--red); }
+.bin { display: inline-flex; align-items: center; gap: .7rem; margin: .45rem 0 0; padding: .1rem .8rem .1rem 0; border: 0; background: none; color: var(--dim); font: 1.02rem Fell; cursor: pointer; text-align: left; }
+.bin s { position: relative; flex: none; width: 4.4rem; height: 4.4rem; text-decoration: none; }
+.bin s b { position: absolute; inset: 0; } .bin s b :is(img, canvas) { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.bin s .lit { opacity: 0; transition: opacity .16s; } .bin:is(.held, .sure):is(:hover, .padon) s .lit, .bin.sure s .lit { opacity: 1; }
+.bin:is(:hover, .padon) { color: var(--ink); } .bin.held s { animation: pailup .9s ease-in-out infinite alternate; } @keyframes pailup { to { transform: translateY(-.16rem); } }
+.bin.gulp s .lit { animation: pailgulp .9s ease-out; } @keyframes pailgulp { 0%, 35% { opacity: 1; transform: scale(1.12, 1.2); } 100% { opacity: 0; transform: none; } }
+.bin s > img { position: absolute; left: 1.2rem; top: .3rem; width: 2rem; height: 2rem; image-rendering: pixelated; }
+.bin.sure span { padding: .15rem .6rem .2rem; background: var(--red); }
 .packScroll { overflow: auto; max-height: calc(85vh - 3.1rem); }
 .cols > .packScroll { max-height: calc(94vh - 7rem); }
 .jaw { display: grid; grid-template-columns: 1fr auto; gap: 0 1.6rem; align-items: start; }
 .jaw h3 { margin: .1rem 0 .3rem; } .jaw .tray { grid-template-columns: repeat(5, auto); }
 .jaw .jy { white-space: nowrap; } .jaw .jy img { width: 1.5rem; height: 1.5rem; vertical-align: middle; }
 .jaw .q { max-width: 21rem; } .jaw .go { margin-right: .5rem; }
-#panel .bin.sure, #panel .bin.sure span { color: #2a0f08; font-weight: 700; } #panel.case .bin:not(.sure) { color: #c9b08c; } #panel.case .bin:not(.sure):is(:hover, .padon) { color: #ffe6b4; background: rgba(255, 200, 120, .1); }
+#panel .bin.sure span { color: #fff6dd; font-weight: 700; } #panel.case .bin:not(.sure) { color: #c9b08c; } #panel.case .bin:not(.sure):is(:hover, .padon) { color: #ffe6b4; background: rgba(255, 200, 120, .1); }
 
 /* The trees: the plate, the back of it, and the notebook */
 #tree.away { transition: transform .19s ease-in; transform: perspective(90rem) rotateY(88deg); } #tree.back { animation: turnin .3s cubic-bezier(.2, .9, .3, 1.15); } @keyframes turnin { from { transform: perspective(90rem) rotateY(-88deg); } to { transform: none; } }
